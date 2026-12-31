@@ -1,5 +1,5 @@
 import { addDays, dateKey } from '../../core/dates.js';
-import { starsFor } from '../../core/scoring.js';
+import { TIME_STAR_RULES, starsFor, starsForTime } from '../../core/scoring.js';
 import { createGame, newDealSeed } from '../../core/session.js';
 import { PENALTY, penaltyMs } from '../../core/timing.js';
 import { t } from '../../i18n/index.js';
@@ -191,11 +191,13 @@ export function gameScreen(app, { match }) {
     }
     // La vittoria si salva subito: chiudere l'app durante l'animazione non la perde.
     const time = elapsed();
-    const stars = timed ? undefined : starsFor(game.counters);
+    const stars = timed ? starsForTime(time, limitMs) : starsFor(game.counters);
     let improved = false;
     if (game.status === 'won') {
       improved = recordWin(mode, recordId, {
-        bestTime: time, stars, onTime: mode === 'daily' ? isOnTime() : undefined,
+        bestTime: time,
+        stars: timed ? undefined : stars, // a tempo si ricavano dal miglior tempo
+        onTime: mode === 'daily' ? isOnTime() : undefined,
       });
       clearGame(key);
     } else persist();
@@ -332,7 +334,8 @@ export function gameScreen(app, { match }) {
     const rows = [
       ['time', formatTime(time)],
       ...(timed
-        ? [['penalty', formatTime(penaltyMs(game.counters))], ['limit', formatTime(limitMs)]]
+        ? [['penalty', formatTime(penaltyMs(game.counters))], ['limit', formatTime(limitMs)],
+          ['goal', formatTime(limitMs * TIME_STAR_RULES[0].share)]]
         : []),
       ['best', formatTime(bestOf[mode](recordId).bestTime)],
       ['moves', moves],
@@ -341,7 +344,7 @@ export function gameScreen(app, { match }) {
     ask({
       title: t(mode === 'daily' ? 'won.daily' : 'won.title'),
       body: [
-        stars ? starRow(stars) : null,
+        starRow(stars),
         improved ? h('p', { class: 'record' }, t('won.record')) : null,
         h('dl', { class: 'summary' }, rows.map(([name, value]) => h('div', {},
           h('dt', {}, t(`won.${name}`)), h('dd', {}, String(value))))),

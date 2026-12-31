@@ -92,6 +92,7 @@ button:disabled { cursor: default; }
   text-align: center;
   box-shadow: 0 18px 50px var(--shadow);
 }
+.dialog:focus { outline: none; }
 .dialog[open] { animation: rise .2s ease-out; }
 .dialog::backdrop { background: var(--shadow); }
 .dialog h2 { font-size: 25px; }

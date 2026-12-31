@@ -5,6 +5,7 @@ import { dailyLevel, streaks } from '../js/core/daily.js';
 import { addDays, dateKey, isDateKey, weekday } from '../js/core/dates.js';
 import { naiveWinRate } from '../js/core/difficulty.js';
 import { createGame } from '../js/core/session.js';
+import { starsForTime } from '../js/core/scoring.js';
 import { penaltyMs, timeLimitMs } from '../js/core/timing.js';
 import { levels } from '../js/data/levels.js';
 
@@ -58,4 +59,11 @@ test('tempo concesso proporzionato e penalità', () => {
   assert.equal(limits[0], 120000);
   assert.ok(limits.at(-1) > 500000 && limits.at(-1) < 600000);
   assert.equal(penaltyMs({ undos: 2, hints: 1, shuffles: 1, moves: 9 }), 40000);
+});
+
+test('stelle a tempo: soglie al 60% e all\'80% del tempo concesso', () => {
+  assert.equal(starsForTime(60000, 100000), 3);
+  assert.equal(starsForTime(60001, 100000), 2);
+  assert.equal(starsForTime(80000, 100000), 2);
+  assert.equal(starsForTime(80001, 100000), 1);
 });

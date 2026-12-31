@@ -2,7 +2,7 @@ import { streaks } from '../../core/daily.js';
 import { dateKey } from '../../core/dates.js';
 import { levels } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
-import { levelNumber } from '../../services/matches.js';
+import { levelNumber, starsOf } from '../../services/matches.js';
 import {
   dailyRecords, levelRecord, stats, timedRecord,
 } from '../../services/storage.js';
@@ -45,6 +45,7 @@ export function statsScreen() {
   };
   const count = (find) => levels.filter((l) => find(l.id)).length;
   const sumStars = (list) => list.reduce((sum, r) => sum + r.stars, 0);
+  const levelStars = (mode) => `${levels.reduce((sum, l) => sum + starsOf(mode, l), 0)}/${levels.length * 3}`;
   const days = Object.values(dailyRecords());
   const { current, longest } = streaks(dailyRecords(), dateKey());
   const of = (n) => `${n}/${levels.length}`;
@@ -55,9 +56,13 @@ export function statsScreen() {
       section(t('menu.classic'), [
         ...played(classic),
         ['stats.levels', of(count(levelRecord))],
-        ['stats.stars', `${sumStars(levels.map((l) => levelRecord(l.id)).filter(Boolean))}/${levels.length * 3}`],
+        ['stats.stars', levelStars('classic')],
       ]),
-      section(t('menu.timed'), [...played(timed), ['stats.levels', of(count(timedRecord))]]),
+      section(t('menu.timed'), [
+        ...played(timed),
+        ['stats.levels', of(count(timedRecord))],
+        ['stats.stars', levelStars('timed')],
+      ]),
       section(t('menu.daily'), [
         ...played(daily),
         ['stats.days', days.length],

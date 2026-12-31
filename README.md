@@ -15,7 +15,9 @@ JavaScript senza dipendenze né compilazione.
 ## Modalità
 
 - **Classica:** 40 livelli; ognuno sblocca il successivo.
-- **A tempo:** gli stessi livelli, con una progressione separata. Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
+- **A tempo:** gli stessi livelli, con una progressione separata. Le
+  stelle dipendono dal tempo: 3 entro il 60% di quello concesso, 2 entro l'80%.
+  Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
 - **Sfida giornaliera:** un tabellone al giorno, uguale per tutti, più difficile
   verso la domenica. Si recuperano gli ultimi 30 giorni, ma solo le sfide
   completate nel giorno stesso contano per i giorni consecutivi.

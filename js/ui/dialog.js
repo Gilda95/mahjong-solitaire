@@ -9,7 +9,7 @@ let current = null;
 export function openDialog({ title, body = [], actions, cancel }) {
   closeDialog();
   return new Promise((resolve) => {
-    const dialog = h('dialog', { class: 'dialog', 'aria-label': title },
+    const dialog = h('dialog', { class: 'dialog', tabindex: '-1', 'aria-label': title },
       h('h2', {}, title),
       ...body,
       h('div', { class: 'dialog-actions' }, actions.map((a, i) => h('button', {
@@ -25,6 +25,8 @@ export function openDialog({ title, body = [], actions, cancel }) {
     document.body.append(dialog);
     current = dialog;
     dialog.showModal();
+    // Il browser evidenzierebbe il primo comando come se fosse selezionato.
+    dialog.focus();
   });
 }
 

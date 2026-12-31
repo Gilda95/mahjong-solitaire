@@ -9,6 +9,7 @@
 import { DAILY_HISTORY, dailyLevel } from '../core/daily.js';
 import { addDays, dateKey, formatDate, isDateKey } from '../core/dates.js';
 import { tilesOf } from '../core/session.js';
+import { starsForTime } from '../core/scoring.js';
 import { timeLimitMs } from '../core/timing.js';
 import { levels } from '../data/levels.js';
 import { t } from '../i18n/index.js';
@@ -36,6 +37,13 @@ export const currentLevel = (mode) => levels.find((l) => !recordOf(mode, l) && i
 
 export const limitOf = (level) => (
   timeLimitMs(level.size ?? tilesOf(level).length, level.target));
+
+/** Stelle ottenute (0 = da completare); a tempo derivano dal miglior tempo. */
+export function starsOf(mode, level) {
+  const record = recordOf(mode, level);
+  if (!record) return 0;
+  return mode === 'timed' ? starsForTime(record.bestTime, limitOf(level)) : record.stars;
+}
 
 export function levelMatch(mode, level) {
   const match = { key: level.id, mode, id: level.id, level, title: levelTitle(level) };

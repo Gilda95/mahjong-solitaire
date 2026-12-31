@@ -26,7 +26,6 @@ export default {
 
   'levels.name': 'Livello {n}',
   'levels.summary': '{done}/{total} completati · {stars}/{max} stelle',
-  'levels.summaryTimed': '{done}/{total} completati',
   'levels.locked': 'bloccato',
   'levels.open': 'da completare',
   'levels.done': 'completato',
@@ -97,6 +96,7 @@ export default {
   'won.record': 'Nuovo record personale',
   'won.time': 'Tempo',
   'won.limit': 'Tempo concesso',
+  'won.goal': 'Per 3 stelle, entro',
   'won.penalty': 'di cui penalità',
   'won.best': 'Miglior tempo',
   'won.moves': 'Mosse',

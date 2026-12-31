@@ -110,7 +110,7 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 84px;
   padding: 8px 4px;
   border: 1px solid var(--panel-border);

@@ -1,7 +1,7 @@
 import { levels } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
 import {
-  currentLevel, isUnlocked, levelMatch, levelNumber, limitOf, recordOf,
+  currentLevel, isUnlocked, levelMatch, levelNumber, limitOf, recordOf, starsOf,
 } from '../../services/matches.js';
 import { lastMode, loadGame } from '../../services/storage.js';
 import { formatTime, h, header, icon } from '../dom.js';
@@ -10,9 +10,10 @@ import { starRow } from '../stars.js';
 
 function result(mode, level, record) {
   if (!isUnlocked(mode, level)) return icon('lock');
-  if (mode === 'classic') return starRow(record?.stars ?? 0);
-  return h('span', { class: 'level-time' },
-    icon(record ? 'check' : 'clock'), formatTime(record?.bestTime ?? limitOf(level)));
+  const stars = starRow(starsOf(mode, level));
+  if (mode === 'classic') return stars;
+  return [stars, h('span', { class: 'level-time' },
+    icon(record ? 'check' : 'clock'), formatTime(record?.bestTime ?? limitOf(level)))];
 }
 
 function card(mode, level) {
@@ -24,7 +25,7 @@ function card(mode, level) {
   if (record) state = 'levels.done';
   else if (unlocked) state = 'levels.open';
   const label = [match.title, t(state)];
-  if (record?.stars) label.push(t('won.stars', { n: record.stars }));
+  if (record) label.push(t('won.stars', { n: starsOf(mode, level) }));
   if (record && mode === 'timed') label.push(formatTime(record.bestTime));
   if (paused) label.push(t('levels.paused'));
 
@@ -41,11 +42,13 @@ function card(mode, level) {
 }
 
 function summary(mode) {
-  const done = levels.map((l) => recordOf(mode, l)).filter(Boolean);
-  const params = { done: done.length, total: levels.length };
-  if (mode === 'timed') return t('levels.summaryTimed', params);
-  const stars = done.reduce((sum, r) => sum + r.stars, 0);
-  return t('levels.summary', { ...params, stars, max: levels.length * 3 });
+  const stars = levels.map((l) => starsOf(mode, l));
+  return t('levels.summary', {
+    done: stars.filter(Boolean).length,
+    total: levels.length,
+    stars: stars.reduce((a, b) => a + b),
+    max: levels.length * 3,
+  });
 }
 
 /** Intestazione e schede restano ferme: scorre solo la griglia dei livelli. */
