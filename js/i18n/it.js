@@ -31,7 +31,7 @@ export default {
   'tier.missingOne': 'Si apre con un altro livello {tier}',
   'tier.unlocked': '{tier}: livelli sbloccati!',
 
-  'levels.title': 'Livelli · {mode}',
+  'levels.title': 'Selezione livelli',
   'levels.name': '{tier} {n}',
   'levels.summary': '{done}/{total} completati · {stars}/{max} stelle',
   'levels.locked': 'bloccato',

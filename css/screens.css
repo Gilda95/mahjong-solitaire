@@ -126,9 +126,9 @@
 .levels .topbar { flex: none; height: 52px; width: min(720px, 100%); margin: 0 auto; }
 .levels .pairs { white-space: nowrap; }
 .levels .tabs { flex: none; }
-.levels .tabs { font-size: 15px; }
-.levels .tabs button { gap: 3px; font-weight: 450; }
-@media (max-width: 350px) { .levels .tabs { font-size: 13px; } }
+.levels .tabs + .tabs { margin-top: 8px; font-size: 14px; }
+.levels .tabs + .tabs button { gap: 2px; font-weight: 450; }
+@media (max-width: 350px) { .levels .tabs + .tabs { font-size: 13px; } }
 .tabs .icon svg { width: 15px; height: 15px; }
 .tier-note {
   flex: none;

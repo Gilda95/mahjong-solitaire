@@ -35,12 +35,13 @@ export function missingFor(mode, tier) {
 }
 
 /**
- * Ogni modalità ha la propria progressione. Un livello è giocabile se è già
- * completato, oppure se il suo blocco è aperto ed è il primo o il precedente è
- * completato.
+ * Un livello è giocabile se è già completato, oppure se il suo blocco è aperto
+ * ed è il primo o il precedente è completato nella stessa modalità. A tempo
+ * basta anche averlo completato in classica, pure con il blocco chiuso; non
+ * vale il contrario.
  */
 export function isUnlocked(mode, level) {
-  if (recordOf(mode, level)) return true;
+  if (recordOf(mode, level) || recordOf('classic', level)) return true;
   const tier = tierOf(level);
   if (missingFor(mode, tier)) return false;
   const i = tier.levels.indexOf(level);

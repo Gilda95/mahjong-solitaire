@@ -4,7 +4,7 @@ import {
   currentLevel, isUnlocked, levelMatch, levelNumber, limitOf, missingFor, preferredTier,
   progressText, recordOf, starsOf, tierOf, tierProgress,
 } from '../../services/matches.js';
-import { loadGame } from '../../services/storage.js';
+import { loadGame, selectMode } from '../../services/storage.js';
 import { formatTime, h, header, icon } from '../dom.js';
 import { openScreen } from '../router.js';
 import { starRow } from '../stars.js';
@@ -55,6 +55,7 @@ function tierNote(mode, tier) {
 
 /** Intestazione e schede restano ferme: scorre solo la griglia dei livelli. */
 export function levelsScreen({ mode, tier = preferredTier(mode) }) {
+  const modes = ['classic', 'timed'].map((id) => ({ id, label: t(`mode.${id}`) }));
   const blocks = tiers.map((x) => ({
     id: x.id, label: t(`tier.${x.id}`), locked: missingFor(mode, x) > 0,
   }));
@@ -62,7 +63,11 @@ export function levelsScreen({ mode, tier = preferredTier(mode) }) {
   const list = h('div', { class: 'level-list scroll' }, grid);
   return {
     el: h('main', { class: 'screen levels' },
-      header(t('levels.title', { mode: t(`mode.${mode}`) }), progressText('levels.summary', mode, levels)),
+      header(t('levels.title'), progressText('levels.summary', mode, levels)),
+      tabs(modes, mode, (id) => {
+        selectMode(id); // anche il menu resta sulla modalità scelta qui
+        openScreen('levels', { mode: id, tier });
+      }),
       tabs(blocks, tier.id, (id) => openScreen('levels', { mode, tier: tiers.find((x) => x.id === id) })),
       h('p', { class: 'tier-note' }, tierNote(mode, tier)),
       list),

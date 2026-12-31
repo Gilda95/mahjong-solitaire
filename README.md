@@ -17,7 +17,8 @@ JavaScript senza dipendenze né compilazione.
 - **Classica:** 75 livelli in tre blocchi (Principiante, Intermedio, Difficile).
   Ogni livello sblocca il successivo del blocco; un blocco si apre dopo aver
   completato 10 livelli del precedente.
-- **A tempo:** gli stessi livelli, con una progressione separata. Le
+- **A tempo:** gli stessi livelli, con risultati separati. Un livello si
+  sblocca completando il precedente a tempo oppure lo stesso in classica. Le
   stelle dipendono dal tempo: 3 entro il 60% di quello concesso, 2 entro l'80%.
   Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
 - **Sfida giornaliera:** un tabellone al giorno, uguale per tutti, più difficile
