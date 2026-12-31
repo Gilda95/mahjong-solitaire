@@ -126,6 +126,13 @@ export default {
   'settings.progress': 'Progressi',
   'settings.export': 'Esporta progressi',
   'settings.import': 'Importa progressi',
+  'settings.reset': 'Azzera progressi',
+
+  'reset.title': 'Azzerare i progressi?',
+  'reset.text': 'Verranno cancellati livelli completati, stelle, tempi, sfide giornaliere, statistiche e partite interrotte. Le impostazioni restano. Non si può annullare.',
+  'reset.confirm': 'Cancella tutto',
+  'reset.doneTitle': 'Progressi azzerati',
+  'reset.done': 'Il gioco riparte dal livello Principiante 1.',
 
   'export.title': 'Esporta progressi',
   'export.text': 'Copia il codice e incollalo in Importa progressi, su un altro telefono o nell\'app installata.',

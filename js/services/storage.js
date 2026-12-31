@@ -158,6 +158,19 @@ export function clearOldDailyGames() {
   }
 }
 
+/** Riporta il gioco all'inizio; restano solo le impostazioni. */
+export function resetProgress() {
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(`${PREFIX}game/`))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Archivio non accessibile.
+  }
+  Object.assign(data, defaults(), { settings: data.settings });
+  save();
+}
+
 // Trasferimento dei progressi tra browser, app installata e altri telefoni
 
 const CODE_PREFIX = 'MJ1.';

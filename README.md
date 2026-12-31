@@ -66,6 +66,9 @@ prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
 - **Android:** aprire l'indirizzo in Chrome, menu *⋮ > Aggiungi a schermata
   Home* (o *Installa app*).
 
+*Impostazioni > Azzera progressi* riporta il gioco all'inizio, conservando le
+impostazioni.
+
 ## Struttura
 
 | Percorso | Contenuto |

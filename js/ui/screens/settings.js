@@ -1,5 +1,5 @@
 import { t } from '../../i18n/index.js';
-import { exportCode, importCode } from '../../services/storage.js';
+import { exportCode, importCode, resetProgress } from '../../services/storage.js';
 import { openDialog } from '../dialog.js';
 import { h, header } from '../dom.js';
 import { toggle } from '../toggle.js';
@@ -56,6 +56,21 @@ async function showImport() {
   message(t(ok ? 'import.doneTitle' : 'import.errorTitle'), t(ok ? 'import.done' : 'import.error'));
 }
 
+async function showReset() {
+  const choice = await openDialog({
+    title: t('reset.title'),
+    body: [h('p', {}, t('reset.text'))],
+    actions: [
+      { id: 'close', label: t('cancel') },
+      { id: 'reset', label: t('reset.confirm') },
+    ],
+    cancel: 'close',
+  });
+  if (choice !== 'reset') return;
+  resetProgress();
+  message(t('reset.doneTitle'), t('reset.done'));
+}
+
 const action = (key, onclick) => h('button', { class: 'row row-btn', type: 'button', onclick }, t(key));
 
 const soon = (key) => h('div', { class: 'row muted' },
@@ -74,6 +89,7 @@ export function settingsScreen() {
       section('settings.app', soon('settings.themes'), soon('settings.sounds')),
       section('settings.progress',
         action('settings.export', showExport),
-        action('settings.import', showImport))),
+        action('settings.import', showImport),
+        action('settings.reset', showReset))),
   };
 }
