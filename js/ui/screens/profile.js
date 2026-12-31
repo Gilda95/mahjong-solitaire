@@ -26,16 +26,26 @@ export function profileScreen({ from } = {}) {
   let groups;
   let kind = profile().picture?.startsWith('tile/') ? 'tiles' : 'avatars';
 
+  /** L'immagine in uso resta disponibile anche se una versione nuova la chiude. */
+  const pictureLock = ({ id }) => (id === profile().picture ? undefined : lockOf(id));
+
+  /** Prima le immagini disponibili, poi quelle a premio, infine le future. */
+  const rank = (picture) => {
+    const lock = pictureLock(picture);
+    if (!lock) return 0;
+    return lock.upcoming ? 2 : 1;
+  };
+
   const option = (picture, tile) => {
-    const lock = lockOf(picture.id);
+    const lock = pictureLock(picture);
     const button = h('button', {
-      class: `picture-option${lock ? ' locked' : ''}`,
+      class: `picture-option${lock ? ' locked' : ''}${lock?.upcoming ? ' upcoming' : ''}`,
       type: 'button',
       'aria-label': lock ? `${picture.label}, ${t('themes.locked')}` : picture.label,
       'aria-pressed': String(picture.id === profile().picture),
       onclick: () => {
         if (lock) {
-          showLocked(lock);
+          showLocked(lock, picture.label);
           return;
         }
         choosePicture(picture, tile);
@@ -56,7 +66,7 @@ export function profileScreen({ from } = {}) {
       }),
       ...groups[kind].filter((group) => !lockOf(group.id)).flatMap((group) => [
         group.name ? h('h2', { class: 'section-title' }, group.name) : null,
-        h('div', { class: 'picture-grid' }, group.pictures.map((p) => option(p, group.tile))),
+        h('div', { class: 'picture-grid' }, [...group.pictures].sort((a, b) => rank(a) - rank(b)).map((p) => option(p, group.tile))),
       ]).filter(Boolean),
     );
   }

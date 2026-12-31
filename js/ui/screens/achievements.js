@@ -1,3 +1,4 @@
+import { groups } from '../../data/achievements.js';
 import { t } from '../../i18n/index.js';
 import { listAchievements } from '../../services/achievements.js';
 import { markAchievementsSeen, newAchievements } from '../../services/storage.js';
@@ -17,7 +18,10 @@ export function achievementsScreen() {
   return {
     el: h('main', { class: 'screen scroll goals' },
       header(t('menu.achievements'), t('goals.count', { n: list.filter((a) => a.earned).length, total: list.length })),
-      h('ul', { class: 'goal-list' }, list.map(item)),
+      ...groups.flatMap((group) => [
+        h('h2', { class: 'section-title' }, t(`goals.${group}`)),
+        h('ul', { class: 'goal-list' }, list.filter((a) => a.group === group).map(item)),
+      ]),
       h('p', { class: 'note' }, t('goals.where'))),
   };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access } from 'node:fs/promises';
-import { achievements } from '../js/data/achievements.js';
+import { access, readFile } from 'node:fs/promises';
+import { achievements, groups, upcoming } from '../js/data/achievements.js';
 import { tiers } from '../js/data/levels.js';
 import it from '../js/i18n/it.js';
 
@@ -19,6 +19,7 @@ store.set('mahjong-solitaire/save', JSON.stringify({
   profile: { name: 'A', picture: 'tile/cards/hearts-1' },
   levels: records([...beginner.slice(0, 6), intermediate[0]], { stars: 3, bestTime: 1e5 }),
   timed: records(beginner.slice(4, 10), { bestTime: 1e7 }),
+  stats: { classic: { played: 9, won: 7 }, timed: { played: 3, won: 2 } },
   daily: Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((d) => [`2026-01-0${d}`, { stars: 1, bestTime: 1, onTime: d !== 4 }])),
 }));
 const service = await import('../js/services/achievements.js');
@@ -27,7 +28,8 @@ const storage = await import('../js/services/storage.js');
 test('ogni obiettivo ha testi e un premio esistente', async () => {
   assert.equal(new Set(achievements.map((a) => a.id)).size, achievements.length);
   assert.equal(new Set(achievements.map((a) => a.reward)).size, achievements.length);
-  for (const { id, reward } of achievements) {
+  for (const { id, reward, group } of achievements) {
+    assert.ok(groups.includes(group), id);
     assert.ok(it[`goal.${id}`] && it[`goal.${id}.reward`], id);
     const [kind, name] = reward.split('/');
     const file = {
@@ -40,11 +42,23 @@ test('ogni obiettivo ha testi e un premio esistente', async () => {
 test('i risultati già salvati valgono, contando una volta i livelli fatti in due modalità', () => {
   const value = Object.fromEntries(service.listAchievements().map((a) => [a.id, a.value]));
   assert.deepEqual(value, {
-    first: 1, noAids: 0, halfTime: 0, beginner10: 10, stars50: 7 * 3 + 6, streak7: 3,
-    intermediate10: 1, beginnerStars: 6, hard10: 0, allLevels: 7,
+    first: 1, beginner10: 10, intermediate10: 1, hard10: 0, hardStars: 0,
+    stars50: 7 * 3 + 6, stars150: 7 * 3 + 6, beginnerStars: 6, allLevels: 7,
+    timed1: 1, halfTime: 0, timed10: 6, timedStars10: 0, timedBeginner: 6,
+    daily1: 1, streak7: 3, streak30: 3,
+    allModes: 3, noAids: 0, noAids10: 0, wins50: 9,
   });
-  assert.deepEqual(service.checkAchievements().map((a) => a.id), ['first', 'beginner10']);
+  assert.deepEqual(service.checkAchievements().map((a) => a.id), ['first', 'beginner10', 'timed1', 'daily1', 'allModes']);
   assert.deepEqual(service.checkAchievements(), []);
+});
+
+test('all\'inizio sono disponibili solo gli avatar Gatto e Cane', async () => {
+  const avatars = JSON.parse(await readFile(new URL('../themes/avatars/avatars.json', import.meta.url), 'utf8'));
+  const locked = [...achievements.map((a) => a.reward), ...upcoming];
+  assert.equal(new Set(locked).size, locked.length);
+  assert.deepEqual(avatars.map((a) => a.id).filter((id) => !locked.includes(`avatar/${id}`)), ['cat', 'dog']);
+  assert.ok(upcoming.every((x) => avatars.some((a) => x === `avatar/${a.id}`)));
+  assert.ok(service.lockOf(upcoming[0]).upcoming);
 });
 
 test('i premi restano chiusi finché l\'obiettivo non è raggiunto', () => {
@@ -65,6 +79,6 @@ test('azzerando si perdono gli obiettivi, importando si recuperano', () => {
   assert.deepEqual(storage.earnedAchievements(), []);
   assert.equal(storage.feats().noAids, 0);
   assert.ok(storage.importCode(code));
-  assert.deepEqual([...storage.earnedAchievements()].sort(), ['beginner10', 'first', 'noAids']);
+  assert.deepEqual([...storage.earnedAchievements()].sort(), ['allModes', 'beginner10', 'daily1', 'first', 'noAids', 'timed1']);
   assert.equal(storage.feats().noAids, 1);
 });

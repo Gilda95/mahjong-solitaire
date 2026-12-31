@@ -11,8 +11,17 @@ export function progressBar({ value, goal }) {
     h('small', {}, `${value}/${goal}`));
 }
 
-/** Spiega come ottenere un contenuto ancora chiuso. */
-export function showLocked({ id }) {
+/** Spiega come ottenere un contenuto ancora chiuso (`lock`: vedi lockOf). */
+export function showLocked({ id, upcoming }, name) {
+  if (upcoming) {
+    openDialog({
+      title: name,
+      body: [h('p', {}, t('goals.upcoming'))],
+      actions: [{ id: 'close', label: t('close') }],
+      cancel: 'close',
+    });
+    return;
+  }
   const achievement = listAchievements().find((a) => a.id === id);
   openDialog({
     title: t(`goal.${id}.reward`),

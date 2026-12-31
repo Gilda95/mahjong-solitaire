@@ -10,7 +10,7 @@
 .scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .menu { display: flex; flex-direction: column; }
 .menu > * { flex: none; }
-.brand { margin: auto 0 0; padding: 10px 0 20px; text-align: center; }
+.brand { margin: auto 0; padding: 10px 0 20px; text-align: center; }
 .brand h1 { font-size: 44px; line-height: 1; letter-spacing: .01em; }
 .brand p { margin-top: 6px; color: var(--accent); font: 400 20px var(--serif); letter-spacing: .22em; text-indent: .22em; }
 .showcase { --tile-w: 50px; display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
@@ -31,7 +31,7 @@
 .daily-card .streak strong { color: var(--accent); font-size: 20px; }
 .daily-card:active { filter: brightness(.93); }
 .row small { color: var(--accent); font-size: 14px; }
-.menu-tools { display: grid; grid-template-columns: repeat(3, 1fr); width: min(400px, 100%); margin: 10px auto auto; }
+.menu-tools { display: grid; grid-template-columns: repeat(3, 1fr); width: min(400px, 100%); margin: 10px auto 0; }
 .menu-tool {
   position: relative;
   display: grid;
@@ -50,6 +50,14 @@
 .version { display: flex; align-items: center; flex: none; gap: 8px; color: var(--text-muted); font-size: 13px; }
 .version button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: var(--accent); color: var(--bg); font-size: 14px; font-weight: 600; }
 .badge { position: absolute; top: 0; left: calc(50% + 8px); min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; }
+/* Schermi alti: titolo e riquadri più ariosi. */
+@media (min-height: 760px) and (max-width: 699px) {
+  .brand h1 { font-size: 50px; }
+  .menu .showcase { --tile-w: 60px; gap: 14px; margin-bottom: 26px; }
+  .menu .play-card { gap: 12px; padding: 18px 16px; }
+  .menu .daily-card { min-height: 76px; margin-top: 16px; }
+  .menu-tools { margin-top: 16px; }
+}
 @media (max-height: 600px) { .menu .showcase { display: none; } }
 @media (max-height: 700px) {
   .brand { padding: 6px 0 14px; }
@@ -189,6 +197,7 @@
 
 /* Obiettivi */
 .goals > * { width: min(520px, 100%); margin-inline: auto; }
+.goals .section-title { margin-bottom: 0; }
 .goal-list { display: grid; gap: 10px; margin-block: 14px 0; padding: 0; list-style: none; }
 .goal { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border: 1px solid var(--panel-border); border-radius: var(--radius); background: var(--panel); }
 .goal > .icon { flex: none; padding: 7px; border-radius: 50%; background: var(--button); color: var(--text-muted); }
@@ -239,6 +248,7 @@
 /* Contenuti da sbloccare */
 .theme-option.locked > :not(.icon), .picture-option.locked > .avatar { opacity: .45; }
 .theme-option.locked > .icon { background: var(--button); color: var(--text); }
+.picture-option.upcoming > .icon { background: var(--accent); color: var(--bg); }
 .background-preview { height: 64px; border: 1px solid var(--panel-border); border-radius: 11px; background-color: var(--bg); }
 .theme-reset { display: block; width: 100%; margin: 20px 0 8px; }
 .btn:disabled { opacity: .5; }

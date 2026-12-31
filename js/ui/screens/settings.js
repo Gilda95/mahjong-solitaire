@@ -67,7 +67,6 @@ async function showImport() {
   const ok = importCode(area.value);
   if (ok) {
     checkAchievements();
-    dropLockedChoices();
     await loadPicture();
     openScreen('settings'); // mostra il profilo appena importato
   }

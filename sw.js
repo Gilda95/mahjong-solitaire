@@ -1,7 +1,7 @@
 // Copia del gioco per l'uso senza connessione. VERSION e FILES sono scritti da
 // `npm run offline`: non vanno modificati a mano.
 
-const VERSION = '77b3608d51a0';
+const VERSION = '99c85acc36dc';
 const FILES = [
   'css/base.css',
   'css/screens.css',
@@ -63,6 +63,7 @@ const FILES = [
   'manifest.webmanifest',
   'themes/avatars/avatars.json',
   'themes/avatars/bear.svg',
+  'themes/avatars/capybara.svg',
   'themes/avatars/cat.svg',
   'themes/avatars/cheetah.svg',
   'themes/avatars/dog.svg',
@@ -72,12 +73,15 @@ const FILES = [
   'themes/avatars/hedgehog.svg',
   'themes/avatars/koala.svg',
   'themes/avatars/lion.svg',
+  'themes/avatars/monkey.svg',
   'themes/avatars/owl.svg',
   'themes/avatars/panda.svg',
   'themes/avatars/penguin.svg',
   'themes/avatars/rabbit.svg',
   'themes/avatars/raccoon.svg',
+  'themes/avatars/robin.svg',
   'themes/avatars/tiger.svg',
+  'themes/avatars/unicorn.svg',
   'themes/backgrounds/lattice.json',
   'themes/backgrounds/lattice.svg',
   'themes/backgrounds/plain.json',

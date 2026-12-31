@@ -78,5 +78,25 @@
   "id": "dragon",
   "image": "dragon.svg",
   "label": "Drago"
+ },
+ {
+  "id": "capybara",
+  "image": "capybara.svg",
+  "label": "Capibara"
+ },
+ {
+  "id": "robin",
+  "image": "robin.svg",
+  "label": "Pettirosso"
+ },
+ {
+  "id": "monkey",
+  "image": "monkey.svg",
+  "label": "Scimmia"
+ },
+ {
+  "id": "unicorn",
+  "image": "unicorn.svg",
+  "label": "Unicorno"
  }
 ]

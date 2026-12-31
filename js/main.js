@@ -1,5 +1,5 @@
 import { t } from './i18n/index.js';
-import { checkAchievements, dropLockedChoices } from './services/achievements.js';
+import { checkAchievements } from './services/achievements.js';
 import { clearOldDailyGames, settings } from './services/storage.js';
 import { startOffline } from './services/install.js';
 import { loadPicture } from './services/pictures.js';
@@ -24,7 +24,6 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 try {
   checkAchievements(); // risultati di versioni precedenti
-  dropLockedChoices();
   const { uiTheme, tileCollection, background } = settings();
   const [theme, collection] = await Promise.all([
     applyUiTheme(uiTheme),
