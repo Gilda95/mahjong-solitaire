@@ -49,7 +49,8 @@ npm test
    `https://NOME-UTENTE.github.io/mahjong-solitaire/`.
 
 A ogni pubblicazione aumentare la versione in `js/version.js` e `package.json`:
-compare in basso a sinistra nel menu.
+compare in basso a sinistra nel menu. Il formato è `0.FASE.MODIFICA`: 0.3.1 è la
+prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
 
 ## Installazione sul telefono
 
