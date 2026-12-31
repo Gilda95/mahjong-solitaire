@@ -9,7 +9,7 @@ import {
   clearGame, dailyRecord, levelRecord, loadGame, recordFeat, recordStart, recordWin, saveGame, settings, timedRecord,
 } from '../../services/storage.js';
 import { checkAchievements } from '../../services/achievements.js';
-import { hapticsAvailable, vibrate } from '../../services/haptics.js';
+import { hapticLayer, hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { play } from '../../services/sound.js';
 import { BoardView } from '../boardView.js';
 import { closeDialog, openDialog } from '../dialog.js';
@@ -70,7 +70,7 @@ export function gameScreen(app, { match }) {
   const toast = h('p', { class: 'toast', role: 'status' });
 
   const tool = (name, onclick) => h('button', { class: 'tool', type: 'button', onclick },
-    icon(name), h('span', {}, t(`game.${name}`)));
+    icon(name), h('span', {}, t(`game.${name}`)), hapticLayer());
   const undoBtn = tool('undo', undo);
   const hintBtn = tool('hint', hint);
   const shuffleBtn = tool('shuffle', askShuffle);

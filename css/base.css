@@ -133,3 +133,9 @@ button:disabled { cursor: default; }
   .dialog .stars { margin-top: 8px; }
   .dialog .record { margin-top: 3px; font-size: 15px; line-height: 1.3; }
 }
+
+/* Strato che fa vibrare l'iPhone al tocco: vedi services/haptics.js. */
+.tile, .tool, .row { position: relative; }
+.haptic { position: absolute; inset: 0; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.haptic > input[switch] { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }
+.no-haptics .haptic:not(.always), :disabled > .haptic { pointer-events: none; }

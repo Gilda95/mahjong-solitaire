@@ -2,6 +2,7 @@
 // legge lo stato da Game e segnala i tocchi tramite onPick.
 
 import { t } from '../i18n/index.js';
+import { hapticLayer } from '../services/haptics.js';
 import { h } from './dom.js';
 import { fitBoard } from './fit.js';
 import { createTile } from './tileView.js';
@@ -41,6 +42,7 @@ export class BoardView {
   build() {
     this.tiles = this.game.tiles.map(({ id, x, y, z }) => {
       const el = createTile(this.#face(id), 'button');
+      el.append(hapticLayer() ?? '');
       el.dataset.id = id;
       el.style.zIndex = z * 100 + x + y;
       return el;

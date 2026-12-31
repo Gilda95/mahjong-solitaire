@@ -2,6 +2,7 @@ import { t } from './i18n/index.js';
 import { checkAchievements } from './services/achievements.js';
 import { clearOldDailyGames, settings } from './services/storage.js';
 import { startOffline } from './services/install.js';
+import { applyHaptics } from './services/haptics.js';
 import { loadPicture } from './services/pictures.js';
 import { applyBackground, applyUiTheme, loadCollection } from './services/themes.js';
 import { refreshHome, registerScreens, startRouter } from './ui/router.js';
@@ -23,6 +24,7 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 try {
+  applyHaptics();
   checkAchievements(); // risultati di versioni precedenti
   const { uiTheme, tileCollection, background } = settings();
   const [theme, collection] = await Promise.all([
