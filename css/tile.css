@@ -10,7 +10,7 @@
   border-radius: calc(var(--tile-w) * .13);
   background: linear-gradient(150deg, var(--tile-face-light), var(--tile-face) 60%);
   box-shadow:
-    inset 0 0 0 .75px var(--tile-side-dark),
+    inset 0 0 0 1px var(--tile-outline),
     calc(var(--d) * .35) calc(var(--d) * .35) 0 var(--tile-side),
     calc(var(--d) * .7) calc(var(--d) * .7) 0 var(--tile-side),
     var(--d) var(--d) 0 var(--tile-side-dark),

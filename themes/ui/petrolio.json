@@ -15,8 +15,10 @@
     "accent": "#D8B978",
     "tile-face": "#F6E8D5",
     "tile-face-light": "#FDF5E8",
-    "tile-side": "#C6AC80",
-    "tile-side-dark": "#9A7B4C",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
     "tile-shade": "rgba(18, 61, 80, 0.36)",
     "tile-index": "#22333B",
     "shadow": "rgba(4, 22, 31, 0.42)"

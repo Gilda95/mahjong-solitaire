@@ -12,6 +12,18 @@ JavaScript senza dipendenze né compilazione.
 - Stelle: 3 senza rimescolare e con al massimo 3 aiuti (annullamenti +
   suggerimenti); 2 con al massimo 1 rimescolamento e 8 aiuti; altrimenti 1.
 
+## Modalità
+
+- **Classica:** 20 livelli in ordine di difficoltà; ognuno sblocca il successivo.
+- **A tempo:** gli stessi livelli, disponibili dopo averli completati in
+  classica. Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
+- **Sfida giornaliera:** un tabellone al giorno, uguale per tutti, più difficile
+  verso la domenica. Si recuperano gli ultimi 30 giorni, ma solo le sfide
+  completate nel giorno stesso contano per i giorni consecutivi.
+
+Durate e penalità sono in `js/core/timing.js`, soglie delle stelle in
+`js/core/scoring.js`, regole della sfida giornaliera in `js/data/daily.js`.
+
 ## Provarlo sul computer
 
 Serve un piccolo server locale (aprire `index.html` con doppio clic non basta):
@@ -54,7 +66,7 @@ compare in basso a sinistra nel menu.
 | Percorso | Contenuto |
 |---|---|
 | `js/core/` | Regole, generatore, risolutore, stelle: nessuna grafica |
-| `js/data/` | Forme dei tabelloni (`layouts.js`) e livelli (`levels.js`) |
+| `js/data/` | Forme (`layouts.js`), livelli (`levels.js`), sfida giornaliera (`daily.js`) |
 | `js/ui/` | Schermate, tabellone, animazioni |
 | `js/services/` | Salvataggio, progressione e caricamento dei temi |
 | `js/i18n/` | Testi |
@@ -72,7 +84,8 @@ npm run tune -- --write
 ```
 
 misura la difficoltà e sceglie una distribuzione vicina a quella voluta; infine
-`npm test` ne verifica validità e risolvibilità.
+`npm test` ne verifica validità e risolvibilità. Le forme esistenti non vanno
+modificate: cambierebbero anche le sfide giornaliere già giocate.
 
 **Tema dell'interfaccia:** copiare `themes/ui/petrolio.json`, cambiare `id`,
 nome e colori, aggiungere l'id a `ui` in `themes/index.json`.

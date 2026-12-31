@@ -1,9 +1,11 @@
+import { addDays, dateKey } from '../../core/dates.js';
 import { starsFor } from '../../core/scoring.js';
 import { createGame, newDealSeed } from '../../core/session.js';
+import { PENALTY, penaltyMs } from '../../core/timing.js';
 import { t } from '../../i18n/index.js';
-import { levelNumber, nextLevel } from '../../services/progress.js';
+import { nextMatch } from '../../services/matches.js';
 import {
-  clearGame, loadGame, recordStart, recordWin, saveGame, settings,
+  clearGame, dailyRecord, levelRecord, loadGame, recordStart, recordWin, saveGame, settings, timedRecord,
 } from '../../services/storage.js';
 import { BoardView } from '../boardView.js';
 import { closeDialog, openDialog } from '../dialog.js';
@@ -34,16 +36,23 @@ class Stopwatch {
   }
 }
 
-export function gameScreen(app, { level }) {
+const LOW_TIME = 15000;
+const bestOf = { classic: levelRecord, timed: timedRecord, daily: dailyRecord };
+
+export function gameScreen(app, { match }) {
   const { collection } = app;
+  const { key, mode, id: recordId, level, limitMs } = match;
+  const timed = mode === 'timed';
   let game;
   let view;
   let clock;
   let busy = false; // finestra aperta o partita conclusa
+  let startedOn; // giorno d'inizio, per la serie delle sfide giornaliere
   let toastTimer;
 
   const pairs = h('span', { class: 'pairs' });
-  const timer = h('span', { class: 'timer', hidden: !settings().showTimer });
+  const timer = h('span', { class: 'timer', hidden: !timed && !settings().showTimer });
+  if (timed) timer.setAttribute('aria-label', t('game.timeLeft'));
   const stage = h('div', { class: 'stage' });
   const trayBox = h('div', { class: 'tray-box' });
   const toast = h('p', { class: 'toast', role: 'status' });
@@ -56,7 +65,7 @@ export function gameScreen(app, { level }) {
 
   const el = h('main', { class: 'screen game' },
     h('header', { class: 'topbar' },
-      h('div', { class: 'level-info' }, h('h1', {}, t('levels.name', { n: levelNumber(level), name: level.name })), pairs),
+      h('div', { class: 'level-info' }, h('h1', {}, match.title), pairs),
       timer,
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('game.pause'), onclick: pause }, icon('pause'))),
     stage,
@@ -65,48 +74,75 @@ export function gameScreen(app, { level }) {
   el.classList.toggle('no-dim', !settings().dimBlocked);
   el.classList.toggle('no-index', !settings().showIndex);
 
-  const ticker = setInterval(() => { timer.textContent = formatTime(clock.elapsed); }, 250);
+  /** Tempo di gioco; a tempo comprende le penalità degli aiuti. */
+  const elapsed = () => clock.elapsed + (timed ? penaltyMs(game.counters) : 0);
+
+  function showTime() {
+    if (!timed) {
+      timer.textContent = formatTime(elapsed());
+      return;
+    }
+    const left = Math.max(0, limitMs - elapsed());
+    timer.textContent = formatTime(Math.ceil(left / 1000) * 1000);
+    timer.classList.toggle('low', left <= LOW_TIME);
+  }
+
+  /** Aggiorna il tempo e chiude la partita quando è scaduto. */
+  function tick() {
+    showTime();
+    if (!timed || busy || elapsed() < limitMs) return false;
+    clearGame(key);
+    showTimeout();
+    return true;
+  }
+  const ticker = setInterval(tick, 200);
   const onVisibility = () => {
     if (document.hidden) {
       clock.stop();
       persist();
+      if (timed) pause(); // al ritorno si riparte solo quando si è pronti
     } else if (!busy) clock.start();
   };
   document.addEventListener('visibilitychange', onVisibility);
 
   /** Salva la partita in corso; prima della prima mossa non c'è nulla da salvare. */
   function persist() {
-    if (game.status !== 'won' && game.counters.moves > 0) {
-      saveGame(level.id, { ...game.toJSON(), elapsed: clock.elapsed });
+    const expired = timed && elapsed() >= limitMs;
+    if (game.status !== 'won' && game.counters.moves > 0 && !expired) {
+      saveGame(key, { ...game.toJSON(), elapsed: clock.elapsed, startedOn });
     }
   }
 
-  /** Riprende la partita salvata del livello, se c'è. */
+  /** Riprende la partita salvata, se c'è. */
   function open() {
-    const saved = loadGame(level.id);
+    const saved = loadGame(key);
     const resumed = createGame(level, collection.size);
-    if (saved && resumed.restore(saved, collection.size)) start(resumed, saved.elapsed);
-    else start();
-    if (game.status === 'lost') showLoss();
+    if (saved && resumed.restore(saved, collection.size)) {
+      start(resumed, saved.elapsed, saved.startedOn);
+      if (game.status === 'lost') showLoss();
+      else if (timed) pause();
+    } else start();
   }
 
   const restart = () => reset(game.seed);
   const newDeal = () => reset(newDealSeed(level, Date.now()));
 
   function reset(seed) {
-    clearGame(level.id);
+    clearGame(key);
     start(createGame({ ...level, seed }, collection.size));
   }
 
-  function start(newGame = createGame(level, collection.size), elapsed = 0) {
+  function start(newGame = createGame(level, collection.size), played = 0, since = dateKey()) {
     view?.destroy();
     game = newGame;
-    clock = new Stopwatch(elapsed);
+    clock = new Stopwatch(played);
+    startedOn = since;
+    el.classList.remove('concealed');
     view = new BoardView({ game, collection, onPick: pick });
     stage.replaceChildren(view.board);
     trayBox.replaceChildren(view.tray, view.fx);
-    timer.textContent = formatTime(elapsed);
     busy = false;
+    showTime();
     clock.start();
     update();
   }
@@ -124,14 +160,20 @@ export function gameScreen(app, { level }) {
     if (text) toastTimer = setTimeout(() => say(''), 2800);
   }
 
+  /** Sfida completata nel giorno giusto, o iniziata allora e finita dopo mezzanotte. */
+  function isOnTime() {
+    const today = dateKey();
+    return recordId === today || (startedOn === recordId && today === addDays(recordId, 1));
+  }
+
   async function pick(id) {
-    if (busy) return;
+    if (busy || tick()) return;
     const result = game.pick(id);
     if (result.type === 'blocked') {
       view.shake(id);
       return;
     }
-    if (game.counters.moves === 1) recordStart();
+    if (game.counters.moves === 1) recordStart(mode);
     say('');
     update();
     const over = game.status !== 'playing';
@@ -140,34 +182,44 @@ export function gameScreen(app, { level }) {
       clock.stop();
     }
     // La vittoria si salva subito: chiudere l'app durante l'animazione non la perde.
-    const stars = starsFor(game.counters);
+    const time = elapsed();
+    const stars = timed ? undefined : starsFor(game.counters);
+    let improved = false;
     if (game.status === 'won') {
-      recordWin(level.id, { stars, time: clock.elapsed });
-      clearGame(level.id);
+      improved = recordWin(mode, recordId, {
+        bestTime: time, stars, onTime: mode === 'daily' ? isOnTime() : undefined,
+      });
+      clearGame(key);
     } else persist();
     await view.animatePick(result);
-    if (over && el.isConnected) (game.status === 'won' ? showWin(stars) : showLoss());
+    if (over && el.isConnected) (game.status === 'won' ? showWin({ stars, time, improved }) : showLoss());
   }
 
+  const sayPenalty = (kind) => {
+    showTime();
+    say(timed ? t('game.penalty', { n: PENALTY[kind] }) : '');
+  };
+
   function undo() {
-    if (busy || !game.undo()) return;
-    say('');
+    if (busy || tick() || !game.undo()) return;
+    sayPenalty('undos');
     view.sync();
     update();
     persist();
   }
 
   function hint() {
-    if (busy) return;
+    if (busy || tick()) return;
     const { status, tiles } = game.hint();
     view.hint(tiles);
     persist();
-    if (!tiles.length) say(t(status === 'unsolvable' ? 'game.hintUnsolvable' : 'game.hintFull'));
+    if (tiles.length) sayPenalty('hints');
+    else say(t(status === 'unsolvable' ? 'game.hintUnsolvable' : 'game.hintFull'));
   }
 
   function shuffle() {
     game.shuffle();
-    say('');
+    sayPenalty('shuffles');
     view.build();
     update();
     persist();
@@ -177,13 +229,19 @@ export function gameScreen(app, { level }) {
   async function ask(options, handlers) {
     busy = true;
     clock.stop();
+    // A tempo il tabellone si nasconde: la pausa non serve a studiarlo.
+    el.classList.toggle('concealed', timed);
     const choice = await openDialog(options);
     if (!el.isConnected) return;
     handlers[choice]?.();
     if (!['resume', 'no', 'undo', 'shuffle'].includes(choice)) return;
     busy = false;
+    el.classList.remove('concealed');
     if (!document.hidden) clock.start();
   }
+
+  // La distribuzione cambia solo in classica: altrove i tempi devono essere confrontabili.
+  const newDealAction = mode === 'classic' ? [{ id: 'newDeal', label: t('pause.newDeal') }] : [];
 
   function pause() {
     if (busy) return;
@@ -192,7 +250,7 @@ export function gameScreen(app, { level }) {
       actions: [
         { id: 'resume', label: t('pause.resume') },
         { id: 'restart', label: t('pause.restart') },
-        { id: 'newDeal', label: t('pause.newDeal') },
+        ...newDealAction,
         { id: 'menu', label: t('pause.menu') },
       ],
       cancel: 'resume',
@@ -200,16 +258,30 @@ export function gameScreen(app, { level }) {
   }
 
   function askShuffle() {
-    if (busy) return;
+    if (busy || tick()) return;
     ask({
       title: t('shuffle.title'),
-      body: [h('p', {}, t('shuffle.text'))],
+      body: [h('p', {}, timed
+        ? t('shuffle.timed', { n: PENALTY.shuffles })
+        : t('shuffle.text'))],
       actions: [
         { id: 'shuffle', label: t('shuffle.confirm') },
         { id: 'no', label: t('shuffle.cancel') },
       ],
       cancel: 'no',
     }, { shuffle });
+  }
+
+  function showTimeout() {
+    ask({
+      title: t('timeout.title'),
+      body: [h('p', {}, t('timeout.text', { n: game.pairsLeft }))],
+      actions: [
+        { id: 'restart', label: t('timeout.retry') },
+        { id: 'menu', label: t('pause.menu') },
+      ],
+      cancel: 'menu',
+    }, { restart, menu: goHome });
   }
 
   function showLoss() {
@@ -231,32 +303,35 @@ export function gameScreen(app, { level }) {
     });
   }
 
-  function showWin(stars) {
+  function showWin({ stars, time, improved }) {
     const { moves, undos, hints, shuffles } = game.counters;
-    const next = nextLevel(level);
+    const next = nextMatch(match);
     const rows = [
-      ['time', formatTime(clock.elapsed)],
+      ['time', formatTime(time)],
+      ...(timed
+        ? [['penalty', formatTime(penaltyMs(game.counters))], ['limit', formatTime(limitMs)]]
+        : []),
+      ['best', formatTime(bestOf[mode](recordId).bestTime)],
       ['moves', moves],
-      ['undos', undos],
-      ['hints', hints],
-      ['shuffles', shuffles],
+      ...(timed ? [] : [['undos', undos], ['hints', hints], ['shuffles', shuffles]]),
     ];
     ask({
-      title: t('won.title'),
+      title: t(mode === 'daily' ? 'won.daily' : 'won.title'),
       body: [
-        starRow(stars),
-        h('dl', { class: 'summary' }, rows.map(([key, value]) => h('div', {},
-          h('dt', {}, t(`won.${key}`)), h('dd', {}, String(value))))),
-      ],
+        stars ? starRow(stars) : null,
+        improved ? h('p', { class: 'record' }, t('won.record')) : null,
+        h('dl', { class: 'summary' }, rows.map(([name, value]) => h('div', {},
+          h('dt', {}, t(`won.${name}`)), h('dd', {}, String(value))))),
+      ].filter(Boolean),
       actions: [
         ...(next ? [{ id: 'next', label: t('won.next') }] : []),
         { id: 'restart', label: t('won.replay') },
-        { id: 'newDeal', label: t('pause.newDeal') },
+        ...newDealAction,
         { id: 'menu', label: t('pause.menu') },
       ],
       cancel: 'menu',
     }, {
-      next: () => openScreen('game', { level: next }), restart, newDeal, menu: goHome,
+      next: () => openScreen('game', { match: next }), restart, newDeal, menu: goHome,
     });
   }
 

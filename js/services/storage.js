@@ -1,10 +1,14 @@
 // Salvataggio automatico in LocalStorage. Il prefisso evita conflitti con
 // altri progetti pubblicati sullo stesso dominio github.io.
-//   .../save        impostazioni, livelli completati, statistiche
-//   .../game/<id>   partita in corso di ciascun livello
+//   .../save         impostazioni, risultati, statistiche
+//   .../game/<key>   partita in corso (key: vedi services/matches.js)
+
+import { DAILY_HISTORY } from '../core/daily.js';
+import { addDays, dateKey, isDateKey } from '../core/dates.js';
 
 const PREFIX = 'mahjong-solitaire/';
-const VERSION = 1;
+const VERSION = 2;
+const MODES = ['classic', 'timed', 'daily'];
 
 const defaults = () => ({
   version: VERSION,
@@ -16,8 +20,11 @@ const defaults = () => ({
     showTimer: false,
   },
   levels: {}, // id -> { stars, bestTime }
-  stats: { played: 0, won: 0 },
-  lastGame: null, // livello dell'ultima partita interrotta
+  timed: {}, // id -> { bestTime }, penalità comprese
+  daily: {}, // data -> { stars, bestTime, onTime }
+  stats: Object.fromEntries(MODES.map((m) => [m, { played: 0, won: 0 }])),
+  lastGame: null, // key dell'ultima partita interrotta
+  lastMode: 'classic',
 });
 
 function read(key) {
@@ -36,15 +43,19 @@ function write(key, value) {
   }
 }
 
+/** Nella versione 1 le statistiche riguardavano solo la modalità classica. */
+const upgradeStats = (stats) => (stats && 'played' in stats ? { classic: stats } : stats);
+
 function load() {
   const base = defaults();
   const saved = read('save');
-  if (saved?.version !== VERSION) return base;
+  if (saved?.version !== 1 && saved?.version !== VERSION) return base;
   return {
     ...base,
     ...saved,
+    version: VERSION,
     settings: { ...base.settings, ...saved.settings },
-    stats: { ...base.stats, ...saved.stats },
+    stats: { ...base.stats, ...upgradeStats(saved.stats) },
   };
 }
 
@@ -52,49 +63,78 @@ const data = load();
 const save = () => write('save', data);
 
 export const settings = () => data.settings;
+export const stats = () => data.stats;
+export const lastMode = () => data.lastMode;
 export const levelRecord = (id) => data.levels[id];
+export const timedRecord = (id) => data.timed[id];
+export const dailyRecord = (date) => data.daily[date];
+export const dailyRecords = () => data.daily;
 
 export function setSetting(name, value) {
   data.settings[name] = value;
   save();
 }
 
-export function recordStart() {
-  data.stats.played++;
+/** Unisce due risultati tenendo il meglio di ciascun campo. */
+function best(old, record) {
+  const merged = { bestTime: Math.min(record.bestTime, old?.bestTime ?? Infinity) };
+  if (record.stars) merged.stars = Math.max(record.stars, old?.stars ?? 0);
+  if (record.onTime !== undefined) merged.onTime = record.onTime || Boolean(old?.onTime);
+  return merged;
+}
+
+const TABLES = { classic: 'levels', timed: 'timed', daily: 'daily' };
+
+export function recordStart(mode) {
+  data.stats[mode].played++;
+  data.lastMode = mode;
   save();
 }
 
-export function recordWin(id, { stars, time }) {
-  const old = data.levels[id];
-  data.stats.won++;
-  data.levels[id] = {
-    stars: Math.max(stars, old?.stars ?? 0),
-    bestTime: Math.min(time, old?.bestTime ?? Infinity),
-  };
+/** Registra una vittoria; true se migliora un miglior tempo precedente. */
+export function recordWin(mode, id, record) {
+  const table = data[TABLES[mode]];
+  const old = table[id];
+  table[id] = best(old, record);
+  data.stats[mode].won++;
   save();
+  return Boolean(old) && record.bestTime < old.bestTime;
 }
 
 // Partite in corso
 
 export const lastGame = () => data.lastGame;
-export const loadGame = (id) => read(`game/${id}`);
+export const loadGame = (key) => read(`game/${key}`);
 
-export function saveGame(id, snapshot) {
-  write(`game/${id}`, snapshot);
-  if (data.lastGame === id) return;
-  data.lastGame = id;
+export function saveGame(key, snapshot) {
+  write(`game/${key}`, snapshot);
+  if (data.lastGame === key) return;
+  data.lastGame = key;
   save();
 }
 
-export function clearGame(id) {
+export function clearGame(key) {
   try {
-    localStorage.removeItem(`${PREFIX}game/${id}`);
+    localStorage.removeItem(`${PREFIX}game/${key}`);
   } catch {
     // Archivio non accessibile: non c'era nulla da cancellare.
   }
-  if (data.lastGame !== id) return;
+  if (data.lastGame !== key) return;
   data.lastGame = null;
   save();
+}
+
+/** Elimina le partite interrotte di sfide non più giocabili. */
+export function clearOldDailyGames() {
+  const start = `${PREFIX}game/d-`;
+  const oldest = `${start}${addDays(dateKey(), -DAILY_HISTORY)}`;
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith(start) && k < oldest)
+      .forEach((k) => clearGame(k.slice(`${PREFIX}game/`.length)));
+  } catch {
+    // Archivio non accessibile.
+  }
 }
 
 // Trasferimento dei progressi tra browser, app installata e altri telefoni
@@ -102,8 +142,8 @@ export function clearGame(id) {
 const CODE_PREFIX = 'MJ1.';
 
 export function exportCode() {
-  const { levels, stats } = data;
-  return CODE_PREFIX + btoa(JSON.stringify({ levels, stats }));
+  const { levels, timed, daily } = data;
+  return CODE_PREFIX + btoa(JSON.stringify({ levels, timed, daily, stats: data.stats }));
 }
 
 /**
@@ -120,19 +160,28 @@ export function importCode(code) {
     return false;
   }
   if (!incoming?.levels || typeof incoming.levels !== 'object') return false;
-  for (const [id, record] of Object.entries(incoming.levels)) {
-    const stars = Number(record?.stars);
-    const bestTime = Number(record?.bestTime);
-    if (!/^\w{1,20}$/.test(id) || ![1, 2, 3].includes(stars) || !(bestTime > 0)) continue;
-    const old = data.levels[id];
-    data.levels[id] = {
-      stars: Math.max(stars, old?.stars ?? 0),
-      bestTime: Math.min(bestTime, old?.bestTime ?? Infinity),
-    };
-  }
-  for (const key of ['played', 'won']) {
-    const value = Number(incoming.stats?.[key]);
-    if (Number.isInteger(value) && value > data.stats[key]) data.stats[key] = value;
+
+  const isLevelId = (id) => /^\w{1,20}$/.test(id);
+  const merge = (table, validId, needsStars) => {
+    for (const [id, raw] of Object.entries(incoming[table] ?? {})) {
+      const record = { bestTime: Number(raw?.bestTime) };
+      if (needsStars) record.stars = Number(raw?.stars);
+      if (table === 'daily') record.onTime = raw?.onTime === true;
+      const ok = validId(id) && record.bestTime > 0
+        && (!needsStars || [1, 2, 3].includes(record.stars));
+      if (ok) data[table][id] = best(data[table][id], record);
+    }
+  };
+  merge('levels', isLevelId, true);
+  merge('timed', isLevelId, false);
+  merge('daily', isDateKey, true);
+
+  const incomingStats = upgradeStats(incoming.stats);
+  for (const mode of MODES) {
+    for (const key of ['played', 'won']) {
+      const value = Number(incomingStats?.[mode]?.[key]);
+      if (Number.isInteger(value) && value > data.stats[mode][key]) data.stats[mode][key] = value;
+    }
   }
   save();
   return true;

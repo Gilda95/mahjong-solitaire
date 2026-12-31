@@ -9,6 +9,25 @@ async function getJson(path) {
   return res.json();
 }
 
+/**
+ * Scarica un'immagine e la tiene in memoria. Il gioco parte solo quando ci
+ * sono tutte: nessuna tessera può apparire bianca per una rete lenta.
+ */
+async function loadImage(path, retries = 2) {
+  try {
+    const res = await fetch(url(path));
+    if (!res.ok) throw new Error(`${path}: ${res.status}`);
+    const objectUrl = URL.createObjectURL(await res.blob());
+    const img = new Image();
+    img.src = objectUrl;
+    await img.decode();
+    return objectUrl;
+  } catch (error) {
+    if (!retries) throw error;
+    return loadImage(path, retries - 1);
+  }
+}
+
 const index = getJson('index.json');
 
 /** Usa l'id salvato se esiste ancora, altrimenti quello predefinito. */
@@ -29,10 +48,9 @@ export async function applyUiTheme(id) {
 export async function loadCollection(id) {
   const folder = `tiles/${await resolve('tiles', id)}`;
   const { symbols, ...info } = await getJson(`${folder}/collection.json`);
-  for (const s of symbols) {
-    s.src = url(`${folder}/${s.image}`);
-    new Image().src = s.src; // precaricamento
-  }
+  await Promise.all(symbols.map(async (s) => {
+    s.src = await loadImage(`${folder}/${s.image}`);
+  }));
   return {
     ...info,
     size: symbols.length,

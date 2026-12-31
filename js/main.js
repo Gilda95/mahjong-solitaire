@@ -1,11 +1,13 @@
 import { t } from './i18n/index.js';
-import { settings } from './services/storage.js';
+import { clearOldDailyGames, settings } from './services/storage.js';
 import { applyUiTheme, loadCollection } from './services/themes.js';
 import { registerScreens, startRouter } from './ui/router.js';
+import { dailyScreen } from './ui/screens/daily.js';
 import { gameScreen } from './ui/screens/game.js';
 import { levelsScreen } from './ui/screens/levels.js';
 import { menuScreen } from './ui/screens/menu.js';
 import { settingsScreen } from './ui/screens/settings.js';
+import { statsScreen } from './ui/screens/stats.js';
 
 const root = document.getElementById('app');
 
@@ -24,9 +26,12 @@ try {
   registerScreens({
     menu: () => menuScreen(app),
     game: (params) => gameScreen(app, params),
-    levels: () => levelsScreen(),
+    levels: levelsScreen,
+    daily: dailyScreen,
+    stats: statsScreen,
     settings: () => settingsScreen(),
   });
+  clearOldDailyGames();
   startRouter(root);
 } catch (error) {
   console.error(error);

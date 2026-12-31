@@ -30,6 +30,8 @@ html, body {
 }
 
 #app { position: fixed; inset: 0; }
+.loading { position: absolute; inset: auto 0 45%; text-align: center; opacity: 0; animation: appear .3s .6s forwards; }
+@keyframes appear { to { opacity: .8; } }
 .app-error { display: grid; place-items: center; padding: 32px; text-align: center; }
 
 h1, h2, p, dl, dd { margin: 0; }
@@ -106,3 +108,5 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.dialog .record { color: var(--accent); font-weight: 600; }

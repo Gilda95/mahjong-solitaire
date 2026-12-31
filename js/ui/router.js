@@ -1,11 +1,13 @@
 // Navigazione tra schermate. Ogni schermata è una funzione(params) che
-// restituisce { el, onShow?, onBack?, destroy? }. onBack() === true significa
-// che la schermata ha gestito il gesto Indietro e resta aperta.
+// restituisce { el, onShow?, onBack?, destroy?, refreshOnReturn? }.
+// onBack() === true: la schermata ha gestito il gesto Indietro e resta aperta.
+// refreshOnReturn: va ridisegnata tornando all'app, perché dipende dalla data.
 
 const HOME = 'menu';
 const screens = {};
 let root;
 let current;
+let shown;
 let atHome = true;
 let leaving = false;
 
@@ -15,6 +17,7 @@ export function registerScreens(map) {
 
 function render(name, params) {
   current?.destroy?.();
+  shown = [name, params];
   atHome = name === HOME;
   current = screens[name](params);
   root.replaceChildren(current.el);
@@ -31,6 +34,9 @@ export function startRouter(element) {
     }
     leaving = false;
     render(HOME);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && current.refreshOnReturn) render(...shown);
   });
   render(HOME);
 }

@@ -113,12 +113,80 @@
 .level:active:not(:disabled) { filter: brightness(.93); }
 .level-paused { position: absolute; top: 9px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: min(720px, 100%);
+  margin: 12px auto 0;
+  padding: 4px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+.tabs button { min-height: 44px; border: 0; border-radius: 10px; background: none; }
+.tabs button[aria-pressed="true"] { background: var(--button); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
+.note { width: min(720px, 100%); margin: 12px auto 0; color: var(--text-muted); font-size: 14px; }
+.level-time { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.level-time svg { width: 15px; height: 15px; }
+
+/* Sfida giornaliera */
+.daily .topbar, .stats .topbar, .settings .topbar { width: min(520px, 100%); margin: 0 auto; }
+.daily .note { width: min(520px, 100%); }
+.today { display: grid; gap: 10px; padding: 18px; text-align: center; }
+.today h2 { font-size: 21px; }
+.today h2::first-letter { text-transform: uppercase; }
+.today-result { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.muted-text { color: var(--text-muted); }
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: min(520px, 100%);
+  margin: 10px auto 8px;
+  text-align: center;
+}
+.day-name { color: var(--text-muted); font-size: 13px; }
+.day {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 48px;
+  padding: 2px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: none;
+  font-size: 16px;
+  line-height: 1.15;
+}
+.day.done { border-color: transparent; background: var(--button); }
+.day.is-today { border: 2px solid var(--accent); }
+.day-mark { display: inline-flex; color: var(--accent); }
+.day-mark svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.day-mark .icon-star svg { fill: currentColor; }
+.day .level-paused { top: 5px; right: 5px; width: 7px; height: 7px; }
+
+/* Statistiche */
+.stats .summary { margin-top: 16px; padding: 4px 18px; }
+.stats .summary div { min-height: 46px; align-items: center; }
+.stats .summary div:last-child { border: 0; }
+.stats .summary dd { font-size: 18px; }
+.times { border-collapse: separate; border-spacing: 0; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.times th { font-weight: 400; text-align: left; }
+.times th, .times td { padding: 11px 0; }
+.times td, .times thead th + th { text-align: right; }
+.times thead th { color: var(--text-muted); font-size: 14px; }
+.times tbody th, .times tbody td { border-top: 1px solid var(--panel-border); }
+.empty { padding: 18px; color: var(--text-muted); }
+
 /* Partita */
+.concealed .stage, .concealed .tray { visibility: hidden; }
+.timer.low { color: var(--warning); }
 .game { display: flex; flex-direction: column; gap: 6px; touch-action: none; }
 .game .topbar { width: min(720px, 100%); margin: 0 auto; }
 .level-info { margin-right: auto; }
 .pairs { color: var(--text-muted); font-size: 15px; }
-.timer { font-variant-numeric: tabular-nums; font-size: 19px; }
+.timer { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; }
 .stage { position: relative; flex: 1; min-height: 0; }
 .board { position: absolute; inset: 0; }
 .controls { display: grid; gap: 10px; width: min(440px, 100%); margin: 0 auto; }

@@ -1,8 +1,7 @@
 import { t } from '../../i18n/index.js';
 import { exportCode, importCode, setSetting, settings } from '../../services/storage.js';
 import { openDialog } from '../dialog.js';
-import { h, icon } from '../dom.js';
-import { goHome } from '../router.js';
+import { h, header } from '../dom.js';
 
 function toggle(name) {
   const input = h('input', {
@@ -71,9 +70,7 @@ const action = (key, onclick) => h('button', { class: 'row row-btn', type: 'butt
 export function settingsScreen() {
   return {
     el: h('main', { class: 'screen scroll settings' },
-      h('header', { class: 'topbar' },
-        h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('back'), onclick: goHome }, icon('back')),
-        h('h1', {}, t('menu.settings'))),
+      header(t('menu.settings')),
       h('section', { class: 'panel' },
         toggle('dimBlocked'),
         toggle('showIndex'),
