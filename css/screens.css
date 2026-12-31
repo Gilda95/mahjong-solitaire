@@ -103,7 +103,9 @@
   padding: 2px 0 8px;
 }
 .levels { display: flex; flex-direction: column; }
-.levels .topbar { width: min(720px, 100%); margin: 0 auto; }
+.levels .topbar { flex: none; height: 52px; width: min(720px, 100%); margin: 0 auto; }
+.levels .pairs { white-space: nowrap; }
+.levels .tabs { flex: none; }
 .level-list { flex: 1; min-height: 0; margin-top: 12px; }
 .level {
   position: relative;
@@ -111,7 +113,7 @@
   justify-items: center;
   align-content: center;
   gap: 6px;
-  min-height: 84px;
+  height: 100px; /* uguale nelle due modalità, con o senza il tempo */
   padding: 8px 4px;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
@@ -138,7 +140,7 @@
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
 }
-.tabs button { min-height: 44px; border: 0; border-radius: 10px; background: none; }
+.tabs button { height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; }
 .tabs button[aria-pressed="true"] { background: var(--button); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
 .note { width: min(520px, 100%); margin: 12px auto 0; color: var(--text-muted); font-size: 14px; }
 .level-time { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums; }
