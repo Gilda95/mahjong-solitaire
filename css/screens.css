@@ -20,6 +20,7 @@
 .menu-item small, .row small { color: var(--accent); font-size: 14px; }
 .menu-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .menu-pair .menu-item { flex-direction: column; justify-content: center; padding-inline: 8px; }
+.version { align-self: flex-start; padding-top: 8px; color: var(--text-muted); font-size: 12px; line-height: 1; }
 
 /* Impostazioni */
 .settings { overflow-y: auto; }

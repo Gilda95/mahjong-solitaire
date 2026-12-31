@@ -37,6 +37,9 @@ npm test
 4. Dopo uno o due minuti il gioco è su
    `https://NOME-UTENTE.github.io/mahjong-solitaire/`.
 
+A ogni pubblicazione aumentare la versione in `js/version.js` e `package.json`:
+compare in basso a sinistra nel menu.
+
 ## Installazione sul telefono
 
 - **iPhone:** aprire l'indirizzo in Safari, *Condividi > Aggiungi alla

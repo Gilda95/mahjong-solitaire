@@ -5,6 +5,7 @@ export default {
   soon: 'In arrivo',
   back: 'Indietro',
 
+  'menu.version': 'v{n}',
   'menu.play': 'Gioca',
   'menu.classic': 'Modalità classica',
   'menu.timed': 'Modalità a tempo',

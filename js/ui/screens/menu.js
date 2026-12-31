@@ -1,6 +1,7 @@
 import { levels } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
 import { levelRecord } from '../../services/storage.js';
+import { VERSION } from '../../version.js';
 import { h, icon } from '../dom.js';
 import { openScreen } from '../router.js';
 import { createTile } from '../tileView.js';
@@ -43,6 +44,7 @@ export function menuScreen(app) {
         item(t('menu.levels')),
         h('div', { class: 'menu-pair' },
           item(t('menu.stats')),
-          item(t('menu.settings'), () => openScreen('settings'))))),
+          item(t('menu.settings'), () => openScreen('settings')))),
+      h('footer', { class: 'version' }, t('menu.version', { n: VERSION }))),
   };
 }

@@ -7,6 +7,7 @@ import { Game } from '../js/core/game.js';
 import { createRng } from '../js/core/rng.js';
 import { starsFor } from '../js/core/scoring.js';
 import { SYMBOL_COUNT, createGame } from '../js/core/session.js';
+import { VERSION } from '../js/version.js';
 import { layouts, levels } from '../js/data/levels.js';
 
 // 144 tessere entro 8x8: il caso peggiore previsto per i livelli futuri.
@@ -218,4 +219,9 @@ test('stelle: annullamenti e suggerimenti incidono', () => {
   assert.equal(s(0, 0, 1), 2);
   assert.equal(s(9, 0, 0), 1);
   assert.equal(s(0, 0, 2), 1);
+});
+
+test('la versione mostrata coincide con package.json', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(VERSION, pkg.version);
 });
