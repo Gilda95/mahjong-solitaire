@@ -1,0 +1,265 @@
+{
+ "id": "cats",
+ "name": "Gatti",
+ "preview": [
+  "ginger-face",
+  "black",
+  "siamese-face",
+  "white",
+  "calico-face"
+ ],
+ "symbols": [
+  {
+   "id": "ginger-face",
+   "family": "ginger",
+   "image": "ginger-face.svg",
+   "label": "Soriano rosso, muso"
+  },
+  {
+   "id": "ginger",
+   "family": "ginger",
+   "image": "ginger.svg",
+   "label": "Soriano rosso"
+  },
+  {
+   "id": "black-face",
+   "family": "black",
+   "image": "black-face.svg",
+   "label": "Nero, muso"
+  },
+  {
+   "id": "black",
+   "family": "black",
+   "image": "black.svg",
+   "label": "Nero"
+  },
+  {
+   "id": "siamese-face",
+   "family": "siamese",
+   "image": "siamese-face.svg",
+   "label": "Siamese, muso"
+  },
+  {
+   "id": "siamese",
+   "family": "siamese",
+   "image": "siamese.svg",
+   "label": "Siamese"
+  },
+  {
+   "id": "calico-face",
+   "family": "calico",
+   "image": "calico-face.svg",
+   "label": "Tricolore, muso"
+  },
+  {
+   "id": "calico",
+   "family": "calico",
+   "image": "calico.svg",
+   "label": "Tricolore"
+  },
+  {
+   "id": "tuxedo-face",
+   "family": "tuxedo",
+   "image": "tuxedo-face.svg",
+   "label": "Smoking, muso"
+  },
+  {
+   "id": "tuxedo",
+   "family": "tuxedo",
+   "image": "tuxedo.svg",
+   "label": "Smoking"
+  },
+  {
+   "id": "white-face",
+   "family": "white",
+   "image": "white-face.svg",
+   "label": "Bianco, muso"
+  },
+  {
+   "id": "white",
+   "family": "white",
+   "image": "white.svg",
+   "label": "Bianco"
+  },
+  {
+   "id": "chartreux-face",
+   "family": "chartreux",
+   "image": "chartreux-face.svg",
+   "label": "Certosino, muso"
+  },
+  {
+   "id": "chartreux",
+   "family": "chartreux",
+   "image": "chartreux.svg",
+   "label": "Certosino"
+  },
+  {
+   "id": "persian-face",
+   "family": "persian",
+   "image": "persian-face.svg",
+   "label": "Persiano, muso"
+  },
+  {
+   "id": "persian",
+   "family": "persian",
+   "image": "persian.svg",
+   "label": "Persiano"
+  },
+  {
+   "id": "mainecoon-face",
+   "family": "mainecoon",
+   "image": "mainecoon-face.svg",
+   "label": "Maine Coon, muso"
+  },
+  {
+   "id": "mainecoon",
+   "family": "mainecoon",
+   "image": "mainecoon.svg",
+   "label": "Maine Coon"
+  },
+  {
+   "id": "sphynx-face",
+   "family": "sphynx",
+   "image": "sphynx-face.svg",
+   "label": "Sphynx, muso"
+  },
+  {
+   "id": "sphynx",
+   "family": "sphynx",
+   "image": "sphynx.svg",
+   "label": "Sphynx"
+  },
+  {
+   "id": "bengal-face",
+   "family": "bengal",
+   "image": "bengal-face.svg",
+   "label": "Bengala, muso"
+  },
+  {
+   "id": "bengal",
+   "family": "bengal",
+   "image": "bengal.svg",
+   "label": "Bengala"
+  },
+  {
+   "id": "fold-face",
+   "family": "fold",
+   "image": "fold-face.svg",
+   "label": "Scottish Fold, muso"
+  },
+  {
+   "id": "fold",
+   "family": "fold",
+   "image": "fold.svg",
+   "label": "Scottish Fold"
+  },
+  {
+   "id": "silver-face",
+   "family": "silver",
+   "image": "silver-face.svg",
+   "label": "Soriano grigio, muso"
+  },
+  {
+   "id": "silver",
+   "family": "silver",
+   "image": "silver.svg",
+   "label": "Soriano grigio"
+  },
+  {
+   "id": "tortie-face",
+   "family": "tortie",
+   "image": "tortie-face.svg",
+   "label": "Tartarugato, muso"
+  },
+  {
+   "id": "tortie",
+   "family": "tortie",
+   "image": "tortie.svg",
+   "label": "Tartarugato"
+  },
+  {
+   "id": "birman-face",
+   "family": "birman",
+   "image": "birman-face.svg",
+   "label": "Birmano, muso"
+  },
+  {
+   "id": "birman",
+   "family": "birman",
+   "image": "birman.svg",
+   "label": "Birmano"
+  },
+  {
+   "id": "abyssinian-face",
+   "family": "abyssinian",
+   "image": "abyssinian-face.svg",
+   "label": "Abissino, muso"
+  },
+  {
+   "id": "abyssinian",
+   "family": "abyssinian",
+   "image": "abyssinian.svg",
+   "label": "Abissino"
+  },
+  {
+   "id": "ragdoll-face",
+   "family": "ragdoll",
+   "image": "ragdoll-face.svg",
+   "label": "Ragdoll, muso"
+  },
+  {
+   "id": "ragdoll",
+   "family": "ragdoll",
+   "image": "ragdoll.svg",
+   "label": "Ragdoll"
+  },
+  {
+   "id": "norwegian-face",
+   "family": "norwegian",
+   "image": "norwegian-face.svg",
+   "label": "Norvegese, muso"
+  },
+  {
+   "id": "norwegian",
+   "family": "norwegian",
+   "image": "norwegian.svg",
+   "label": "Norvegese"
+  },
+  {
+   "id": "devon-face",
+   "family": "devon",
+   "image": "devon-face.svg",
+   "label": "Devon Rex, muso"
+  },
+  {
+   "id": "devon",
+   "family": "devon",
+   "image": "devon.svg",
+   "label": "Devon Rex"
+  },
+  {
+   "id": "cow-face",
+   "family": "cow",
+   "image": "cow-face.svg",
+   "label": "Pezzato, muso"
+  },
+  {
+   "id": "cow",
+   "family": "cow",
+   "image": "cow.svg",
+   "label": "Pezzato"
+  },
+  {
+   "id": "havana-face",
+   "family": "havana",
+   "image": "havana-face.svg",
+   "label": "Havana, muso"
+  },
+  {
+   "id": "havana",
+   "family": "havana",
+   "image": "havana.svg",
+   "label": "Havana"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "id": "dogs",
+ "name": "Cani",
+ "preview": [
+  "shiba-face",
+  "dachshund",
+  "dalmatian-face",
+  "corgi",
+  "husky-face"
+ ],
+ "symbols": [
+  {
+   "id": "shiba-face",
+   "family": "shiba",
+   "image": "shiba-face.svg",
+   "label": "Shiba, muso"
+  },
+  {
+   "id": "shiba",
+   "family": "shiba",
+   "image": "shiba.svg",
+   "label": "Shiba"
+  },
+  {
+   "id": "dachshund-face",
+   "family": "dachshund",
+   "image": "dachshund-face.svg",
+   "label": "Bassotto, muso"
+  },
+  {
+   "id": "dachshund",
+   "family": "dachshund",
+   "image": "dachshund.svg",
+   "label": "Bassotto"
+  },
+  {
+   "id": "dalmatian-face",
+   "family": "dalmatian",
+   "image": "dalmatian-face.svg",
+   "label": "Dalmata, muso"
+  },
+  {
+   "id": "dalmatian",
+   "family": "dalmatian",
+   "image": "dalmatian.svg",
+   "label": "Dalmata"
+  },
+  {
+   "id": "husky-face",
+   "family": "husky",
+   "image": "husky-face.svg",
+   "label": "Husky, muso"
+  },
+  {
+   "id": "husky",
+   "family": "husky",
+   "image": "husky.svg",
+   "label": "Husky"
+  },
+  {
+   "id": "corgi-face",
+   "family": "corgi",
+   "image": "corgi-face.svg",
+   "label": "Corgi, muso"
+  },
+  {
+   "id": "corgi",
+   "family": "corgi",
+   "image": "corgi.svg",
+   "label": "Corgi"
+  },
+  {
+   "id": "pug-face",
+   "family": "pug",
+   "image": "pug-face.svg",
+   "label": "Carlino, muso"
+  },
+  {
+   "id": "pug",
+   "family": "pug",
+   "image": "pug.svg",
+   "label": "Carlino"
+  },
+  {
+   "id": "poodle-face",
+   "family": "poodle",
+   "image": "poodle-face.svg",
+   "label": "Barboncino, muso"
+  },
+  {
+   "id": "poodle",
+   "family": "poodle",
+   "image": "poodle.svg",
+   "label": "Barboncino"
+  },
+  {
+   "id": "beagle-face",
+   "family": "beagle",
+   "image": "beagle-face.svg",
+   "label": "Beagle, muso"
+  },
+  {
+   "id": "beagle",
+   "family": "beagle",
+   "image": "beagle.svg",
+   "label": "Beagle"
+  },
+  {
+   "id": "golden-face",
+   "family": "golden",
+   "image": "golden-face.svg",
+   "label": "Golden retriever, muso"
+  },
+  {
+   "id": "golden",
+   "family": "golden",
+   "image": "golden.svg",
+   "label": "Golden retriever"
+  },
+  {
+   "id": "collie-face",
+   "family": "collie",
+   "image": "collie-face.svg",
+   "label": "Border collie, muso"
+  },
+  {
+   "id": "collie",
+   "family": "collie",
+   "image": "collie.svg",
+   "label": "Border collie"
+  },
+  {
+   "id": "frenchie-face",
+   "family": "frenchie",
+   "image": "frenchie-face.svg",
+   "label": "Bulldog francese, muso"
+  },
+  {
+   "id": "frenchie",
+   "family": "frenchie",
+   "image": "frenchie.svg",
+   "label": "Bulldog francese"
+  },
+  {
+   "id": "chihuahua-face",
+   "family": "chihuahua",
+   "image": "chihuahua-face.svg",
+   "label": "Chihuahua, muso"
+  },
+  {
+   "id": "chihuahua",
+   "family": "chihuahua",
+   "image": "chihuahua.svg",
+   "label": "Chihuahua"
+  },
+  {
+   "id": "yorkie-face",
+   "family": "yorkie",
+   "image": "yorkie-face.svg",
+   "label": "Yorkshire, muso"
+  },
+  {
+   "id": "yorkie",
+   "family": "yorkie",
+   "image": "yorkie.svg",
+   "label": "Yorkshire"
+  },
+  {
+   "id": "maltese-face",
+   "family": "maltese",
+   "image": "maltese-face.svg",
+   "label": "Maltese, muso"
+  },
+  {
+   "id": "maltese",
+   "family": "maltese",
+   "image": "maltese.svg",
+   "label": "Maltese"
+  },
+  {
+   "id": "schnauzer-face",
+   "family": "schnauzer",
+   "image": "schnauzer-face.svg",
+   "label": "Schnauzer, muso"
+  },
+  {
+   "id": "schnauzer",
+   "family": "schnauzer",
+   "image": "schnauzer.svg",
+   "label": "Schnauzer"
+  },
+  {
+   "id": "shepherd-face",
+   "family": "shepherd",
+   "image": "shepherd-face.svg",
+   "label": "Pastore tedesco, muso"
+  },
+  {
+   "id": "shepherd",
+   "family": "shepherd",
+   "image": "shepherd.svg",
+   "label": "Pastore tedesco"
+  },
+  {
+   "id": "samoyed-face",
+   "family": "samoyed",
+   "image": "samoyed-face.svg",
+   "label": "Samoiedo, muso"
+  },
+  {
+   "id": "samoyed",
+   "family": "samoyed",
+   "image": "samoyed.svg",
+   "label": "Samoiedo"
+  },
+  {
+   "id": "bulldog-face",
+   "family": "bulldog",
+   "image": "bulldog-face.svg",
+   "label": "Bulldog inglese, muso"
+  },
+  {
+   "id": "bulldog",
+   "family": "bulldog",
+   "image": "bulldog.svg",
+   "label": "Bulldog inglese"
+  },
+  {
+   "id": "cocker-face",
+   "family": "cocker",
+   "image": "cocker-face.svg",
+   "label": "Cocker spaniel, muso"
+  },
+  {
+   "id": "cocker",
+   "family": "cocker",
+   "image": "cocker.svg",
+   "label": "Cocker spaniel"
+  },
+  {
+   "id": "bernese-face",
+   "family": "bernese",
+   "image": "bernese-face.svg",
+   "label": "Bovaro del Bernese, muso"
+  },
+  {
+   "id": "bernese",
+   "family": "bernese",
+   "image": "bernese.svg",
+   "label": "Bovaro del Bernese"
+  },
+  {
+   "id": "greyhound-face",
+   "family": "greyhound",
+   "image": "greyhound-face.svg",
+   "label": "Levriero, muso"
+  },
+  {
+   "id": "greyhound",
+   "family": "greyhound",
+   "image": "greyhound.svg",
+   "label": "Levriero"
+  }
+ ]
+}

@@ -140,6 +140,9 @@ aggiunta eseguire `npm run offline`. Servono almeno 4 simboli; con
 quasi trasparente, così va bene con tutti i colori) e il suo `<id>.json`, poi l'id a
 `backgrounds` in `themes/index.json`.
 
+**Tessere illustrate:** i set cani, gatti, Cina e Giappone si generano con
+`python3 tools/build_illustrated.py`; i disegni sono in `tools/illustrated/`.
+
 **Obiettivi e premi:** una voce in `js/data/achievements.js` e i testi in
 `js/i18n/it.js`. Il premio è un avatar, un colore, uno sfondo o una collezione già
 presenti in `themes/`: restano chiusi fino al raggiungimento dell'obiettivo. I

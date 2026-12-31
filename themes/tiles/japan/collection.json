@@ -1,0 +1,265 @@
+{
+ "id": "japan",
+ "name": "Giappone",
+ "preview": [
+  "torii",
+  "daruma",
+  "sakura",
+  "onigiri",
+  "maneki-neko"
+ ],
+ "symbols": [
+  {
+   "id": "daruma",
+   "family": "daruma",
+   "image": "daruma.svg",
+   "label": "Daruma"
+  },
+  {
+   "id": "torii",
+   "family": "torii",
+   "image": "torii.svg",
+   "label": "Torii"
+  },
+  {
+   "id": "maneki-neko",
+   "family": "maneki-neko",
+   "image": "maneki-neko.svg",
+   "label": "Maneki neko"
+  },
+  {
+   "id": "koi",
+   "family": "koi",
+   "image": "koi.svg",
+   "label": "Carpa koi"
+  },
+  {
+   "id": "crane",
+   "family": "crane",
+   "image": "crane.svg",
+   "label": "Gru"
+  },
+  {
+   "id": "fuji",
+   "family": "fuji",
+   "image": "fuji.svg",
+   "label": "Monte Fuji"
+  },
+  {
+   "id": "sakura",
+   "family": "sakura",
+   "image": "sakura.svg",
+   "label": "Fiore di ciliegio"
+  },
+  {
+   "id": "kokeshi",
+   "family": "kokeshi",
+   "image": "kokeshi.svg",
+   "label": "Kokeshi"
+  },
+  {
+   "id": "nigiri",
+   "family": "nigiri",
+   "image": "nigiri.svg",
+   "label": "Nigiri al salmone"
+  },
+  {
+   "id": "maki",
+   "family": "maki",
+   "image": "maki.svg",
+   "label": "Maki"
+  },
+  {
+   "id": "onigiri",
+   "family": "onigiri",
+   "image": "onigiri.svg",
+   "label": "Onigiri"
+  },
+  {
+   "id": "ramen",
+   "family": "ramen",
+   "image": "ramen.svg",
+   "label": "Ramen"
+  },
+  {
+   "id": "dango",
+   "family": "dango",
+   "image": "dango.svg",
+   "label": "Dango"
+  },
+  {
+   "id": "taiyaki",
+   "family": "taiyaki",
+   "image": "taiyaki.svg",
+   "label": "Taiyaki"
+  },
+  {
+   "id": "tempura",
+   "family": "tempura",
+   "image": "tempura.svg",
+   "label": "Gambero in tempura"
+  },
+  {
+   "id": "matcha",
+   "family": "matcha",
+   "image": "matcha.svg",
+   "label": "Tè matcha"
+  },
+  {
+   "id": "sake",
+   "family": "sake",
+   "image": "sake.svg",
+   "label": "Sakè"
+  },
+  {
+   "id": "folding-fan",
+   "family": "folding-fan",
+   "image": "folding-fan.svg",
+   "label": "Ventaglio pieghevole"
+  },
+  {
+   "id": "wagasa",
+   "family": "wagasa",
+   "image": "wagasa.svg",
+   "label": "Ombrello di carta"
+  },
+  {
+   "id": "geta",
+   "family": "geta",
+   "image": "geta.svg",
+   "label": "Geta"
+  },
+  {
+   "id": "kimono",
+   "family": "kimono",
+   "image": "kimono.svg",
+   "label": "Kimono"
+  },
+  {
+   "id": "kitsune",
+   "family": "kitsune",
+   "image": "kitsune.svg",
+   "label": "Maschera kitsune"
+  },
+  {
+   "id": "oni",
+   "family": "oni",
+   "image": "oni.svg",
+   "label": "Maschera oni"
+  },
+  {
+   "id": "tanuki",
+   "family": "tanuki",
+   "image": "tanuki.svg",
+   "label": "Tanuki"
+  },
+  {
+   "id": "snow-monkey",
+   "family": "snow-monkey",
+   "image": "snow-monkey.svg",
+   "label": "Macaco alle terme"
+  },
+  {
+   "id": "deer",
+   "family": "deer",
+   "image": "deer.svg",
+   "label": "Cervo di Nara"
+  },
+  {
+   "id": "great-wave",
+   "family": "great-wave",
+   "image": "great-wave.svg",
+   "label": "Onda"
+  },
+  {
+   "id": "chochin",
+   "family": "chochin",
+   "image": "chochin.svg",
+   "label": "Lanterna di carta"
+  },
+  {
+   "id": "toro",
+   "family": "toro",
+   "image": "toro.svg",
+   "label": "Lanterna di pietra"
+  },
+  {
+   "id": "furin",
+   "family": "furin",
+   "image": "furin.svg",
+   "label": "Campanella a vento"
+  },
+  {
+   "id": "koinobori",
+   "family": "koinobori",
+   "image": "koinobori.svg",
+   "label": "Koinobori"
+  },
+  {
+   "id": "origami",
+   "family": "origami",
+   "image": "origami.svg",
+   "label": "Gru di carta"
+  },
+  {
+   "id": "castle",
+   "family": "castle",
+   "image": "castle.svg",
+   "label": "Castello"
+  },
+  {
+   "id": "shinkansen",
+   "family": "shinkansen",
+   "image": "shinkansen.svg",
+   "label": "Treno Shinkansen"
+  },
+  {
+   "id": "katana",
+   "family": "katana",
+   "image": "katana.svg",
+   "label": "Katana"
+  },
+  {
+   "id": "samurai",
+   "family": "samurai",
+   "image": "samurai.svg",
+   "label": "Elmo samurai"
+  },
+  {
+   "id": "taiko",
+   "family": "taiko",
+   "image": "taiko.svg",
+   "label": "Tamburo taiko"
+  },
+  {
+   "id": "shamisen",
+   "family": "shamisen",
+   "image": "shamisen.svg",
+   "label": "Shamisen"
+  },
+  {
+   "id": "bonsai",
+   "family": "bonsai",
+   "image": "bonsai.svg",
+   "label": "Bonsai"
+  },
+  {
+   "id": "momiji",
+   "family": "momiji",
+   "image": "momiji.svg",
+   "label": "Foglia d'acero"
+  },
+  {
+   "id": "teru-teru",
+   "family": "teru-teru",
+   "image": "teru-teru.svg",
+   "label": "Teru teru bozu"
+  },
+  {
+   "id": "omamori",
+   "family": "omamori",
+   "image": "omamori.svg",
+   "label": "Omamori"
+  }
+ ]
+}

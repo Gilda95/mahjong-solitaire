@@ -20,17 +20,20 @@ export const groups = ['levels', 'timed', 'daily', 'games'];
 export const achievements = [
   // Livelli completati in classica o a tempo
   { id: 'first', group: 'levels', goal: 1, progress: (f) => f.completed, reward: 'avatar/raccoon' },
+  { id: 'levels5', group: 'levels', goal: 5, progress: (f) => f.completed, reward: 'tiles/dogs' },
   { id: 'beginner10', group: 'levels', goal: 10, progress: (f) => f.byTier.beginner, reward: 'ui/notte' },
   { id: 'intermediate10', group: 'levels', goal: 10, progress: (f) => f.byTier.intermediate, reward: 'tiles/cards' },
   { id: 'hard10', group: 'levels', goal: 10, progress: (f) => f.byTier.hard, reward: 'avatar/dragon' },
   { id: 'hardStars', group: 'levels', goal: 1, progress: (f) => f.hardThreeStars, reward: 'avatar/lion' },
   { id: 'stars50', group: 'levels', goal: 50, progress: (f) => f.stars, reward: 'ui/melograno' },
+  { id: 'stars100', group: 'levels', goal: 100, progress: (f) => f.stars, reward: 'tiles/japan' },
   { id: 'stars150', group: 'levels', goal: 150, progress: (f) => f.stars, reward: 'avatar/bear' },
   { id: 'beginnerStars', group: 'levels', goal: beginner.levels.length, progress: (f) => f.beginnerThreeStars, reward: 'backgrounds/lattice' },
   { id: 'allLevels', group: 'levels', goal: totalLevels, progress: (f) => f.bestMode, reward: 'ui/ebano' },
 
   // Solo a tempo
   { id: 'timed1', group: 'timed', goal: 1, progress: (f) => f.timed, reward: 'avatar/rabbit' },
+  { id: 'timed5', group: 'timed', goal: 5, progress: (f) => f.timed, reward: 'tiles/cats' },
   { id: 'halfTime', group: 'timed', goal: 1, progress: (f) => f.halfTime, reward: 'avatar/cheetah' },
   { id: 'timed10', group: 'timed', goal: 10, progress: (f) => f.timed, reward: 'avatar/fox' },
   { id: 'timedStars10', group: 'timed', goal: 10, progress: (f) => f.timedThreeStars, reward: 'avatar/tiger' },
@@ -38,6 +41,7 @@ export const achievements = [
 
   // Sfida giornaliera
   { id: 'daily1', group: 'daily', goal: 1, progress: (f) => f.daily, reward: 'avatar/robin' },
+  { id: 'daily5', group: 'daily', goal: 5, progress: (f) => f.daily, reward: 'tiles/china' },
   { id: 'streak7', group: 'daily', goal: 7, progress: (f) => f.longestStreak, reward: 'backgrounds/waves' },
   { id: 'streak30', group: 'daily', goal: 30, progress: (f) => f.longestStreak, reward: 'avatar/unicorn' },
 

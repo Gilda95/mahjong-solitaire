@@ -42,13 +42,13 @@ test('ogni obiettivo ha testi e un premio esistente', async () => {
 test('i risultati già salvati valgono, contando una volta i livelli fatti in due modalità', () => {
   const value = Object.fromEntries(service.listAchievements().map((a) => [a.id, a.value]));
   assert.deepEqual(value, {
-    first: 1, beginner10: 10, intermediate10: 1, hard10: 0, hardStars: 0,
-    stars50: 7 * 3 + 6, stars150: 7 * 3 + 6, beginnerStars: 6, allLevels: 7,
-    timed1: 1, halfTime: 0, timed10: 6, timedStars10: 0, timedBeginner: 6,
-    daily1: 1, streak7: 3, streak30: 3,
+    first: 1, levels5: 5, beginner10: 10, intermediate10: 1, hard10: 0, hardStars: 0,
+    stars50: 7 * 3 + 6, stars100: 7 * 3 + 6, stars150: 7 * 3 + 6, beginnerStars: 6, allLevels: 7,
+    timed1: 1, timed5: 5, halfTime: 0, timed10: 6, timedStars10: 0, timedBeginner: 6,
+    daily1: 1, daily5: 5, streak7: 3, streak30: 3,
     allModes: 3, noAids: 0, noAids10: 0, wins50: 9,
   });
-  assert.deepEqual(service.checkAchievements().map((a) => a.id), ['first', 'beginner10', 'timed1', 'daily1', 'allModes']);
+  assert.deepEqual(service.checkAchievements().map((a) => a.id), ['first', 'levels5', 'beginner10', 'timed1', 'timed5', 'daily1', 'daily5', 'allModes']);
   assert.deepEqual(service.checkAchievements(), []);
 });
 
@@ -79,6 +79,6 @@ test('azzerando si perdono gli obiettivi, importando si recuperano', () => {
   assert.deepEqual(storage.earnedAchievements(), []);
   assert.equal(storage.feats().noAids, 0);
   assert.ok(storage.importCode(code));
-  assert.deepEqual([...storage.earnedAchievements()].sort(), ['allModes', 'beginner10', 'daily1', 'first', 'noAids', 'timed1']);
+  assert.deepEqual([...storage.earnedAchievements()].sort(), ['allModes', 'beginner10', 'daily1', 'daily5', 'first', 'levels5', 'noAids', 'timed1', 'timed5']);
   assert.equal(storage.feats().noAids, 1);
 });

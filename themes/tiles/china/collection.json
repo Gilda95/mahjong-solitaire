@@ -1,0 +1,265 @@
+{
+ "id": "china",
+ "name": "Cina",
+ "preview": [
+  "panda",
+  "lantern",
+  "lotus",
+  "teapot",
+  "dragon"
+ ],
+ "symbols": [
+  {
+   "id": "panda",
+   "family": "panda",
+   "image": "panda.svg",
+   "label": "Panda"
+  },
+  {
+   "id": "dragon",
+   "family": "dragon",
+   "image": "dragon.svg",
+   "label": "Drago"
+  },
+  {
+   "id": "tiger",
+   "family": "tiger",
+   "image": "tiger.svg",
+   "label": "Tigre"
+  },
+  {
+   "id": "goldfish",
+   "family": "goldfish",
+   "image": "goldfish.svg",
+   "label": "Pesce rosso"
+  },
+  {
+   "id": "phoenix",
+   "family": "phoenix",
+   "image": "phoenix.svg",
+   "label": "Fenice"
+  },
+  {
+   "id": "moon-rabbit",
+   "family": "moon-rabbit",
+   "image": "moon-rabbit.svg",
+   "label": "Coniglio lunare"
+  },
+  {
+   "id": "yin-yang",
+   "family": "yin-yang",
+   "image": "yin-yang.svg",
+   "label": "Yin e yang"
+  },
+  {
+   "id": "lantern",
+   "family": "lantern",
+   "image": "lantern.svg",
+   "label": "Lanterna"
+  },
+  {
+   "id": "pagoda",
+   "family": "pagoda",
+   "image": "pagoda.svg",
+   "label": "Pagoda"
+  },
+  {
+   "id": "great-wall",
+   "family": "great-wall",
+   "image": "great-wall.svg",
+   "label": "Grande Muraglia"
+  },
+  {
+   "id": "moon-gate",
+   "family": "moon-gate",
+   "image": "moon-gate.svg",
+   "label": "Porta della luna"
+  },
+  {
+   "id": "li-river",
+   "family": "li-river",
+   "image": "li-river.svg",
+   "label": "Fiume tra i monti"
+  },
+  {
+   "id": "junk",
+   "family": "junk",
+   "image": "junk.svg",
+   "label": "Giunca"
+  },
+  {
+   "id": "dragon-boat",
+   "family": "dragon-boat",
+   "image": "dragon-boat.svg",
+   "label": "Barca drago"
+  },
+  {
+   "id": "kite",
+   "family": "kite",
+   "image": "kite.svg",
+   "label": "Aquilone"
+  },
+  {
+   "id": "teapot",
+   "family": "teapot",
+   "image": "teapot.svg",
+   "label": "Teiera"
+  },
+  {
+   "id": "gaiwan",
+   "family": "gaiwan",
+   "image": "gaiwan.svg",
+   "label": "Tazza di tè"
+  },
+  {
+   "id": "dumplings",
+   "family": "dumplings",
+   "image": "dumplings.svg",
+   "label": "Ravioli"
+  },
+  {
+   "id": "baozi",
+   "family": "baozi",
+   "image": "baozi.svg",
+   "label": "Baozi al vapore"
+  },
+  {
+   "id": "rice",
+   "family": "rice",
+   "image": "rice.svg",
+   "label": "Riso e bacchette"
+  },
+  {
+   "id": "mooncake",
+   "family": "mooncake",
+   "image": "mooncake.svg",
+   "label": "Torta della luna"
+  },
+  {
+   "id": "tanghulu",
+   "family": "tanghulu",
+   "image": "tanghulu.svg",
+   "label": "Spiedino di frutta"
+  },
+  {
+   "id": "peach",
+   "family": "peach",
+   "image": "peach.svg",
+   "label": "Pesca"
+  },
+  {
+   "id": "mandarin",
+   "family": "mandarin",
+   "image": "mandarin.svg",
+   "label": "Mandarini"
+  },
+  {
+   "id": "lotus",
+   "family": "lotus",
+   "image": "lotus.svg",
+   "label": "Fiore di loto"
+  },
+  {
+   "id": "peony",
+   "family": "peony",
+   "image": "peony.svg",
+   "label": "Peonia"
+  },
+  {
+   "id": "bamboo",
+   "family": "bamboo",
+   "image": "bamboo.svg",
+   "label": "Bambù"
+  },
+  {
+   "id": "gourd",
+   "family": "gourd",
+   "image": "gourd.svg",
+   "label": "Zucca a fiasco"
+  },
+  {
+   "id": "knot",
+   "family": "knot",
+   "image": "knot.svg",
+   "label": "Nodo cinese"
+  },
+  {
+   "id": "envelope",
+   "family": "envelope",
+   "image": "envelope.svg",
+   "label": "Busta rossa"
+  },
+  {
+   "id": "coin",
+   "family": "coin",
+   "image": "coin.svg",
+   "label": "Moneta antica"
+  },
+  {
+   "id": "ingot",
+   "family": "ingot",
+   "image": "ingot.svg",
+   "label": "Lingotto d'oro"
+  },
+  {
+   "id": "firecrackers",
+   "family": "firecrackers",
+   "image": "firecrackers.svg",
+   "label": "Petardi"
+  },
+  {
+   "id": "drum",
+   "family": "drum",
+   "image": "drum.svg",
+   "label": "Tamburo"
+  },
+  {
+   "id": "gong",
+   "family": "gong",
+   "image": "gong.svg",
+   "label": "Gong"
+  },
+  {
+   "id": "pipa",
+   "family": "pipa",
+   "image": "pipa.svg",
+   "label": "Liuto pipa"
+  },
+  {
+   "id": "brush",
+   "family": "brush",
+   "image": "brush.svg",
+   "label": "Pennello e inchiostro"
+  },
+  {
+   "id": "opera-mask",
+   "family": "opera-mask",
+   "image": "opera-mask.svg",
+   "label": "Maschera d'opera"
+  },
+  {
+   "id": "round-fan",
+   "family": "round-fan",
+   "image": "round-fan.svg",
+   "label": "Ventaglio tondo"
+  },
+  {
+   "id": "vase",
+   "family": "vase",
+   "image": "vase.svg",
+   "label": "Vaso di porcellana"
+  },
+  {
+   "id": "abacus",
+   "family": "abacus",
+   "image": "abacus.svg",
+   "label": "Abaco"
+  },
+  {
+   "id": "bi-jade",
+   "family": "bi-jade",
+   "image": "bi-jade.svg",
+   "label": "Disco di giada"
+  }
+ ]
+}
