@@ -1,12 +1,13 @@
 // Misura la difficoltà dei livelli e sceglie un seed per quelli fuori bersaglio.
 // Uso: npm run tune            solo misura
 //      npm run tune -- --write            aggiorna js/data/levels.js
-//      npm run tune -- --add 20 --write   aggiunge 20 tabelloni generati
+//      npm run tune -- --add 10 --tier hard --write   aggiunge 10 livelli
+//      (blocchi: beginner, intermediate, hard)
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { naiveWinRate } from '../js/core/difficulty.js';
 import { createGame } from '../js/core/session.js';
-import { levels } from '../js/data/levels.js';
+import { levels, tiers } from '../js/data/levels.js';
 
 const TOLERANCE = 0.025;
 const ATTEMPTS = 400;
@@ -15,24 +16,38 @@ const rate = (level, games) => naiveWinRate({ ...createGame(level), games });
 
 let source = await readFile(FILE, 'utf8');
 
-/** Dopo i primi 20 la difficoltà va a onde di 10 livelli, sempre un po' più alte. */
-function newLevel(n) {
-  const wave = Math.floor((n - 21) / 10);
-  const step = ((n - 21) % 10) / 9;
-  const target = Math.max(0.08, 0.5 - 0.04 * wave - step * 0.32);
-  const size = Math.min(144, 2 * Math.round(44 + 2 * wave + step * 24));
-  const id = `c${String(n).padStart(2, '0')}`;
-  return { id, size, seed: `${id}-0`, distinct: 42, maxWaiting: 3, target: Number(target.toFixed(2)) };
+const option = (name) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i < 0 ? undefined : process.argv[i + 1];
+};
+
+/** I livelli aggiunti restano nella parte più impegnativa del loro blocco. */
+function newLevel(tier, number, step) {
+  const at = ([first, last]) => first + (last - first) * (0.7 + 0.3 * step);
+  const size = 2 * Math.round(at(tier.size) / 2);
+  const easy = tier === tiers[0];
+  return {
+    id: `c${number}`,
+    size,
+    seed: `c${number}-0`,
+    distinct: easy ? Math.round(size / 4) : 42,
+    maxWaiting: tiers.indexOf(tier) + 1,
+    target: Number(at(tier.target).toFixed(2)),
+  };
 }
 
-const added = Number(process.argv[process.argv.indexOf('--add') + 1]);
-if (process.argv.includes('--add') && added > 0) {
-  const lines = Array.from({ length: added }, () => {
-    const l = newLevel(levels.length + 1);
+const count = Number(option('add') ?? 0);
+if (count) {
+  const tier = tiers.find((x) => x.id === option('tier'));
+  if (!tier) throw new Error('Indicare --tier beginner, intermediate o hard');
+  const last = Math.max(...levels.map((l) => Number(l.id.slice(1))));
+  const lines = Array.from({ length: count }, (_, i) => {
+    const l = newLevel(tier, last + 1 + i, count > 1 ? i / (count - 1) : 1);
     levels.push(l);
-    return `  { id: '${l.id}', size: ${l.size}, seed: '${l.seed}', distinct: ${l.distinct}, maxWaiting: ${l.maxWaiting}, target: ${l.target.toFixed(2)} },\n`;
+    return `      { id: '${l.id}', size: ${l.size}, seed: '${l.seed}', distinct: ${l.distinct}, maxWaiting: ${l.maxWaiting}, target: ${l.target.toFixed(2)} },\n`;
   });
-  source = source.replace(/\];\s*$/, `${lines.join('')}];\n`);
+  const end = `    ], // fine ${tier.id}`;
+  source = source.replace(end, lines.join('') + end);
 }
 
 for (const level of levels) {

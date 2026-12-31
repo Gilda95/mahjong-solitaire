@@ -58,17 +58,21 @@ async function showImport() {
 
 const action = (key, onclick) => h('button', { class: 'row row-btn', type: 'button', onclick }, t(key));
 
+const soon = (key) => h('div', { class: 'row muted' },
+  h('span', {}, t(key)), h('small', {}, t('soon')));
+
+const section = (key, ...rows) => [
+  h('h2', { class: 'section-title' }, t(key)),
+  h('section', { class: 'panel' }, rows),
+];
+
 export function settingsScreen() {
   return {
     el: h('main', { class: 'screen scroll settings' },
       header(t('menu.settings')),
-      h('section', { class: 'panel' },
-        toggle('dimBlocked'),
-        toggle('showIndex'),
-        toggle('showTimer'),
-        h('div', { class: 'row muted' }, h('span', {}, t('settings.themes')), h('small', {}, t('soon')))),
-      h('h2', { class: 'section-title' }, t('settings.progress')),
-      h('section', { class: 'panel' },
+      section('settings.game', toggle('dimBlocked'), toggle('showIndex'), toggle('showTimer')),
+      section('settings.app', soon('settings.themes'), soon('settings.sounds')),
+      section('settings.progress',
         action('settings.export', showExport),
         action('settings.import', showImport))),
   };

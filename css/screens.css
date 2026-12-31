@@ -106,7 +106,22 @@
 .levels .topbar { flex: none; height: 52px; width: min(720px, 100%); margin: 0 auto; }
 .levels .pairs { white-space: nowrap; }
 .levels .tabs { flex: none; }
-.level-list { flex: 1; min-height: 0; margin-top: 12px; }
+.levels .tabs + .tabs { margin-top: 8px; font-size: 14px; }
+.levels .tabs + .tabs button { gap: 2px; font-weight: 450; }
+@media (max-width: 350px) { .levels .tabs + .tabs { font-size: 13px; } }
+.tabs .icon svg { width: 15px; height: 15px; }
+.tier-note {
+  flex: none;
+  height: 20px;
+  width: min(720px, 100%);
+  margin: 10px auto 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+.level-list { flex: 1; min-height: 0; margin-top: 10px; }
 .level {
   position: relative;
   display: grid;
@@ -132,7 +147,8 @@
 
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 4px;
   width: min(720px, 100%);
   margin: 12px auto 0;
@@ -140,7 +156,7 @@
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
 }
-.tabs button { height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; }
+.tabs button { display: flex; align-items: center; justify-content: center; gap: 4px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; }
 .tabs button[aria-pressed="true"] { background: var(--button); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
 .note { width: min(520px, 100%); margin: 12px auto 0; color: var(--text-muted); font-size: 14px; }
 .level-time { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums; }

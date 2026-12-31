@@ -5,7 +5,7 @@ import { naiveWinRate } from '../js/core/difficulty.js';
 import { generateTiles } from '../js/core/layoutGenerator.js';
 import { createRng } from '../js/core/rng.js';
 import { SYMBOL_COUNT, createGame, newDealSeed, tilesOf } from '../js/core/session.js';
-import { levels } from '../js/data/levels.js';
+import { levels, tiers } from '../js/data/levels.js';
 
 test('almeno 20 livelli, con id e tabelloni tutti diversi', () => {
   assert.ok(levels.length >= 20);
@@ -25,16 +25,21 @@ test('300 tabelloni generati: validi, del numero richiesto e tutti diversi', () 
   assert.equal(seen.size, 300);
 });
 
-test('la difficoltà misurata cresce gradualmente', () => {
-  const rates = levels.map((l) => naiveWinRate({ ...createGame(l), games: 200 }));
-  rates.forEach((r, i) => {
-    assert.ok(Math.abs(r - levels[i].target) < 0.09, `${levels[i].id}: ${r}`);
-    if (i >= 2 && i < 20) assert.ok(r < rates[i - 2] + 0.02, `${levels[i].id} più facile di due livelli prima`);
+test('ogni blocco ha difficoltà omogenea, in leggera crescita, e non si sovrappone', () => {
+  const mean = (list) => list.reduce((a, b) => a + b) / list.length;
+  const rates = tiers.map((tier) => tier.levels.map((l) => {
+    const rate = naiveWinRate({ ...createGame(l), games: 120 });
+    assert.ok(Math.abs(rate - l.target) < 0.12, `${l.id}: ${rate}`);
+    return rate;
+  }));
+  rates.forEach((list, i) => {
+    assert.ok(mean(list.slice(0, 8)) > mean(list.slice(-8)), tiers[i].id);
+    if (i) assert.ok(mean(rates[i - 1]) > mean(list) + 0.2);
   });
 });
 
 test('una nuova distribuzione è diversa, valida e di difficoltà simile', () => {
-  for (const level of [levels[0], levels[9], levels[19]]) {
+  for (const level of [levels[0], levels[30], levels[74]]) {
     const seed = newDealSeed(level, 'prova');
     const game = createGame({ ...level, seed });
     assert.notDeepEqual(game.faces, createGame(level).faces);

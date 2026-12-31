@@ -2,8 +2,9 @@ import { addDays, dateKey } from '../../core/dates.js';
 import { TIME_STAR_RULES, starsFor, starsForTime } from '../../core/scoring.js';
 import { createGame, newDealSeed } from '../../core/session.js';
 import { PENALTY, penaltyMs } from '../../core/timing.js';
+import { tiers } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
-import { nextMatch } from '../../services/matches.js';
+import { missingFor, nextMatch } from '../../services/matches.js';
 import {
   clearGame, dailyRecord, levelRecord, loadGame, recordStart, recordWin, saveGame, settings, timedRecord,
 } from '../../services/storage.js';
@@ -181,7 +182,7 @@ export function gameScreen(app, { match }) {
       view.shake(id);
       return;
     }
-    if (game.counters.moves === 1) recordStart(mode);
+    if (game.counters.moves === 1) recordStart(mode, match.tier?.id);
     say('');
     update();
     const over = game.status !== 'playing';
@@ -193,16 +194,19 @@ export function gameScreen(app, { match }) {
     const time = elapsed();
     const stars = timed ? starsForTime(time, limitMs) : starsFor(game.counters);
     let improved = false;
+    let opened; // blocco aperto da questa vittoria
     if (game.status === 'won') {
+      const closed = mode === 'daily' ? [] : tiers.filter((x) => missingFor(mode, x));
       improved = recordWin(mode, recordId, {
         bestTime: time,
         stars: timed ? undefined : stars, // a tempo si ricavano dal miglior tempo
         onTime: mode === 'daily' ? isOnTime() : undefined,
       });
+      opened = closed.find((x) => !missingFor(mode, x));
       clearGame(key);
     } else persist();
     await view.animatePick(result);
-    if (over && el.isConnected) (game.status === 'won' ? showWin({ stars, time, improved }) : showLoss());
+    if (over && el.isConnected) (game.status === 'won' ? showWin({ stars, time, improved, opened }) : showLoss());
   }
 
   const sayPenalty = (kind) => {
@@ -328,7 +332,7 @@ export function gameScreen(app, { match }) {
     });
   }
 
-  function showWin({ stars, time, improved }) {
+  function showWin({ stars, time, improved, opened }) {
     const { moves, undos, hints, shuffles } = game.counters;
     const next = nextMatch(match);
     const rows = [
@@ -345,6 +349,7 @@ export function gameScreen(app, { match }) {
       title: t(mode === 'daily' ? 'won.daily' : 'won.title'),
       body: [
         starRow(stars),
+        opened ? h('p', { class: 'record' }, t('tier.unlocked', { tier: t(`tier.${opened.id}`) })) : null,
         improved ? h('p', { class: 'record' }, t('won.record')) : null,
         h('dl', { class: 'summary' }, rows.map(([name, value]) => h('div', {},
           h('dt', {}, t(`won.${name}`)), h('dd', {}, String(value))))),

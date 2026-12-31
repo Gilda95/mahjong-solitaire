@@ -112,3 +112,12 @@ button:disabled { cursor: default; }
 
 .dialog .record { color: var(--accent); font-weight: 600; }
 .dialog-rows { margin-top: 12px; text-align: left; }
+
+@media (max-height: 700px) {
+  .dialog { max-height: calc(100% - 16px); padding: 18px 20px; }
+  .dialog-actions { gap: 8px; margin-top: 16px; }
+  .dialog-actions .btn { min-height: 48px; padding-block: 6px; }
+  .dialog .summary { margin-top: 8px; font-size: 16px; }
+  .dialog .summary div { padding-block: 3px; }
+  .dialog .stars { margin-top: 8px; }
+}

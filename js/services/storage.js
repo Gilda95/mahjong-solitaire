@@ -25,6 +25,7 @@ const defaults = () => ({
   stats: Object.fromEntries(MODES.map((m) => [m, { played: 0, won: 0 }])),
   lastGame: null, // key dell'ultima partita interrotta
   lastMode: 'classic',
+  lastTier: {}, // modalità -> blocco usato per ultimo
 });
 
 function read(key) {
@@ -65,6 +66,7 @@ const save = () => write('save', data);
 export const settings = () => data.settings;
 export const stats = () => data.stats;
 export const lastMode = () => data.lastMode;
+export const lastTier = (mode) => data.lastTier[mode];
 export const levelRecord = (id) => data.levels[id];
 export const timedRecord = (id) => data.timed[id];
 export const dailyRecord = (date) => data.daily[date];
@@ -85,9 +87,10 @@ function best(old, record) {
 
 const TABLES = { classic: 'levels', timed: 'timed', daily: 'daily' };
 
-export function recordStart(mode) {
+export function recordStart(mode, tierId) {
   data.stats[mode].played++;
   data.lastMode = mode;
+  if (tierId) data.lastTier[mode] = tierId;
   save();
 }
 

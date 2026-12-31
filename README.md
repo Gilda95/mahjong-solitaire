@@ -14,7 +14,9 @@ JavaScript senza dipendenze né compilazione.
 
 ## Modalità
 
-- **Classica:** 40 livelli; ognuno sblocca il successivo.
+- **Classica:** 75 livelli in tre blocchi (Principiante, Intermedio, Difficile).
+  Ogni livello sblocca il successivo del blocco; un blocco si apre dopo aver
+  completato 10 livelli del precedente.
 - **A tempo:** gli stessi livelli, con una progressione separata. Le
   stelle dipendono dal tempo: 3 entro il 60% di quello concesso, 2 entro l'80%.
   Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
@@ -78,14 +80,15 @@ prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
 
 ## Aggiungere contenuti
 
-**Livelli:** si generano automaticamente, quanti se ne vogliono. Per esempio, 20:
+**Livelli:** si generano automaticamente, quanti se ne vogliono. Per
+esempio, 10 difficili (`beginner`, `intermediate` o `hard`):
 
 ```bash
-npm run tune -- --add 20 --write
+npm run tune -- --add 10 --tier hard --write
 ```
 
-Il comando crea i tabelloni, ne misura la difficoltà e li aggiunge in fondo a
-`js/data/levels.js`; poi `npm test` ne verifica validità e risolvibilità. I
+Il comando crea i tabelloni, ne misura la difficoltà e li aggiunge in fondo al
+blocco in `js/data/levels.js`; poi `npm test` ne verifica validità e risolvibilità. I
 livelli e le forme esistenti non vanno modificati: cambierebbero anche i
 risultati salvati e le sfide giornaliere già giocate.
 

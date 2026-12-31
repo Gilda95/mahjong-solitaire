@@ -11,29 +11,55 @@ import { addDays, dateKey, formatDate, isDateKey } from '../core/dates.js';
 import { tilesOf } from '../core/session.js';
 import { starsForTime } from '../core/scoring.js';
 import { timeLimitMs } from '../core/timing.js';
-import { levels } from '../data/levels.js';
+import { levels, tiers } from '../data/levels.js';
 import { t } from '../i18n/index.js';
 import {
-  dailyRecord, lastGame, lastMode, levelRecord, timedRecord,
+  dailyRecord, lastGame, lastMode, lastTier, levelRecord, timedRecord,
 } from './storage.js';
 
 const byId = (id) => levels.find((l) => l.id === id);
-export const levelNumber = (level) => levels.indexOf(level) + 1;
-const levelTitle = (level) => t('levels.name', { n: levelNumber(level) });
+export const tierOf = (level) => tiers.find((tier) => tier.levels.includes(level));
+/** Posizione del livello nel suo blocco, da 1. */
+export const levelNumber = (level) => tierOf(level).levels.indexOf(level) + 1;
+export const levelTitle = (level) => t('levels.name', {
+  tier: t(`tier.${tierOf(level).id}`), n: levelNumber(level),
+});
 
 export const recordOf = (mode, level) => (mode === 'timed' ? timedRecord : levelRecord)(level.id);
 
-/**
- * Ogni modalità ha la propria progressione: sono giocabili il primo livello,
- * quelli completati e il successivo.
- */
-export function isUnlocked(mode, level) {
-  const i = levels.indexOf(level);
-  return i === 0 || Boolean(recordOf(mode, level) || recordOf(mode, levels[i - 1]));
+export const completedIn = (mode, tier) => tier.levels.filter((l) => recordOf(mode, l)).length;
+
+/** Livelli del blocco precedente ancora da completare per aprire questo. */
+export function missingFor(mode, tier) {
+  const previous = tiers[tiers.indexOf(tier) - 1];
+  return previous ? Math.max(0, tier.unlockAfter - completedIn(mode, previous)) : 0;
 }
 
-/** Primo livello disponibile ancora da completare nella modalità. */
-export const currentLevel = (mode) => levels.find((l) => !recordOf(mode, l) && isUnlocked(mode, l));
+/**
+ * Ogni modalità ha la propria progressione. Un livello è giocabile se è già
+ * completato, oppure se il suo blocco è aperto ed è il primo o il precedente è
+ * completato.
+ */
+export function isUnlocked(mode, level) {
+  if (recordOf(mode, level)) return true;
+  const tier = tierOf(level);
+  if (missingFor(mode, tier)) return false;
+  const i = tier.levels.indexOf(level);
+  return i === 0 || Boolean(recordOf(mode, tier.levels[i - 1]));
+}
+
+/** Primo livello del blocco disponibile e ancora da completare. */
+export const currentLevel = (mode, tier) => (
+  tier.levels.find((l) => !recordOf(mode, l) && isUnlocked(mode, l)));
+
+/** Blocco usato per ultimo nella modalità. */
+export const preferredTier = (mode) => tiers.find((tier) => tier.id === lastTier(mode)) ?? tiers[0];
+
+/** Prossimo livello: nel blocco usato per ultimo, altrimenti negli altri. */
+function nextToPlay(mode) {
+  const level = currentLevel(mode, preferredTier(mode));
+  return level ?? tiers.map((tier) => currentLevel(mode, tier)).find(Boolean);
+}
 
 export const limitOf = (level) => (
   timeLimitMs(level.size ?? tilesOf(level).length, level.target));
@@ -46,7 +72,9 @@ export function starsOf(mode, level) {
 }
 
 export function levelMatch(mode, level) {
-  const match = { key: level.id, mode, id: level.id, level, title: levelTitle(level) };
+  const match = {
+    key: level.id, mode, id: level.id, level, tier: tierOf(level), title: levelTitle(level),
+  };
   return mode === 'timed'
     ? { ...match, key: `t-${level.id}`, limitMs: limitOf(level) }
     : match;
@@ -63,10 +91,10 @@ export const dailyMatch = (date) => ({
   title: formatDate(date),
 });
 
-/** Livello successivo nella stessa modalità, se è giocabile. */
-export function nextMatch({ mode, level }) {
-  const next = levels[levels.indexOf(level) + 1];
-  return mode !== 'daily' && next && isUnlocked(mode, next) ? levelMatch(mode, next) : undefined;
+/** Livello successivo nello stesso blocco, se è giocabile. */
+export function nextMatch({ mode, level, tier }) {
+  const next = tier?.levels[tier.levels.indexOf(level) + 1];
+  return next && isUnlocked(mode, next) ? levelMatch(mode, next) : undefined;
 }
 
 function matchFromKey(key) {
@@ -88,8 +116,8 @@ export function suggestedMatch() {
   const mode = lastMode();
   const today = dateKey();
   if (mode === 'daily' && !dailyRecord(today)) return dailyMatch(today);
-  const timed = mode === 'timed' && currentLevel('timed');
+  const timed = mode === 'timed' && nextToPlay('timed');
   if (timed) return levelMatch('timed', timed);
-  const classic = currentLevel('classic');
+  const classic = nextToPlay('classic');
   return classic && levelMatch('classic', classic);
 }
