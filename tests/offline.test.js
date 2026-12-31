@@ -30,6 +30,11 @@ test('temi e collezioni sono completi', async () => {
     assert.equal(theme.id, id);
     assert.deepEqual(Object.keys(theme.vars).sort(), Object.keys(base.vars).sort());
   }
+  for (const id of index.backgrounds) {
+    const { id: own, image } = JSON.parse(await read(`themes/backgrounds/${id}.json`));
+    assert.equal(own, id);
+    if (image) await read(`themes/backgrounds/${image}`);
+  }
   for (const id of index.tiles) {
     const { symbols, preview } = JSON.parse(await read(`themes/tiles/${id}/collection.json`));
     assert.ok(symbols.length >= 4);

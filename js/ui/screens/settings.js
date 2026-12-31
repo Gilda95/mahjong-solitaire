@@ -1,9 +1,13 @@
 import { t } from '../../i18n/index.js';
+import { checkAchievements, dropLockedChoices } from '../../services/achievements.js';
 import { hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { installMethod } from '../../services/install.js';
 import { loadPicture } from '../../services/pictures.js';
 import { play } from '../../services/sound.js';
-import { exportCode, importCode, profile, resetProgress } from '../../services/storage.js';
+import {
+  exportCode, importCode, profile, resetProgress, settings,
+} from '../../services/storage.js';
+import { applyBackground, applyUiTheme, loadCollection } from '../../services/themes.js';
 import { VERSION } from '../../version.js';
 import { avatarView } from '../avatarView.js';
 import { openDialog } from '../dialog.js';
@@ -62,13 +66,23 @@ async function showImport() {
   if (choice !== 'import') return;
   const ok = importCode(area.value);
   if (ok) {
+    checkAchievements();
+    dropLockedChoices();
     await loadPicture();
     openScreen('settings'); // mostra il profilo appena importato
   }
   message(t(ok ? 'import.doneTitle' : 'import.errorTitle'), t(ok ? 'import.done' : 'import.error'));
 }
 
-async function showReset() {
+/** Riallinea l'aspetto alle scelte salvate. */
+async function applyChoices(app) {
+  const { uiTheme, tileCollection, background } = settings();
+  app.collection = await loadCollection(tileCollection);
+  app.theme = await applyUiTheme(uiTheme);
+  await Promise.all([applyBackground(background), loadPicture()]);
+}
+
+async function showReset(app) {
   const choice = await openDialog({
     title: t('reset.title'),
     body: [h('p', {}, t('reset.text'))],
@@ -80,6 +94,9 @@ async function showReset() {
   });
   if (choice !== 'reset') return;
   resetProgress();
+  dropLockedChoices();
+  await applyChoices(app);
+  openScreen('settings');
   message(t('reset.doneTitle'), t('reset.done'));
 }
 
@@ -108,7 +125,7 @@ export function settingsScreen(app) {
       section('settings.progress',
         action('settings.export', showExport),
         action('settings.import', showImport),
-        action('settings.reset', showReset)),
+        action('settings.reset', () => showReset(app))),
       installMethod() ? h('button', {
         class: 'btn settings-install', type: 'button', onclick: showInstall,
       }, t('settings.install')) : null,

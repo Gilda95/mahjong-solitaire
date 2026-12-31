@@ -29,7 +29,9 @@ html, body {
   user-select: none;
 }
 
-#app { position: fixed; inset: 0; }
+/* Sfondo pieno su un elemento fisso a tutta larghezza: da iOS 26 è ciò che
+   evita la sfocatura sotto la barra di stato quando il gioco è sulla Home. */
+#app { position: fixed; inset: 0; background: var(--bg) var(--pattern, none); }
 .loading { position: absolute; inset: auto 0 45%; text-align: center; opacity: 0; animation: appear .3s .6s forwards; }
 @keyframes appear { to { opacity: .8; } }
 .app-error { display: grid; place-items: center; padding: 32px; text-align: center; }
@@ -129,4 +131,5 @@ button:disabled { cursor: default; }
   .dialog .summary { margin-top: 8px; font-size: 16px; }
   .dialog .summary div { padding-block: 3px; }
   .dialog .stars { margin-top: 8px; }
+  .dialog .record { margin-top: 3px; font-size: 15px; line-height: 1.3; }
 }

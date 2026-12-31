@@ -7,7 +7,7 @@ let current = null; // { src, label, tile } dell'immagine scelta, già caricata
 
 export const currentPicture = () => current;
 
-/** Gruppi tra cui scegliere: [{ name, tile, pictures: [{ id, src, label }] }]. */
+/** Gruppi tra cui scegliere: [{ id, name, tile, pictures: [{ id, src, label }] }]. */
 export async function listPictures() {
   const [avatars, { tiles }] = await Promise.all([getJson('avatars/avatars.json'), listThemes()]);
   return {
@@ -16,6 +16,7 @@ export async function listPictures() {
       pictures: avatars.map((a) => ({ id: `avatar/${a.id}`, src: url(`avatars/${a.image}`), label: a.label })),
     }],
     tiles: tiles.map(({ id, name, symbols }) => ({
+      id: `tiles/${id}`,
       name,
       tile: true,
       pictures: symbols.map((s) => ({ id: `tile/${id}/${s.id}`, src: s.src, label: s.label })),

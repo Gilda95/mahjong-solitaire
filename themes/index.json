@@ -1,5 +1,6 @@
 {
-  "default": { "ui": "petrolio", "tiles": "traditional" },
-  "ui": ["petrolio", "prugna", "bosco"],
-  "tiles": ["traditional", "figures"]
+  "default": { "ui": "petrolio", "tiles": "traditional", "backgrounds": "plain" },
+  "ui": ["petrolio", "prugna", "bosco", "notte", "melograno", "ebano"],
+  "tiles": ["traditional", "figures", "cards"],
+  "backgrounds": ["plain", "waves", "lattice"]
 }

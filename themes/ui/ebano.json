@@ -1,0 +1,26 @@
+{
+  "id": "ebano",
+  "name": "Ebano e oro",
+  "themeColor": "#2A2521",
+  "vars": {
+    "bg": "#2A2521",
+    "panel": "#3A332C",
+    "panel-border": "rgba(227, 185, 91, 0.28)",
+    "button": "#4A4138",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#2A2521",
+    "text": "#FFF9EF",
+    "text-muted": "#CFC3B2",
+    "accent": "#E3B95B",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
+    "tile-shade": "rgba(42, 37, 33, 0.38)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(12, 11, 9, 0.45)"
+  }
+}

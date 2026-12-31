@@ -1,9 +1,11 @@
 import { t } from './i18n/index.js';
+import { checkAchievements, dropLockedChoices } from './services/achievements.js';
 import { clearOldDailyGames, settings } from './services/storage.js';
 import { startOffline } from './services/install.js';
 import { loadPicture } from './services/pictures.js';
-import { applyUiTheme, loadCollection } from './services/themes.js';
+import { applyBackground, applyUiTheme, loadCollection } from './services/themes.js';
 import { refreshHome, registerScreens, startRouter } from './ui/router.js';
+import { achievementsScreen } from './ui/screens/achievements.js';
 import { dailyScreen } from './ui/screens/daily.js';
 import { gameScreen } from './ui/screens/game.js';
 import { levelsScreen } from './ui/screens/levels.js';
@@ -21,16 +23,20 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 try {
-  const { uiTheme, tileCollection } = settings();
+  checkAchievements(); // risultati di versioni precedenti
+  dropLockedChoices();
+  const { uiTheme, tileCollection, background } = settings();
   const [theme, collection] = await Promise.all([
     applyUiTheme(uiTheme),
     loadCollection(tileCollection),
     loadPicture(),
+    applyBackground(background),
   ]);
   const app = { theme, collection };
   registerScreens({
     menu: () => menuScreen(app),
     game: (params) => gameScreen(app, params),
+    achievements: achievementsScreen,
     levels: levelsScreen,
     daily: dailyScreen,
     profile: profileScreen,

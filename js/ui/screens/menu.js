@@ -6,7 +6,7 @@ import {
   interruptedMatch, preferredTier, suggestedMatch, tierProgress,
 } from '../../services/matches.js';
 import {
-  dailyRecord, dailyRecords, loadGame, profile, selectMode, selectedMode,
+  dailyRecord, dailyRecords, loadGame, newAchievements, profile, selectMode, selectedMode,
 } from '../../services/storage.js';
 import { VERSION } from '../../version.js';
 import { avatarView } from '../avatarView.js';
@@ -52,26 +52,30 @@ function dailyCard() {
     current ? h('span', { class: 'streak' }, h('strong', {}, String(current)), h('small', {}, t(current === 1 ? 'daily.day' : 'daily.days'))) : null);
 }
 
-const toolItem = (name, iconName) => h('button', {
+const toolItem = (name, iconName, badge = 0) => h('button', {
   class: 'menu-tool', type: 'button', onclick: () => openScreen(name),
-}, icon(iconName), h('span', {}, t(`menu.${name}`)));
+}, icon(iconName), h('span', {}, t(`menu.${name}`)), badge ? h('span', { class: 'badge' }, String(badge)) : null);
 
 export function menuScreen(app) {
   const showcase = app.collection.preview.slice(0, 3).map((face) => createTile(face));
   return {
     el: h('main', { class: 'screen scroll menu' },
-      h('button', { class: 'profile-chip', type: 'button', onclick: () => openScreen('profile') },
-        avatarView(), h('span', {}, profile().name || t('menu.createProfile'))),
+      h('div', { class: 'menu-top' },
+        h('button', { class: 'profile-chip', type: 'button', onclick: () => openScreen('profile') },
+          avatarView(), h('span', {}, profile().name || t('menu.createProfile'))),
+        h('span', { class: 'version' },
+          updateReady() ? h('button', { type: 'button', onclick: applyUpdate }, t('menu.update')) : null,
+          t('menu.version', { n: VERSION }))),
       h('header', { class: 'brand' },
         h('div', { class: 'showcase', 'aria-hidden': 'true' }, showcase),
         h('h1', {}, t('app.title')),
         h('p', {}, t('app.subtitle'))),
       playCard(),
       dailyCard(),
-      h('nav', { class: 'menu-tools' }, toolItem('stats', 'chart'), toolItem('settings', 'settings')),
-      h('footer', { class: 'version' },
-        h('span', {}, t('menu.version', { n: VERSION })),
-        updateReady() ? h('button', { type: 'button', onclick: applyUpdate }, t('menu.update')) : null)),
+      h('nav', { class: 'menu-tools' }, 
+        toolItem('stats', 'chart'),
+        toolItem('achievements', 'trophy', newAchievements().length),
+        toolItem('settings', 'settings'))),
     onShow: inviteToInstall,
     refreshOnReturn: true,
   };

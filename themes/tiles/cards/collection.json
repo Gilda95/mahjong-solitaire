@@ -1,0 +1,265 @@
+{
+ "id": "cards",
+ "name": "Carte da gioco",
+ "preview": [
+  "hearts-1",
+  "spades-7",
+  "diamonds-10",
+  "clubs-5",
+  "joker-red"
+ ],
+ "symbols": [
+  {
+   "id": "hearts-1",
+   "family": "hearts",
+   "image": "hearts-1.svg",
+   "label": "Asso di Cuori"
+  },
+  {
+   "id": "hearts-2",
+   "family": "hearts",
+   "image": "hearts-2.svg",
+   "label": "2 di Cuori"
+  },
+  {
+   "id": "hearts-3",
+   "family": "hearts",
+   "image": "hearts-3.svg",
+   "label": "3 di Cuori"
+  },
+  {
+   "id": "hearts-4",
+   "family": "hearts",
+   "image": "hearts-4.svg",
+   "label": "4 di Cuori"
+  },
+  {
+   "id": "hearts-5",
+   "family": "hearts",
+   "image": "hearts-5.svg",
+   "label": "5 di Cuori"
+  },
+  {
+   "id": "hearts-6",
+   "family": "hearts",
+   "image": "hearts-6.svg",
+   "label": "6 di Cuori"
+  },
+  {
+   "id": "hearts-7",
+   "family": "hearts",
+   "image": "hearts-7.svg",
+   "label": "7 di Cuori"
+  },
+  {
+   "id": "hearts-8",
+   "family": "hearts",
+   "image": "hearts-8.svg",
+   "label": "8 di Cuori"
+  },
+  {
+   "id": "hearts-9",
+   "family": "hearts",
+   "image": "hearts-9.svg",
+   "label": "9 di Cuori"
+  },
+  {
+   "id": "hearts-10",
+   "family": "hearts",
+   "image": "hearts-10.svg",
+   "label": "10 di Cuori"
+  },
+  {
+   "id": "diamonds-1",
+   "family": "diamonds",
+   "image": "diamonds-1.svg",
+   "label": "Asso di Quadri"
+  },
+  {
+   "id": "diamonds-2",
+   "family": "diamonds",
+   "image": "diamonds-2.svg",
+   "label": "2 di Quadri"
+  },
+  {
+   "id": "diamonds-3",
+   "family": "diamonds",
+   "image": "diamonds-3.svg",
+   "label": "3 di Quadri"
+  },
+  {
+   "id": "diamonds-4",
+   "family": "diamonds",
+   "image": "diamonds-4.svg",
+   "label": "4 di Quadri"
+  },
+  {
+   "id": "diamonds-5",
+   "family": "diamonds",
+   "image": "diamonds-5.svg",
+   "label": "5 di Quadri"
+  },
+  {
+   "id": "diamonds-6",
+   "family": "diamonds",
+   "image": "diamonds-6.svg",
+   "label": "6 di Quadri"
+  },
+  {
+   "id": "diamonds-7",
+   "family": "diamonds",
+   "image": "diamonds-7.svg",
+   "label": "7 di Quadri"
+  },
+  {
+   "id": "diamonds-8",
+   "family": "diamonds",
+   "image": "diamonds-8.svg",
+   "label": "8 di Quadri"
+  },
+  {
+   "id": "diamonds-9",
+   "family": "diamonds",
+   "image": "diamonds-9.svg",
+   "label": "9 di Quadri"
+  },
+  {
+   "id": "diamonds-10",
+   "family": "diamonds",
+   "image": "diamonds-10.svg",
+   "label": "10 di Quadri"
+  },
+  {
+   "id": "clubs-1",
+   "family": "clubs",
+   "image": "clubs-1.svg",
+   "label": "Asso di Fiori"
+  },
+  {
+   "id": "clubs-2",
+   "family": "clubs",
+   "image": "clubs-2.svg",
+   "label": "2 di Fiori"
+  },
+  {
+   "id": "clubs-3",
+   "family": "clubs",
+   "image": "clubs-3.svg",
+   "label": "3 di Fiori"
+  },
+  {
+   "id": "clubs-4",
+   "family": "clubs",
+   "image": "clubs-4.svg",
+   "label": "4 di Fiori"
+  },
+  {
+   "id": "clubs-5",
+   "family": "clubs",
+   "image": "clubs-5.svg",
+   "label": "5 di Fiori"
+  },
+  {
+   "id": "clubs-6",
+   "family": "clubs",
+   "image": "clubs-6.svg",
+   "label": "6 di Fiori"
+  },
+  {
+   "id": "clubs-7",
+   "family": "clubs",
+   "image": "clubs-7.svg",
+   "label": "7 di Fiori"
+  },
+  {
+   "id": "clubs-8",
+   "family": "clubs",
+   "image": "clubs-8.svg",
+   "label": "8 di Fiori"
+  },
+  {
+   "id": "clubs-9",
+   "family": "clubs",
+   "image": "clubs-9.svg",
+   "label": "9 di Fiori"
+  },
+  {
+   "id": "clubs-10",
+   "family": "clubs",
+   "image": "clubs-10.svg",
+   "label": "10 di Fiori"
+  },
+  {
+   "id": "spades-1",
+   "family": "spades",
+   "image": "spades-1.svg",
+   "label": "Asso di Picche"
+  },
+  {
+   "id": "spades-2",
+   "family": "spades",
+   "image": "spades-2.svg",
+   "label": "2 di Picche"
+  },
+  {
+   "id": "spades-3",
+   "family": "spades",
+   "image": "spades-3.svg",
+   "label": "3 di Picche"
+  },
+  {
+   "id": "spades-4",
+   "family": "spades",
+   "image": "spades-4.svg",
+   "label": "4 di Picche"
+  },
+  {
+   "id": "spades-5",
+   "family": "spades",
+   "image": "spades-5.svg",
+   "label": "5 di Picche"
+  },
+  {
+   "id": "spades-6",
+   "family": "spades",
+   "image": "spades-6.svg",
+   "label": "6 di Picche"
+  },
+  {
+   "id": "spades-7",
+   "family": "spades",
+   "image": "spades-7.svg",
+   "label": "7 di Picche"
+  },
+  {
+   "id": "spades-8",
+   "family": "spades",
+   "image": "spades-8.svg",
+   "label": "8 di Picche"
+  },
+  {
+   "id": "spades-9",
+   "family": "spades",
+   "image": "spades-9.svg",
+   "label": "9 di Picche"
+  },
+  {
+   "id": "spades-10",
+   "family": "spades",
+   "image": "spades-10.svg",
+   "label": "10 di Picche"
+  },
+  {
+   "id": "joker-red",
+   "family": "jokers",
+   "image": "joker-red.svg",
+   "label": "Jolly rosso"
+  },
+  {
+   "id": "joker-violet",
+   "family": "jokers",
+   "image": "joker-violet.svg",
+   "label": "Jolly viola"
+  }
+ ]
+}

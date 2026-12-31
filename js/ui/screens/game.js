@@ -6,8 +6,9 @@ import { tiers } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
 import { missingFor, nextMatch } from '../../services/matches.js';
 import {
-  clearGame, dailyRecord, levelRecord, loadGame, recordStart, recordWin, saveGame, settings, timedRecord,
+  clearGame, dailyRecord, levelRecord, loadGame, recordFeat, recordStart, recordWin, saveGame, settings, timedRecord,
 } from '../../services/storage.js';
+import { checkAchievements } from '../../services/achievements.js';
 import { hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { play } from '../../services/sound.js';
 import { BoardView } from '../boardView.js';
@@ -207,6 +208,7 @@ export function gameScreen(app, { match }) {
     const stars = timed ? starsForTime(time, limitMs) : starsFor(game.counters);
     let improved = false;
     let opened; // blocco aperto da questa vittoria
+    let earned; // obiettivi raggiunti con questa vittoria
     if (game.status === 'won') {
       const closed = mode === 'daily' ? [] : tiers.filter((x) => missingFor(mode, x));
       improved = recordWin(mode, recordId, {
@@ -215,10 +217,13 @@ export function gameScreen(app, { match }) {
         onTime: mode === 'daily' ? isOnTime() : undefined,
       });
       opened = closed.find((x) => !missingFor(mode, x));
+      const { undos, hints, shuffles } = game.counters;
+      if (undos + hints + shuffles === 0) recordFeat('noAids');
+      earned = checkAchievements();
       clearGame(key);
     } else persist();
     await view.animatePick(result);
-    if (over && el.isConnected) (game.status === 'won' ? showWin({ stars, time, improved, opened }) : showLoss());
+    if (over && el.isConnected) (game.status === 'won' ? showWin({ stars, time, improved, opened, earned }) : showLoss());
   }
 
   const sayPenalty = (kind) => {
@@ -349,7 +354,7 @@ export function gameScreen(app, { match }) {
     });
   }
 
-  function showWin({ stars, time, improved, opened }) {
+  function showWin({ stars, time, improved, opened, earned }) {
     const { moves, undos, hints, shuffles } = game.counters;
     const next = nextMatch(match);
     feedback('win');
@@ -368,6 +373,7 @@ export function gameScreen(app, { match }) {
       body: [
         starRow(stars),
         opened ? h('p', { class: 'record' }, t('tier.unlocked', { tier: t(`tier.${opened.id}`) })) : null,
+        ...earned.map(({ id }) => h('p', { class: 'record' }, t('goals.earned', { reward: t(`goal.${id}.reward`) }))),
         improved ? h('p', { class: 'record' }, t('won.record')) : null,
         h('dl', { class: 'summary' }, rows.map(([name, value]) => h('div', {},
           h('dt', {}, t(`won.${name}`)), h('dd', {}, String(value))))),

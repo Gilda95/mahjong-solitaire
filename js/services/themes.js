@@ -47,6 +47,15 @@ export async function applyUiTheme(id) {
   return theme;
 }
 
+const readBackground = (id) => getJson(`backgrounds/${id}.json`);
+const patternOf = ({ image }) => (image ? `url("${url(`backgrounds/${image}`)}")` : 'none');
+
+export async function applyBackground(id) {
+  const background = await readBackground(await resolve('backgrounds', id));
+  document.documentElement.style.setProperty('--pattern', patternOf(background));
+  return background;
+}
+
 const readCollection = (id) => getJson(`tiles/${id}/collection.json`);
 
 /** Simboli mostrati nelle anteprime: quelli scelti dalla collezione o i primi. */
@@ -80,13 +89,17 @@ export async function loadCollection(savedId) {
 /** Tutto ciò che si può scegliere, con il necessario per le anteprime. */
 export async function listThemes() {
   const all = await index;
-  const [ui, tiles] = await Promise.all([
+  const [ui, backgrounds, tiles] = await Promise.all([
     Promise.all(all.ui.map(readUiTheme)),
+    Promise.all(all.backgrounds.map(async (id) => {
+      const background = await readBackground(id);
+      return { ...background, pattern: patternOf(background) };
+    })),
     Promise.all(all.tiles.map(async (id) => {
       const data = await readCollection(id);
       for (const s of data.symbols) s.src = url(`tiles/${id}/${s.image}`);
       return { id, name: data.name, symbols: data.symbols, preview: previewOf(data) };
     })),
   ]);
-  return { ui, tiles };
+  return { ui, backgrounds, tiles };
 }

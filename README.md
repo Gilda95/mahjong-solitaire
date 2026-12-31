@@ -58,7 +58,7 @@ l'elenco dei file per l'uso senza connessione: senza questo passaggio i telefoni
 continuerebbero a mostrare la versione precedente. `npm test` segnala se manca.
 
 A ogni pubblicazione aumentare la versione in `js/version.js` e `package.json`:
-compare in basso a sinistra nel menu. Il formato è `0.FASE.MODIFICA`: 0.3.1 è la
+compare in alto a destra nel menu. Il formato è `0.FASE.MODIFICA`: 0.3.1 è la
 prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
 
 ## Installazione sul telefono
@@ -87,7 +87,7 @@ durante lo sviluppo si vedono sempre i file attuali; per provarla usare
 | Percorso | Contenuto |
 |---|---|
 | `js/core/` | Regole, generatore, risolutore, stelle: nessuna grafica |
-| `js/data/` | Forme (`layouts.js`), livelli (`levels.js`), sfida giornaliera (`daily.js`) |
+| `js/data/` | Forme (`layouts.js`), livelli (`levels.js`), sfida giornaliera (`daily.js`), obiettivi (`achievements.js`) |
 | `js/ui/` | Schermate, tabellone, animazioni |
 | `js/services/` | Salvataggio, progressione, temi, suoni, installazione |
 | `js/i18n/` | Testi |
@@ -135,6 +135,14 @@ dello stesso simbolo, non della stessa famiglia. Con `"preview": ["id", …]` si
 scelgono i simboli dell'anteprima (i primi tre compaiono nel menu); dopo ogni
 aggiunta eseguire `npm run offline`. Servono almeno 4 simboli; con
 42 o più non ci sono ripetizioni.
+
+**Sfondo:** aggiungere in `themes/backgrounds/` un motivo ripetibile (SVG chiaro e
+quasi trasparente, così va bene con tutti i colori) e il suo `<id>.json`, poi l'id a
+`backgrounds` in `themes/index.json`.
+
+**Obiettivi e premi:** una voce in `js/data/achievements.js` e i testi in
+`js/i18n/it.js`. Il premio è un avatar, un colore, uno sfondo o una collezione già
+presenti in `themes/`: restano chiusi fino al raggiungimento dell'obiettivo.
 
 **Avatar del profilo:** aggiungere l'immagine quadrata in `themes/avatars/` e una
 voce in `avatars.json`. Gli `id` di avatar e simboli non vanno cambiati:

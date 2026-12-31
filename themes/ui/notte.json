@@ -1,0 +1,26 @@
+{
+  "id": "notte",
+  "name": "Indaco",
+  "themeColor": "#29305E",
+  "vars": {
+    "bg": "#29305E",
+    "panel": "#363E70",
+    "panel-border": "rgba(224, 192, 122, 0.28)",
+    "button": "#434C82",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#29305E",
+    "text": "#FFF9EF",
+    "text-muted": "#C5CAE6",
+    "accent": "#E0C07A",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
+    "tile-shade": "rgba(41, 48, 94, 0.38)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(12, 14, 28, 0.45)"
+  }
+}

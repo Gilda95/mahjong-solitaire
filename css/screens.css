@@ -31,8 +31,9 @@
 .daily-card .streak strong { color: var(--accent); font-size: 20px; }
 .daily-card:active { filter: brightness(.93); }
 .row small { color: var(--accent); font-size: 14px; }
-.menu-tools { display: grid; grid-template-columns: 1fr 1fr; width: min(400px, 100%); margin: 10px auto auto; }
+.menu-tools { display: grid; grid-template-columns: repeat(3, 1fr); width: min(400px, 100%); margin: 10px auto auto; }
 .menu-tool {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 4px;
@@ -45,8 +46,10 @@
   font-size: 14px;
 }
 .menu-tool:active { background: var(--button); }
-.version { display: flex; align-items: center; justify-content: space-between; min-height: 14px; color: var(--text-muted); font-size: 12px; line-height: 1; }
-.version button { margin: -16px 0; padding: 15px 4px; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; }
+.menu-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.version { display: flex; align-items: center; flex: none; gap: 8px; color: var(--text-muted); font-size: 13px; }
+.version button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: var(--accent); color: var(--bg); font-size: 14px; font-weight: 600; }
+.badge { position: absolute; top: 0; left: calc(50% + 8px); min-width: 20px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; }
 @media (max-height: 600px) { .menu .showcase { display: none; } }
 @media (max-height: 700px) {
   .brand { padding: 6px 0 14px; }
@@ -137,9 +140,8 @@
 .profile-chip {
   display: flex;
   align-items: center;
-  align-self: flex-start;
   gap: 10px;
-  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 2px 12px 2px 2px;
   border: 0;
@@ -180,7 +182,31 @@
 .picture-grid { --avatar: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 12px; margin-top: 16px; }
 .picture-option { padding: 0; border: 0; border-radius: 50%; background: none; aspect-ratio: 1; }
 .picture-option[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent); }
+.picture-option { position: relative; }
+.picture-option > .icon { position: absolute; right: -2px; bottom: -2px; padding: 5px; border-radius: 50%; background: var(--button); }
+.picture-option > .icon svg { width: 16px; height: 16px; }
 .picture-option:active { filter: brightness(.93); }
+
+/* Obiettivi */
+.goals > * { width: min(520px, 100%); margin-inline: auto; }
+.goal-list { display: grid; gap: 10px; margin-block: 14px 0; padding: 0; list-style: none; }
+.goal { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border: 1px solid var(--panel-border); border-radius: var(--radius); background: var(--panel); }
+.goal > .icon { flex: none; padding: 7px; border-radius: 50%; background: var(--button); color: var(--text-muted); }
+.goal > .icon svg { width: 22px; height: 22px; }
+.goal.earned { border-color: var(--accent); }
+.goal.earned > .icon { background: var(--accent); color: var(--bg); }
+.goal > div { flex: 1; min-width: 0; }
+.goal strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.goal em { margin-left: 8px; color: var(--accent); font-size: 13px; font-style: normal; }
+.goal small { color: var(--text-muted); font-size: 14px; }
+.goal.earned small { color: var(--accent); }
+.progress { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.dialog .progress { margin-top: 16px; }
+.progress small { font-variant-numeric: tabular-nums; }
+.progress progress { flex: 1; min-width: 0; height: 8px; overflow: hidden; border: 0; border-radius: 4px; background: var(--bg); -webkit-appearance: none; appearance: none; }
+.progress progress::-webkit-progress-bar { background: var(--bg); }
+.progress progress::-webkit-progress-value { border-radius: 4px; background: var(--accent); }
+.progress progress::-moz-progress-bar { background: var(--accent); }
 
 /* Temi */
 .themes > * { width: min(520px, 100%); margin-inline: auto; }
@@ -199,6 +225,7 @@
 .theme-option[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .theme-option:active { filter: brightness(.93); }
 .theme-name { font-size: 15px; line-height: 1.5; }
+.theme-grid-ui .theme-name { font-size: 14px; white-space: nowrap; }
 .theme-option > .icon { position: absolute; top: -7px; right: -5px; padding: 3px; border-radius: 50%; background: var(--accent); color: var(--bg); }
 .theme-option > .icon svg { width: 17px; height: 17px; stroke-width: 3; }
 .theme-grid .showcase { --tile-w: 44px; margin: 10px 0 6px; }
@@ -209,6 +236,10 @@
 .mini-play, .mini-button { display: block; height: 11px; border-radius: 4px; background: var(--primary); }
 .mini-button { height: 8px; background: var(--button); }
 @media (max-width: 350px) { .theme-grid-ui { gap: 7px; } .theme-grid-ui .theme-option { padding: 6px; } .theme-grid-ui .theme-name { font-size: 13px; } .theme-preview .showcase { --tile-w: 17px; gap: 4px; } }
+/* Contenuti da sbloccare */
+.theme-option.locked > :not(.icon), .picture-option.locked > .avatar { opacity: .45; }
+.theme-option.locked > .icon { background: var(--button); color: var(--text); }
+.background-preview { height: 64px; border: 1px solid var(--panel-border); border-radius: 11px; background-color: var(--bg); }
 .theme-reset { display: block; width: 100%; margin: 20px 0 8px; }
 .btn:disabled { opacity: .5; }
 
@@ -400,8 +431,8 @@
 
 /* Telefono in orizzontale: comandi a lato del tabellone, menu su due colonne. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .menu { display: grid; grid-template: "profile play" auto "brand play" 1fr "tools daily" auto "version version" auto / 1fr 1.15fr; gap: 6px 20px; align-items: center; }
-  .menu .profile-chip { grid-area: profile; justify-self: start; }
+  .menu { display: grid; grid-template: "top play" auto "brand play" 1fr "tools daily" auto / 1fr 1.15fr; gap: 6px 20px; align-items: center; }
+  .menu .menu-top { grid-area: top; }
   .menu .brand { grid-area: brand; margin: 0; padding: 0; }
   .menu .brand .showcase { display: flex; }
   .menu .play-card { grid-area: play; gap: 6px; padding: 8px 12px; }
@@ -409,7 +440,6 @@
   .menu .daily-card { grid-area: daily; margin-top: 0; }
   .menu .menu-tools { grid-area: tools; margin: 0 auto; }
   .menu .btn-play { min-height: 46px; }
-  .menu .version { grid-area: version; }
   .game { display: grid; grid-template: "stage bar" auto "stage controls" 1fr / 1fr 250px; gap: 8px 14px; }
   .game .topbar { grid-area: bar; }
   .stage { grid-area: stage; }

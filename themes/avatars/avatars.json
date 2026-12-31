@@ -58,5 +58,25 @@
   "id": "tiger",
   "image": "tiger.svg",
   "label": "Tigre"
+ },
+ {
+  "id": "raccoon",
+  "image": "raccoon.svg",
+  "label": "Procione"
+ },
+ {
+  "id": "hedgehog",
+  "image": "hedgehog.svg",
+  "label": "Riccio"
+ },
+ {
+  "id": "cheetah",
+  "image": "cheetah.svg",
+  "label": "Ghepardo"
+ },
+ {
+  "id": "dragon",
+  "image": "dragon.svg",
+  "label": "Drago"
  }
 ]

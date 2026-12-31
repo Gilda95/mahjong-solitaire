@@ -1,0 +1,26 @@
+{
+  "id": "melograno",
+  "name": "Melograno",
+  "themeColor": "#5E1F2D",
+  "vars": {
+    "bg": "#5E1F2D",
+    "panel": "#702C3B",
+    "panel-border": "rgba(230, 189, 128, 0.28)",
+    "button": "#83394A",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#5E1F2D",
+    "text": "#FFF9EF",
+    "text-muted": "#E6C2C6",
+    "accent": "#E6BD80",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
+    "tile-shade": "rgba(94, 31, 45, 0.38)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(28, 9, 13, 0.45)"
+  }
+}

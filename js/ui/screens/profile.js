@@ -1,9 +1,11 @@
 import { NAME_MAX, cleanName } from '../../core/profile.js';
 import { t } from '../../i18n/index.js';
+import { lockOf } from '../../services/achievements.js';
 import { choosePicture, currentPicture, listPictures } from '../../services/pictures.js';
 import { profile, setProfile } from '../../services/storage.js';
 import { avatarView } from '../avatarView.js';
-import { h, header } from '../dom.js';
+import { h, header, icon } from '../dom.js';
+import { showLocked } from '../lockedDialog.js';
 import { goHome, openScreen } from '../router.js';
 import { tabs } from '../tabs.js';
 
@@ -25,18 +27,23 @@ export function profileScreen({ from } = {}) {
   let kind = profile().picture?.startsWith('tile/') ? 'tiles' : 'avatars';
 
   const option = (picture, tile) => {
+    const lock = lockOf(picture.id);
     const button = h('button', {
-      class: 'picture-option',
+      class: `picture-option${lock ? ' locked' : ''}`,
       type: 'button',
-      'aria-label': picture.label,
+      'aria-label': lock ? `${picture.label}, ${t('themes.locked')}` : picture.label,
       'aria-pressed': String(picture.id === profile().picture),
       onclick: () => {
+        if (lock) {
+          showLocked(lock);
+          return;
+        }
         choosePicture(picture, tile);
         choices.querySelector('[aria-pressed="true"].picture-option')?.setAttribute('aria-pressed', 'false');
         button.setAttribute('aria-pressed', 'true');
         preview.replaceChildren(avatarView());
       },
-    }, avatarView({ ...picture, tile }));
+    }, avatarView({ ...picture, tile }), lock ? icon('lock') : null);
     return button;
   };
 
@@ -47,7 +54,7 @@ export function profileScreen({ from } = {}) {
         kind = id;
         draw();
       }),
-      ...groups[kind].flatMap((group) => [
+      ...groups[kind].filter((group) => !lockOf(group.id)).flatMap((group) => [
         group.name ? h('h2', { class: 'section-title' }, group.name) : null,
         h('div', { class: 'picture-grid' }, group.pictures.map((p) => option(p, group.tile))),
       ]).filter(Boolean),
