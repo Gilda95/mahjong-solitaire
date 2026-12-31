@@ -7,7 +7,7 @@ JavaScript senza dipendenze né compilazione.
 
 - Una tessera è libera se non è coperta e ha il lato sinistro o destro libero.
 - Toccandola passa in uno dei quattro slot. Due tessere uguali spariscono.
-- I fiori si abbinano tra loro, così come le stagioni.
+- Si abbinano solo tessere identiche, compresi fiori e stagioni.
 - Si vince svuotando tabellone e slot; si perde riempiendo i quattro slot.
 - Stelle: 3 senza rimescolare e con al massimo 3 aiuti (annullamenti +
   suggerimenti); 2 con al massimo 1 rimescolamento e 8 aiuti; altrimenti 1.
@@ -74,17 +74,16 @@ PNG o WebP, proporzioni 4:5, circa 240x300 px) e un `collection.json`:
   "name": "Cani",
   "symbols": [
     { "id": "labrador-1", "family": "labrador",
-      "variants": [{ "image": "labrador-1.webp", "label": "Labrador che corre" }] },
+      "image": "labrador-1.webp", "label": "Labrador che corre" },
     { "id": "labrador-2", "family": "labrador",
-      "variants": [{ "image": "labrador-2.webp", "label": "Labrador seduto" }] }
+      "image": "labrador-2.webp", "label": "Labrador seduto" }
   ]
 }
 ```
 
 Poi aggiungere l'id a `tiles` in `themes/index.json`. Si abbinano le tessere
 dello stesso simbolo, non della stessa famiglia. Servono almeno 4 simboli; con
-36 o più non ci sono ripetizioni. Più `variants` in un simbolo sono immagini
-diverse che si abbinano tra loro, come i fiori.
+42 o più non ci sono ripetizioni.
 
 ## Crediti
 

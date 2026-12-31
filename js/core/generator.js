@@ -2,8 +2,8 @@
 // vinta su tabellone "muto" e si assegnano i simboli lungo quella sequenza,
 // senza mai tenere in attesa negli slot più di `maxWaiting` tessere.
 //
-// Una "faccia" logica è { symbol, variant }: symbol decide l'abbinamento,
-// variant (0-3) serve solo alla grafica (es. i quattro fiori diversi).
+// Una "faccia" logica è { symbol }: due tessere si abbinano solo se hanno lo
+// stesso simbolo, cioè la stessa immagine.
 
 import { buildGraph, freeTiles } from './board.js';
 import { createRng } from './rng.js';
@@ -62,12 +62,8 @@ export function createDeal({ tiles, seed, symbolCount, maxWaiting = 1 }) {
   const pairs = choosePairs(tiles.length / 2, symbolCount, rng);
   const seq = symbolSequence(tiles.length, [], pairs, maxWaiting, rng);
   const faces = [];
-  const copies = new Map();
   solution.forEach((id, i) => {
-    const symbol = seq[i];
-    const n = copies.get(symbol) ?? 0;
-    copies.set(symbol, n + 1);
-    faces[id] = { symbol, variant: n % 4 };
+    faces[id] = { symbol: seq[i] };
   });
   return { faces, solution };
 }

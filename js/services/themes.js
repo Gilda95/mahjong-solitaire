@@ -30,18 +30,13 @@ export async function loadCollection(id) {
   const folder = `tiles/${await resolve('tiles', id)}`;
   const { symbols, ...info } = await getJson(`${folder}/collection.json`);
   for (const s of symbols) {
-    for (const v of s.variants) {
-      v.src = url(`${folder}/${v.image}`);
-      new Image().src = v.src; // precaricamento
-    }
+    s.src = url(`${folder}/${s.image}`);
+    new Image().src = s.src; // precaricamento
   }
   return {
     ...info,
     size: symbols.length,
     /** Faccia logica -> { src, label, index? } */
-    face({ symbol, variant }) {
-      const { variants } = symbols[symbol];
-      return variants[variant % variants.length];
-    },
+    face: ({ symbol }) => symbols[symbol],
   };
 }

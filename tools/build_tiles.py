@@ -127,7 +127,7 @@ def leaf(x, y, length, angle, fill):
 
 
 def framed(color, c, art):
-    """Cornice comune al gruppo: segnala che le quattro varianti si abbinano."""
+    """Cornice comune alla famiglia: rosa per i fiori, blu per le stagioni."""
     return (f'<rect x="4" y="4" width="72" height="92" rx="8" fill="{color}" fill-opacity=".13" '
             f'stroke="{color}" stroke-width="3"/>' + art + char(c, 40, 80, 22, color))
 
@@ -175,37 +175,34 @@ def seasons(i):
 def main():
     symbols = []
 
-    def add(family, name, *variants):
-        out = []
-        for file, label, index, body in variants:
-            (OUT / f"{file}.svg").write_text(
-                f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 2}" height="{H * 2}">{body}</svg>\n')
-            v = {"image": f"{file}.svg", "label": label}
-            if index:
-                v["index"] = index
-            out.append(v)
-        symbols.append({"id": name, "family": family, "variants": out})
+    def add(family, name, label, index, body):
+        (OUT / f"{name}.svg").write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * 2}" height="{H * 2}">{body}</svg>\n')
+        symbol = {"id": name, "family": family, "image": f"{name}.svg", "label": label}
+        if index:
+            symbol["index"] = index
+        symbols.append(symbol)
 
     OUT.mkdir(parents=True, exist_ok=True)
     for k in range(1, 10):
-        add("dots", f"dots-{k}", (f"dots-{k}", f"{k} di Cerchi", None, dots(k)))
+        add("dots", f"dots-{k}", f"{k} di Cerchi", None, dots(k))
     for k in range(1, 10):
-        add("bamboo", f"bamboo-{k}", (f"bamboo-{k}", f"{k} di Bambù", None, bamboo(k)))
+        add("bamboo", f"bamboo-{k}", f"{k} di Bambù", None, bamboo(k))
     for k, c in enumerate("一二三四五六七八九", 1):
         body = char(c, 42, 28, 36, INK) + char("萬", 40, 72, 40, RED)
-        add("characters", f"characters-{k}", (f"characters-{k}", f"{k} di Caratteri", str(k), body))
+        add("characters", f"characters-{k}", f"{k} di Caratteri", str(k), body)
     for key, c, label, idx in (("east", "東", "Vento dell'Est", "E"), ("south", "南", "Vento del Sud", "S"),
                                ("west", "西", "Vento dell'Ovest", "O"), ("north", "北", "Vento del Nord", "N")):
-        add("winds", f"wind-{key}", (f"wind-{key}", label, idx, char(c, 42, 54, 58, INK)))
+        add("winds", f"wind-{key}", label, idx, char(c, 42, 54, 58, INK))
     white = (f'<rect x="13" y="14" width="54" height="72" rx="5" fill="none" stroke="{BLUE}" stroke-width="5"/>'
              f'<rect x="22" y="23" width="36" height="54" rx="2" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
-    add("dragons", "dragon-red", ("dragon-red", "Drago Rosso", None, char("中", 40, 50, 66, RED)))
-    add("dragons", "dragon-green", ("dragon-green", "Drago Verde", None, char("發", 40, 50, 64, GREEN)))
-    add("dragons", "dragon-white", ("dragon-white", "Drago Bianco", None, white))
-    add("flowers", "flowers", *[(f"flower-{i + 1}", f"Fiore: {x}", None, flowers(i))
-                                for i, x in enumerate(("prugno", "orchidea", "crisantemo", "bambù"))])
-    add("seasons", "seasons", *[(f"season-{i + 1}", f"Stagione: {x}", None, seasons(i))
-                                for i, x in enumerate(("primavera", "estate", "autunno", "inverno"))])
+    add("dragons", "dragon-red", "Drago Rosso", None, char("中", 40, 50, 66, RED))
+    add("dragons", "dragon-green", "Drago Verde", None, char("發", 40, 50, 64, GREEN))
+    add("dragons", "dragon-white", "Drago Bianco", None, white)
+    for i, x in enumerate(("prugno", "orchidea", "crisantemo", "bambù")):
+        add("flowers", f"flower-{i + 1}", f"Fiore: {x}", None, flowers(i))
+    for i, x in enumerate(("primavera", "estate", "autunno", "inverno")):
+        add("seasons", f"season-{i + 1}", f"Stagione: {x}", None, seasons(i))
     (OUT / "collection.json").write_text(json.dumps(
         {"id": "traditional", "name": "Mahjong tradizionale", "symbols": symbols}, ensure_ascii=False, indent=1) + "\n")
 

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { buildGraph, freeTiles, isFree, parseLayout, validateLayout } from '../js/core/board.js';
 import { createDeal } from '../js/core/generator.js';
 import { Game } from '../js/core/game.js';
@@ -21,7 +22,7 @@ const big = parseLayout({
 
 const manual = (rows, symbols, extra = []) => new Game({
   tiles: parseLayout({ layers: [{ rows }, ...extra] }),
-  faces: symbols.map((symbol) => ({ symbol, variant: 0 })),
+  faces: symbols.map((symbol) => ({ symbol })),
 });
 const all = (tiles) => tiles.map(() => true);
 
@@ -83,11 +84,17 @@ test('due simboli uguali spariscono e liberano gli slot, poi vittoria', () => {
   assert.equal(game.pick(3).type, 'blocked');
 });
 
-test('la variante grafica non influisce sull\'abbinamento (fiori, stagioni)', () => {
-  const game = manual(['XX'], [34, 34]);
-  game.faces[1].variant = 3;
-  game.pick(0);
-  assert.equal(game.pick(1).type, 'matched');
+test('ogni simbolo ha una sola immagine: fiori e stagioni diversi non si abbinano', async () => {
+  const file = new URL('../themes/tiles/traditional/collection.json', import.meta.url);
+  const { symbols } = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(symbols.length, SYMBOL_COUNT);
+  assert.equal(new Set(symbols.map((s) => s.image)).size, SYMBOL_COUNT);
+  const at = (id) => symbols.findIndex((s) => s.id === id);
+  const game = manual(['XXXX'], [at('flower-1'), at('flower-2'), at('flower-2'), at('flower-1')]);
+  assert.equal(game.pick(0).type, 'held');
+  assert.equal(game.pick(1).type, 'held', 'prugno e orchidea restano negli slot');
+  assert.equal(game.pick(2).type, 'matched');
+  assert.equal(game.pick(3).type, 'matched');
 });
 
 test('la quarta tessera spaiata fa perdere; la quarta che abbina no', () => {
@@ -159,7 +166,7 @@ test('1000 tabelloni generati: tutti risolvibili, 4 copie per simbolo', () => {
 });
 
 test('meno illustrazioni che simboli: la soluzione resta valida', () => {
-  const { faces, solution } = createDeal({ tiles: big, seed: 'm', symbolCount: 36, maxWaiting: 3 });
+  const { faces, solution } = createDeal({ tiles: big, seed: 'm', symbolCount: SYMBOL_COUNT, maxWaiting: 3 });
   const merged = faces.map((f) => ({ ...f, symbol: f.symbol % 10 }));
   const game = new Game({ tiles: big, faces: merged });
   solution.forEach((id) => game.pick(id));

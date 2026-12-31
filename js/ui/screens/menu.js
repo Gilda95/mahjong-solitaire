@@ -6,7 +6,7 @@ import { openScreen } from '../router.js';
 import { createTile } from '../tileView.js';
 
 // Drago verde, crisantemo, drago rosso: solo decorazione.
-const SHOWCASE = [[32, 0], [34, 2], [31, 0]];
+const SHOWCASE = [32, 36, 31];
 
 function item(label, onclick, extra) {
   return h('button', { class: 'btn menu-item', type: 'button', onclick, disabled: !onclick },
@@ -26,8 +26,8 @@ export function menuScreen(app) {
   const [level] = levels;
   const play = () => openScreen('game', { level });
   const record = levelRecord(level.id);
-  const showcase = SHOWCASE.map(([symbol, variant]) => createTile(
-    app.collection.face({ symbol: symbol % app.collection.size, variant }),
+  const showcase = SHOWCASE.map((symbol) => createTile(
+    app.collection.face({ symbol: symbol % app.collection.size }),
   ));
   return {
     el: h('main', { class: 'screen menu' },
