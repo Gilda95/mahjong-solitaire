@@ -6,6 +6,7 @@ const HOME = 'menu';
 const screens = {};
 let root;
 let current;
+let atHome = true;
 let leaving = false;
 
 export function registerScreens(map) {
@@ -14,6 +15,7 @@ export function registerScreens(map) {
 
 function render(name, params) {
   current?.destroy?.();
+  atHome = name === HOME;
   current = screens[name](params);
   root.replaceChildren(current.el);
   current.onShow?.();
@@ -34,7 +36,8 @@ export function startRouter(element) {
 }
 
 export function openScreen(name, params) {
-  history.pushState({ screen: 'open' }, '');
+  // Una sola voce di cronologia oltre al menu: Indietro torna sempre lì.
+  if (atHome) history.pushState({ screen: 'open' }, '');
   render(name, params);
 }
 

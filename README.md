@@ -44,7 +44,8 @@ compare in basso a sinistra nel menu.
 
 - **iPhone:** aprire l'indirizzo in Safari, *Condividi > Aggiungi alla
   schermata Home*. Conviene farlo prima di iniziare: i progressi dell'app
-  installata sono separati da quelli di Safari.
+  installata sono separati da quelli di Safari. Per trasferirli: *Impostazioni >
+  Esporta progressi* e *Importa progressi*.
 - **Android:** aprire l'indirizzo in Chrome, menu *⋮ > Aggiungi a schermata
   Home* (o *Installa app*).
 
@@ -53,9 +54,9 @@ compare in basso a sinistra nel menu.
 | Percorso | Contenuto |
 |---|---|
 | `js/core/` | Regole, generatore, risolutore, stelle: nessuna grafica |
-| `js/data/levels.js` | Disposizioni e livelli |
+| `js/data/` | Forme dei tabelloni (`layouts.js`) e livelli (`levels.js`) |
 | `js/ui/` | Schermate, tabellone, animazioni |
-| `js/services/` | Salvataggio e caricamento dei temi |
+| `js/services/` | Salvataggio, progressione e caricamento dei temi |
 | `js/i18n/` | Testi |
 | `themes/ui/` | Temi dell'interfaccia (colori) |
 | `themes/tiles/` | Collezioni di tessere, una cartella ciascuna |
@@ -63,7 +64,15 @@ compare in basso a sinistra nel menu.
 
 ## Aggiungere contenuti
 
-**Livello:** una disposizione e una voce in `js/data/levels.js`, poi `npm test`.
+**Livello:** una forma in `js/data/layouts.js` e una voce in fondo a
+`js/data/levels.js`, poi:
+
+```bash
+npm run tune -- --write
+```
+
+misura la difficoltà e sceglie una distribuzione vicina a quella voluta; infine
+`npm test` ne verifica validità e risolvibilità.
 
 **Tema dell'interfaccia:** copiare `themes/ui/petrolio.json`, cambiare `id`,
 nome e colori, aggiungere l'id a `ui` in `themes/index.json`.

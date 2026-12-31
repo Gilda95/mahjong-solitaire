@@ -20,6 +20,42 @@ export class Game {
     this.counters = { moves: 0, undos: 0, hints: 0, shuffles: 0 };
   }
 
+  /** Stato completo, pronto per JSON. */
+  toJSON() {
+    const symbols = (faces) => faces.map((f) => f.symbol);
+    return {
+      seed: this.seed,
+      faces: symbols(this.faces),
+      removed: this.present.flatMap((on, id) => (on ? [] : [id])),
+      tray: this.tray,
+      history: this.history.map((e) => (e.faces ? { ...e, faces: symbols(e.faces) } : e)),
+      status: this.status,
+      counters: this.counters,
+    };
+  }
+
+  /** Applica uno stato salvato; false se non è compatibile col tabellone. */
+  restore(saved, symbolCount) {
+    const total = this.tiles.length;
+    const toFaces = (list) => list.map((symbol) => ({ symbol }));
+    const validFaces = (list) => list.length === total
+      && list.every((s) => Number.isInteger(s) && s >= 0 && s < symbolCount);
+    try {
+      if (!validFaces(saved.faces) || saved.tray.length !== this.tray.length) return false;
+      if (saved.history.some((e) => e.faces && !validFaces(e.faces))) return false;
+      this.present = this.tiles.map(({ id }) => !saved.removed.includes(id));
+      this.faces = toFaces(saved.faces);
+      this.tray = [...saved.tray];
+      this.history = saved.history.map((e) => (e.faces ? { ...e, faces: toFaces(e.faces) } : e));
+      this.status = saved.status;
+      this.seed = saved.seed;
+      this.counters = { ...this.counters, ...saved.counters };
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   isFree(id) {
     return isFree(this.graph, this.present, id);
   }

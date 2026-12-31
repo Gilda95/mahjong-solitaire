@@ -8,7 +8,8 @@ import { createRng } from '../js/core/rng.js';
 import { starsFor } from '../js/core/scoring.js';
 import { SYMBOL_COUNT, createGame } from '../js/core/session.js';
 import { VERSION } from '../js/version.js';
-import { layouts, levels } from '../js/data/levels.js';
+import { layouts } from '../js/data/layouts.js';
+import { levels } from '../js/data/levels.js';
 
 // 144 tessere entro 8x8: il caso peggiore previsto per i livelli futuri.
 const big = parseLayout({

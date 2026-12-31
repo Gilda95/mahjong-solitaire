@@ -3,6 +3,7 @@ import { settings } from './services/storage.js';
 import { applyUiTheme, loadCollection } from './services/themes.js';
 import { registerScreens, startRouter } from './ui/router.js';
 import { gameScreen } from './ui/screens/game.js';
+import { levelsScreen } from './ui/screens/levels.js';
 import { menuScreen } from './ui/screens/menu.js';
 import { settingsScreen } from './ui/screens/settings.js';
 
@@ -23,6 +24,7 @@ try {
   registerScreens({
     menu: () => menuScreen(app),
     game: (params) => gameScreen(app, params),
+    levels: () => levelsScreen(),
     settings: () => settingsScreen(),
   });
   startRouter(root);

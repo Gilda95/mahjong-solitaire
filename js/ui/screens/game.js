@@ -1,17 +1,24 @@
 import { starsFor } from '../../core/scoring.js';
-import { createGame } from '../../core/session.js';
+import { createGame, newDealSeed } from '../../core/session.js';
 import { t } from '../../i18n/index.js';
-import { recordStart, recordWin, settings } from '../../services/storage.js';
+import { levelNumber, nextLevel } from '../../services/progress.js';
+import {
+  clearGame, loadGame, recordStart, recordWin, saveGame, settings,
+} from '../../services/storage.js';
 import { BoardView } from '../boardView.js';
 import { closeDialog, openDialog } from '../dialog.js';
 import { formatTime, h, icon } from '../dom.js';
-import { goHome } from '../router.js';
-import { starRow } from './menu.js';
+import { goHome, openScreen } from '../router.js';
+import { starRow } from '../stars.js';
 
 /** Cronometro che si ferma in pausa e quando la pagina non è visibile. */
 class Stopwatch {
-  #total = 0;
+  #total;
   #since = null;
+
+  constructor(total = 0) {
+    this.#total = total;
+  }
 
   start() {
     this.#since ??= performance.now();
@@ -49,7 +56,7 @@ export function gameScreen(app, { level }) {
 
   const el = h('main', { class: 'screen game' },
     h('header', { class: 'topbar' },
-      h('div', { class: 'level-info' }, h('h1', {}, level.name), pairs),
+      h('div', { class: 'level-info' }, h('h1', {}, t('levels.name', { n: levelNumber(level), name: level.name })), pairs),
       timer,
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('game.pause'), onclick: pause }, icon('pause'))),
     stage,
@@ -60,19 +67,45 @@ export function gameScreen(app, { level }) {
 
   const ticker = setInterval(() => { timer.textContent = formatTime(clock.elapsed); }, 250);
   const onVisibility = () => {
-    if (document.hidden) clock.stop();
-    else if (!busy) clock.start();
+    if (document.hidden) {
+      clock.stop();
+      persist();
+    } else if (!busy) clock.start();
   };
   document.addEventListener('visibilitychange', onVisibility);
 
-  function start() {
+  /** Salva la partita in corso; prima della prima mossa non c'è nulla da salvare. */
+  function persist() {
+    if (game.status !== 'won' && game.counters.moves > 0) {
+      saveGame(level.id, { ...game.toJSON(), elapsed: clock.elapsed });
+    }
+  }
+
+  /** Riprende la partita salvata del livello, se c'è. */
+  function open() {
+    const saved = loadGame(level.id);
+    const resumed = createGame(level, collection.size);
+    if (saved && resumed.restore(saved, collection.size)) start(resumed, saved.elapsed);
+    else start();
+    if (game.status === 'lost') showLoss();
+  }
+
+  const restart = () => reset(game.seed);
+  const newDeal = () => reset(newDealSeed(level, Date.now()));
+
+  function reset(seed) {
+    clearGame(level.id);
+    start(createGame({ ...level, seed }, collection.size));
+  }
+
+  function start(newGame = createGame(level, collection.size), elapsed = 0) {
     view?.destroy();
-    game = createGame(level, collection.size);
-    clock = new Stopwatch();
+    game = newGame;
+    clock = new Stopwatch(elapsed);
     view = new BoardView({ game, collection, onPick: pick });
     stage.replaceChildren(view.board);
     trayBox.replaceChildren(view.tray, view.fx);
-    timer.textContent = formatTime(0);
+    timer.textContent = formatTime(elapsed);
     busy = false;
     clock.start();
     update();
@@ -108,7 +141,10 @@ export function gameScreen(app, { level }) {
     }
     // La vittoria si salva subito: chiudere l'app durante l'animazione non la perde.
     const stars = starsFor(game.counters);
-    if (game.status === 'won') recordWin(level.id, { stars, time: clock.elapsed });
+    if (game.status === 'won') {
+      recordWin(level.id, { stars, time: clock.elapsed });
+      clearGame(level.id);
+    } else persist();
     await view.animatePick(result);
     if (over && el.isConnected) (game.status === 'won' ? showWin(stars) : showLoss());
   }
@@ -118,12 +154,14 @@ export function gameScreen(app, { level }) {
     say('');
     view.sync();
     update();
+    persist();
   }
 
   function hint() {
     if (busy) return;
     const { status, tiles } = game.hint();
     view.hint(tiles);
+    persist();
     if (!tiles.length) say(t(status === 'unsolvable' ? 'game.hintUnsolvable' : 'game.hintFull'));
   }
 
@@ -132,6 +170,7 @@ export function gameScreen(app, { level }) {
     say('');
     view.build();
     update();
+    persist();
   }
 
   /** Mostra una finestra fermando il gioco; riprende se la partita continua. */
@@ -141,7 +180,7 @@ export function gameScreen(app, { level }) {
     const choice = await openDialog(options);
     if (!el.isConnected) return;
     handlers[choice]?.();
-    if (choice === 'menu' || choice === 'restart') return;
+    if (!['resume', 'no', 'undo', 'shuffle'].includes(choice)) return;
     busy = false;
     if (!document.hidden) clock.start();
   }
@@ -153,10 +192,11 @@ export function gameScreen(app, { level }) {
       actions: [
         { id: 'resume', label: t('pause.resume') },
         { id: 'restart', label: t('pause.restart') },
+        { id: 'newDeal', label: t('pause.newDeal') },
         { id: 'menu', label: t('pause.menu') },
       ],
       cancel: 'resume',
-    }, { restart: start, menu: goHome });
+    }, { restart, newDeal, menu: goHome });
   }
 
   function askShuffle() {
@@ -186,13 +226,14 @@ export function gameScreen(app, { level }) {
     }, {
       undo: () => { busy = false; undo(); },
       shuffle,
-      restart: start,
+      restart,
       menu: goHome,
     });
   }
 
   function showWin(stars) {
     const { moves, undos, hints, shuffles } = game.counters;
+    const next = nextLevel(level);
     const rows = [
       ['time', formatTime(clock.elapsed)],
       ['moves', moves],
@@ -208,22 +249,27 @@ export function gameScreen(app, { level }) {
           h('dt', {}, t(`won.${key}`)), h('dd', {}, String(value))))),
       ],
       actions: [
+        ...(next ? [{ id: 'next', label: t('won.next') }] : []),
         { id: 'restart', label: t('won.replay') },
+        { id: 'newDeal', label: t('pause.newDeal') },
         { id: 'menu', label: t('pause.menu') },
       ],
       cancel: 'menu',
-    }, { restart: start, menu: goHome });
+    }, {
+      next: () => openScreen('game', { level: next }), restart, newDeal, menu: goHome,
+    });
   }
 
   return {
     el,
-    onShow: start,
+    onShow: open,
     onBack() {
       // Con una finestra aperta Indietro la annulla, altrimenti mette in pausa.
       if (!closeDialog()) pause();
       return true;
     },
     destroy() {
+      persist();
       clearInterval(ticker);
       clearTimeout(toastTimer);
       document.removeEventListener('visibilitychange', onVisibility);

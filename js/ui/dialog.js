@@ -13,7 +13,7 @@ export function openDialog({ title, body = [], actions, cancel }) {
       h('h2', {}, title),
       ...body,
       h('div', { class: 'dialog-actions' }, actions.map((a, i) => h('button', {
-        class: i === 0 ? 'btn btn-primary' : 'btn',
+        class: i === 0 && !a.plain ? 'btn btn-primary' : 'btn',
         type: 'button',
         onclick: () => dialog.close(a.id),
       }, a.label))));

@@ -42,24 +42,22 @@ function symbolSequence(length, open, pairs, maxWaiting, rng) {
   return seq;
 }
 
-/** Quattro copie per simbolo, come nel mazzo reale; due per l'eventuale resto. */
-function choosePairs(pairCount, symbolCount, rng) {
-  const pairs = [];
-  while (pairs.length < pairCount) {
-    for (const s of rng.shuffle([...Array(symbolCount).keys()])) {
-      pairs.push(s, s);
-      if (pairs.length >= pairCount) break;
-    }
-  }
-  return rng.shuffle(pairs.slice(0, pairCount));
+/**
+ * Distribuisce le coppie in parti uguali su `distinct` simboli scelti a caso.
+ * Senza indicazioni: quattro copie per simbolo, come nel mazzo reale.
+ */
+function choosePairs(pairCount, symbolCount, distinct, rng) {
+  const kinds = Math.min(distinct ?? Math.ceil(pairCount / 2), symbolCount, pairCount);
+  const chosen = rng.shuffle([...Array(symbolCount).keys()]).slice(0, kinds);
+  return rng.shuffle(Array.from({ length: pairCount }, (_, i) => chosen[i % kinds]));
 }
 
 /** Restituisce { faces, solution }: faces[id] e una sequenza vincente. */
-export function createDeal({ tiles, seed, symbolCount, maxWaiting = 1 }) {
+export function createDeal({ tiles, seed, symbolCount, distinct, maxWaiting = 1 }) {
   const rng = createRng(seed);
   const graph = buildGraph(tiles);
   const solution = randomRemovalOrder(graph, tiles.map(() => true), rng);
-  const pairs = choosePairs(tiles.length / 2, symbolCount, rng);
+  const pairs = choosePairs(tiles.length / 2, symbolCount, distinct, rng);
   const seq = symbolSequence(tiles.length, [], pairs, maxWaiting, rng);
   const faces = [];
   solution.forEach((id, i) => {
