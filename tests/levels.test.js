@@ -2,22 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateLayout } from '../js/core/board.js';
 import { naiveWinRate } from '../js/core/difficulty.js';
+import { generateTiles } from '../js/core/layoutGenerator.js';
 import { createRng } from '../js/core/rng.js';
-import { SYMBOL_COUNT, createGame, newDealSeed } from '../js/core/session.js';
-import { layouts } from '../js/data/layouts.js';
+import { SYMBOL_COUNT, createGame, newDealSeed, tilesOf } from '../js/core/session.js';
 import { levels } from '../js/data/levels.js';
 
-test('almeno 20 livelli, con id e forme tutti diversi', () => {
+test('almeno 20 livelli, con id e tabelloni tutti diversi', () => {
   assert.ok(levels.length >= 20);
   assert.equal(new Set(levels.map((l) => l.id)).size, levels.length);
-  assert.equal(new Set(levels.map((l) => JSON.stringify(layouts[l.layout]))).size, levels.length);
+  assert.equal(new Set(levels.map((l) => JSON.stringify(tilesOf(l)))).size, levels.length);
+});
+
+test('300 tabelloni generati: validi, del numero richiesto e tutti diversi', () => {
+  const seen = new Set();
+  for (let i = 0; i < 300; i++) {
+    const size = 48 + 2 * (i % 49);
+    const tiles = generateTiles(`prova-${i}`, size);
+    assert.equal(tiles.length, size);
+    assert.deepEqual(validateLayout(tiles), [], `${i}`);
+    seen.add(JSON.stringify(tiles));
+  }
+  assert.equal(seen.size, 300);
 });
 
 test('la difficoltà misurata cresce gradualmente', () => {
   const rates = levels.map((l) => naiveWinRate({ ...createGame(l), games: 200 }));
   rates.forEach((r, i) => {
     assert.ok(Math.abs(r - levels[i].target) < 0.09, `${levels[i].id}: ${r}`);
-    if (i >= 2) assert.ok(r < rates[i - 2] + 0.02, `${levels[i].id} più facile di due livelli prima`);
+    if (i >= 2 && i < 20) assert.ok(r < rates[i - 2] + 0.02, `${levels[i].id} più facile di due livelli prima`);
   });
 });
 

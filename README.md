@@ -14,9 +14,8 @@ JavaScript senza dipendenze né compilazione.
 
 ## Modalità
 
-- **Classica:** 20 livelli in ordine di difficoltà; ognuno sblocca il successivo.
-- **A tempo:** gli stessi livelli, disponibili dopo averli completati in
-  classica. Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
+- **Classica:** 40 livelli; ognuno sblocca il successivo.
+- **A tempo:** gli stessi livelli, con una progressione separata. Gli aiuti costano: annulla 5 s, suggerimento 10 s, rimescola 20 s.
 - **Sfida giornaliera:** un tabellone al giorno, uguale per tutti, più difficile
   verso la domenica. Si recuperano gli ultimi 30 giorni, ma solo le sfide
   completate nel giorno stesso contano per i giorni consecutivi.
@@ -76,16 +75,16 @@ compare in basso a sinistra nel menu.
 
 ## Aggiungere contenuti
 
-**Livello:** una forma in `js/data/layouts.js` e una voce in fondo a
-`js/data/levels.js`, poi:
+**Livelli:** si generano automaticamente, quanti se ne vogliono. Per esempio, 20:
 
 ```bash
-npm run tune -- --write
+npm run tune -- --add 20 --write
 ```
 
-misura la difficoltà e sceglie una distribuzione vicina a quella voluta; infine
-`npm test` ne verifica validità e risolvibilità. Le forme esistenti non vanno
-modificate: cambierebbero anche le sfide giornaliere già giocate.
+Il comando crea i tabelloni, ne misura la difficoltà e li aggiunge in fondo a
+`js/data/levels.js`; poi `npm test` ne verifica validità e risolvibilità. I
+livelli e le forme esistenti non vanno modificati: cambierebbero anche i
+risultati salvati e le sfide giornaliere già giocate.
 
 **Tema dell'interfaccia:** copiare `themes/ui/petrolio.json`, cambiare `id`,
 nome e colori, aggiungere l'id a `ui` in `themes/index.json`.

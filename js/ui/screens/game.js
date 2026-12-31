@@ -12,6 +12,7 @@ import { closeDialog, openDialog } from '../dialog.js';
 import { formatTime, h, icon } from '../dom.js';
 import { goHome, openScreen } from '../router.js';
 import { starRow } from '../stars.js';
+import { toggle } from '../toggle.js';
 
 /** Cronometro che si ferma in pausa e quando la pagina non è visibile. */
 class Stopwatch {
@@ -51,7 +52,7 @@ export function gameScreen(app, { match }) {
   let toastTimer;
 
   const pairs = h('span', { class: 'pairs' });
-  const timer = h('span', { class: 'timer', hidden: !timed && !settings().showTimer });
+  const timer = h('span', { class: 'timer' });
   if (timed) timer.setAttribute('aria-label', t('game.timeLeft'));
   const stage = h('div', { class: 'stage' });
   const trayBox = h('div', { class: 'tray-box' });
@@ -67,12 +68,19 @@ export function gameScreen(app, { match }) {
     h('header', { class: 'topbar' },
       h('div', { class: 'level-info' }, h('h1', {}, match.title), pairs),
       timer,
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('game.settings'), onclick: openSettings }, icon('settings')),
       h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('game.pause'), onclick: pause }, icon('pause'))),
     stage,
     h('div', { class: 'controls' }, trayBox, h('div', { class: 'toolbar' }, undoBtn, hintBtn, shuffleBtn)),
     toast);
-  el.classList.toggle('no-dim', !settings().dimBlocked);
-  el.classList.toggle('no-index', !settings().showIndex);
+
+  function applySettings() {
+    const { dimBlocked, showIndex, showTimer } = settings();
+    el.classList.toggle('no-dim', !dimBlocked);
+    el.classList.toggle('no-index', !showIndex);
+    timer.hidden = !timed && !showTimer;
+  }
+  applySettings();
 
   /** Tempo di gioco; a tempo comprende le penalità degli aiuti. */
   const elapsed = () => clock.elapsed + (timed ? penaltyMs(game.counters) : 0);
@@ -137,7 +145,7 @@ export function gameScreen(app, { match }) {
     game = newGame;
     clock = new Stopwatch(played);
     startedOn = since;
-    el.classList.remove('concealed');
+    el.classList.remove('blurred');
     view = new BoardView({ game, collection, onPick: pick });
     stage.replaceChildren(view.board);
     trayBox.replaceChildren(view.tray, view.fx);
@@ -225,18 +233,20 @@ export function gameScreen(app, { match }) {
     persist();
   }
 
-  /** Mostra una finestra fermando il gioco; riprende se la partita continua. */
-  async function ask(options, handlers) {
+  /**
+   * Mostra una finestra fermando il gioco; riprende se la partita continua.
+   * `blur` sfoca le tessere, così a gioco fermo non si può studiarle.
+   */
+  async function ask({ blur = timed, ...options }, handlers) {
     busy = true;
     clock.stop();
-    // A tempo il tabellone si nasconde: la pausa non serve a studiarlo.
-    el.classList.toggle('concealed', timed);
+    el.classList.toggle('blurred', blur);
     const choice = await openDialog(options);
     if (!el.isConnected) return;
     handlers[choice]?.();
     if (!['resume', 'no', 'undo', 'shuffle'].includes(choice)) return;
     busy = false;
-    el.classList.remove('concealed');
+    el.classList.remove('blurred');
     if (!document.hidden) clock.start();
   }
 
@@ -246,6 +256,7 @@ export function gameScreen(app, { match }) {
   function pause() {
     if (busy) return;
     ask({
+      blur: true,
       title: t('pause.title'),
       actions: [
         { id: 'resume', label: t('pause.resume') },
@@ -255,6 +266,18 @@ export function gameScreen(app, { match }) {
       ],
       cancel: 'resume',
     }, { restart, newDeal, menu: goHome });
+  }
+
+  function openSettings() {
+    if (busy) return;
+    const names = ['dimBlocked', 'showIndex', ...(timed ? [] : ['showTimer'])];
+    ask({
+      blur: true,
+      title: t('game.settings'),
+      body: [h('div', { class: 'dialog-rows' }, names.map((name) => toggle(name, applySettings)))],
+      actions: [{ id: 'resume', label: t('pause.resume') }],
+      cancel: 'resume',
+    }, {});
   }
 
   function askShuffle() {

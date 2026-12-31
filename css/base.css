@@ -110,3 +110,4 @@ button:disabled { cursor: default; }
 }
 
 .dialog .record { color: var(--accent); font-weight: 600; }
+.dialog-rows { margin-top: 12px; text-align: left; }

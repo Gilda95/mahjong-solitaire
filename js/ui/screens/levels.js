@@ -36,7 +36,6 @@ function card(mode, level) {
     onclick: () => openScreen('game', { match }),
   },
   h('strong', {}, String(levelNumber(level))),
-  h('span', { class: 'level-name' }, level.name),
   result(mode, level, record),
   paused ? h('span', { class: 'level-paused' }) : null);
 }
@@ -49,6 +48,7 @@ function summary(mode) {
   return t('levels.summary', { ...params, stars, max: levels.length * 3 });
 }
 
+/** Intestazione e schede restano ferme: scorre solo la griglia dei livelli. */
 export function levelsScreen({ mode = lastMode() === 'timed' ? 'timed' : 'classic' } = {}) {
   const tab = (name) => h('button', {
     type: 'button',
@@ -56,12 +56,18 @@ export function levelsScreen({ mode = lastMode() === 'timed' ? 'timed' : 'classi
     onclick: () => openScreen('levels', { mode: name }),
   }, t(`mode.${name}`));
   const grid = h('div', { class: 'level-grid' }, levels.map((l) => card(mode, l)));
+  const list = h('div', { class: 'level-list scroll' }, grid);
   return {
-    el: h('main', { class: 'screen scroll levels' },
+    el: h('main', { class: 'screen levels' },
       header(t('menu.levels'), summary(mode)),
       h('div', { class: 'tabs' }, tab('classic'), tab('timed')),
-      mode === 'timed' ? h('p', { class: 'note' }, t('levels.timedNote')) : null,
-      grid),
-    onShow: () => grid.querySelector('.current')?.scrollIntoView({ block: 'center' }),
+      list),
+    onShow() {
+      const current = grid.querySelector('.current');
+      if (!current) return;
+      const { top, bottom } = current.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (bottom > box.bottom) list.scrollTop = (top + bottom) / 2 - (box.top + box.bottom) / 2;
+    },
   };
 }

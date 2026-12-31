@@ -17,11 +17,24 @@
 .menu-list { display: grid; gap: 10px; width: min(360px, 100%); margin: 0 auto auto; }
 .btn-play { display: grid; min-height: 64px; margin-bottom: 8px; padding-block: 8px; font-size: 21px; line-height: 1.2; }
 .btn-play small { font-size: 14px; font-weight: 450; }
-.menu-item { display: flex; align-items: center; justify-content: space-between; text-align: left; }
-.menu-item:disabled { background: none; color: var(--text-muted); }
-.menu-item small, .row small { color: var(--accent); font-size: 14px; }
-.menu-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.menu-pair .menu-item { flex-direction: column; justify-content: center; padding-inline: 8px; }
+.menu-item { display: flex; align-items: center; gap: 14px; min-height: 58px; text-align: left; }
+.menu-item small { margin-left: auto; color: var(--accent); font-size: 14px; font-variant-numeric: tabular-nums; }
+.menu-item .icon { color: var(--accent); }
+.row small { color: var(--accent); font-size: 14px; }
+.menu-tools { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--panel-border); }
+.menu-tool {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.menu-tool:active { background: var(--button); }
 .version { align-self: flex-start; padding-top: 8px; color: var(--text-muted); font-size: 12px; line-height: 1; }
 
 /* Impostazioni */
@@ -83,19 +96,22 @@
 /* Selezione livelli */
 .level-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
   gap: 10px;
   width: min(720px, 100%);
-  margin: 14px auto 8px;
+  margin: 0 auto;
+  padding: 2px 0 8px;
 }
+.levels { display: flex; flex-direction: column; }
 .levels .topbar { width: min(720px, 100%); margin: 0 auto; }
+.level-list { flex: 1; min-height: 0; margin-top: 12px; }
 .level {
   position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 3px;
-  min-height: 104px;
+  gap: 7px;
+  min-height: 84px;
   padding: 8px 4px;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
@@ -103,8 +119,7 @@
   color: var(--text);
 }
 .level strong { font: 600 27px/1 var(--serif); }
-.level-name { font-size: 13px; line-height: 1.2; }
-.level .stars svg { width: 17px; height: 17px; }
+.level .stars svg { width: 18px; height: 18px; }
 .level .icon-lock svg { width: 19px; height: 19px; }
 .level.done { border-color: var(--accent); }
 .level.current { border-color: transparent; background: var(--primary); color: var(--primary-text); }
@@ -125,13 +140,12 @@
 }
 .tabs button { min-height: 44px; border: 0; border-radius: 10px; background: none; }
 .tabs button[aria-pressed="true"] { background: var(--button); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
-.note { width: min(720px, 100%); margin: 12px auto 0; color: var(--text-muted); font-size: 14px; }
+.note { width: min(520px, 100%); margin: 12px auto 0; color: var(--text-muted); font-size: 14px; }
 .level-time { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .level-time svg { width: 15px; height: 15px; }
 
 /* Sfida giornaliera */
 .daily .topbar, .stats .topbar, .settings .topbar { width: min(520px, 100%); margin: 0 auto; }
-.daily .note { width: min(520px, 100%); }
 .today { display: grid; gap: 10px; padding: 18px; text-align: center; }
 .today h2 { font-size: 21px; }
 .today h2::first-letter { text-transform: uppercase; }
@@ -180,13 +194,13 @@
 .empty { padding: 18px; color: var(--text-muted); }
 
 /* Partita */
-.concealed .stage, .concealed .tray { visibility: hidden; }
+.blurred .board, .blurred .tray { filter: blur(8px); }
 .timer.low { color: var(--warning); }
 .game { display: flex; flex-direction: column; gap: 6px; touch-action: none; }
-.game .topbar { width: min(720px, 100%); margin: 0 auto; }
+.game .topbar { gap: 8px; width: min(720px, 100%); margin: 0 auto; }
 .level-info { margin-right: auto; }
 .pairs { color: var(--text-muted); font-size: 15px; }
-.timer { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; }
+.timer { margin-right: 4px; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; }
 .stage { position: relative; flex: 1; min-height: 0; }
 .board { position: absolute; inset: 0; }
 .controls { display: grid; gap: 10px; width: min(440px, 100%); margin: 0 auto; }

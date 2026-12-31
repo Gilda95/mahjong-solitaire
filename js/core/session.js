@@ -4,6 +4,7 @@ import { layouts } from '../data/layouts.js';
 import { parseLayout } from './board.js';
 import { naiveWinRate } from './difficulty.js';
 import { createDeal } from './generator.js';
+import { generateTiles } from './layoutGenerator.js';
 import { Game } from './game.js';
 
 /**
@@ -12,13 +13,18 @@ import { Game } from './game.js';
  */
 export const SYMBOL_COUNT = 42;
 
+/** Posizioni delle tessere: forma disegnata a mano oppure generata. */
+export function tilesOf({ id, layout, size }) {
+  return layout ? parseLayout(layouts[layout]) : generateTiles(id, size);
+}
+
 /**
  * `available` = simboli offerti dalla collezione attiva. Se sono meno di 42
  * alcuni vengono riutilizzati: la soluzione resta valida, perché unire due
  * simboli non aumenta mai le tessere in attesa negli slot.
  */
 export function createGame(level, available = SYMBOL_COUNT) {
-  const tiles = parseLayout(layouts[level.layout]);
+  const tiles = tilesOf(level);
   const { seed, distinct, maxWaiting } = level;
   const deal = createDeal({ tiles, seed, distinct, maxWaiting, symbolCount: SYMBOL_COUNT });
   const faces = deal.faces.map(({ symbol }) => ({ symbol: symbol % available }));

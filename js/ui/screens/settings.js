@@ -1,17 +1,8 @@
 import { t } from '../../i18n/index.js';
-import { exportCode, importCode, setSetting, settings } from '../../services/storage.js';
+import { exportCode, importCode } from '../../services/storage.js';
 import { openDialog } from '../dialog.js';
 import { h, header } from '../dom.js';
-
-function toggle(name) {
-  const input = h('input', {
-    type: 'checkbox',
-    role: 'switch',
-    checked: settings()[name],
-    onchange: () => setSetting(name, input.checked),
-  });
-  return h('label', { class: 'row' }, h('span', {}, t(`settings.${name}`)), input);
-}
+import { toggle } from '../toggle.js';
 
 const message = (title, text) => openDialog({
   title,

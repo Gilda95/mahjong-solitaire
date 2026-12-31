@@ -6,7 +6,7 @@ import { createDeal } from '../js/core/generator.js';
 import { Game } from '../js/core/game.js';
 import { createRng } from '../js/core/rng.js';
 import { starsFor } from '../js/core/scoring.js';
-import { SYMBOL_COUNT, createGame } from '../js/core/session.js';
+import { SYMBOL_COUNT, createGame, tilesOf } from '../js/core/session.js';
 import { VERSION } from '../js/version.js';
 import { layouts } from '../js/data/layouts.js';
 import { levels } from '../js/data/levels.js';
@@ -130,7 +130,7 @@ test('la disposizione di prova da 144 tessere è valida', () => {
 
 test('ogni livello è valido, risolvibile, e la soluzione vince nel motore', () => {
   for (const level of levels) {
-    const tiles = parseLayout(layouts[level.layout]);
+    const tiles = tilesOf(level);
     assert.deepEqual(validateLayout(tiles), [], level.id);
     const deal = createDeal({ tiles, symbolCount: SYMBOL_COUNT, ...level });
     const game = createGame(level);

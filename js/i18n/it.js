@@ -17,16 +17,16 @@ export default {
   'menu.daily': 'Sfida giornaliera',
   'menu.levels': 'Selezione livelli',
   'menu.stats': 'Statistiche',
+  'menu.levelsShort': 'Livelli',
   'menu.settings': 'Impostazioni',
 
   'mode.classic': 'Classica',
   'mode.timed': 'A tempo',
   'mode.daily': 'Giornaliera',
 
-  'levels.name': '{n} · {name}',
+  'levels.name': 'Livello {n}',
   'levels.summary': '{done}/{total} completati · {stars}/{max} stelle',
   'levels.summaryTimed': '{done}/{total} completati',
-  'levels.timedNote': 'Un livello si sblocca dopo averlo completato in modalità classica.',
   'levels.locked': 'bloccato',
   'levels.open': 'da completare',
   'levels.done': 'completato',
@@ -66,6 +66,8 @@ export default {
   'game.penalty': '+{n} secondi',
   'game.hintFull': 'Nessuna coppia sicura: annulla o rimescola',
   'game.hintUnsolvable': 'Da qui non si può vincere: annulla o rimescola',
+
+  'game.settings': 'Impostazioni partita',
 
   'pause.title': 'Pausa',
   'pause.resume': 'Riprendi',

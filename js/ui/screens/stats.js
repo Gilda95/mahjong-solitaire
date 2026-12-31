@@ -32,7 +32,7 @@ function timesTable() {
       h('th', { scope: 'col' }, t('mode.classic')),
       h('th', { scope: 'col' }, t('mode.timed')))),
     h('tbody', {}, rows.map((l) => h('tr', {},
-      h('th', { scope: 'row' }, t('levels.name', { n: levelNumber(l), name: l.name })),
+      h('th', { scope: 'row' }, t('levels.name', { n: levelNumber(l) })),
       h('td', {}, time(levelRecord(l.id))),
       h('td', {}, time(timedRecord(l.id)))))));
 }

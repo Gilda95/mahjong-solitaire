@@ -8,9 +8,8 @@
 
 import { DAILY_HISTORY, dailyLevel } from '../core/daily.js';
 import { addDays, dateKey, formatDate, isDateKey } from '../core/dates.js';
-import { parseLayout } from '../core/board.js';
+import { tilesOf } from '../core/session.js';
 import { timeLimitMs } from '../core/timing.js';
-import { layouts } from '../data/layouts.js';
 import { levels } from '../data/levels.js';
 import { t } from '../i18n/index.js';
 import {
@@ -19,25 +18,24 @@ import {
 
 const byId = (id) => levels.find((l) => l.id === id);
 export const levelNumber = (level) => levels.indexOf(level) + 1;
-const levelTitle = (level) => t('levels.name', { n: levelNumber(level), name: level.name });
-
-/**
- * In classica: il primo livello, quelli completati e il successivo.
- * A tempo: i livelli già completati in classica.
- */
-export function isUnlocked(mode, level) {
-  if (levelRecord(level.id)) return true;
-  if (mode === 'timed') return Boolean(timedRecord(level.id));
-  const i = levels.indexOf(level);
-  return i === 0 || Boolean(levelRecord(levels[i - 1].id));
-}
+const levelTitle = (level) => t('levels.name', { n: levelNumber(level) });
 
 export const recordOf = (mode, level) => (mode === 'timed' ? timedRecord : levelRecord)(level.id);
+
+/**
+ * Ogni modalità ha la propria progressione: sono giocabili il primo livello,
+ * quelli completati e il successivo.
+ */
+export function isUnlocked(mode, level) {
+  const i = levels.indexOf(level);
+  return i === 0 || Boolean(recordOf(mode, level) || recordOf(mode, levels[i - 1]));
+}
 
 /** Primo livello disponibile ancora da completare nella modalità. */
 export const currentLevel = (mode) => levels.find((l) => !recordOf(mode, l) && isUnlocked(mode, l));
 
-export const limitOf = (level) => timeLimitMs(parseLayout(layouts[level.layout]).length, level.target);
+export const limitOf = (level) => (
+  timeLimitMs(level.size ?? tilesOf(level).length, level.target));
 
 export function levelMatch(mode, level) {
   const match = { key: level.id, mode, id: level.id, level, title: levelTitle(level) };
