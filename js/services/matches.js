@@ -6,18 +6,17 @@
 //   title    testo mostrato
 //   limitMs  solo a tempo
 
-import { DAILY_HISTORY, dailyLevel } from '../core/daily.js';
-import { addDays, dateKey, formatDate, isDateKey } from '../core/dates.js';
+import { dailyLevel } from '../core/daily.js';
+import { formatDate } from '../core/dates.js';
 import { tilesOf } from '../core/session.js';
 import { starsForTime } from '../core/scoring.js';
 import { timeLimitMs } from '../core/timing.js';
 import { levels, tiers } from '../data/levels.js';
 import { t } from '../i18n/index.js';
 import {
-  dailyRecord, lastGame, lastMode, lastTier, levelRecord, timedRecord,
+  lastGame, lastTier, levelRecord, timedRecord,
 } from './storage.js';
 
-const byId = (id) => levels.find((l) => l.id === id);
 export const tierOf = (level) => tiers.find((tier) => tier.levels.includes(level));
 /** Posizione del livello nel suo blocco, da 1. */
 export const levelNumber = (level) => tierOf(level).levels.indexOf(level) + 1;
@@ -71,6 +70,19 @@ export function starsOf(mode, level) {
   return mode === 'timed' ? starsForTime(record.bestTime, limitOf(level)) : record.stars;
 }
 
+/** Livelli completati e stelle, riferiti a un elenco di livelli. */
+export function progressText(key, mode, list) {
+  const stars = list.map((l) => starsOf(mode, l));
+  return t(key, {
+    done: stars.filter(Boolean).length,
+    total: list.length,
+    stars: stars.reduce((a, b) => a + b),
+    max: list.length * 3,
+  });
+}
+
+export const tierProgress = (mode, tier) => progressText('tier.progress', mode, tier.levels);
+
 export function levelMatch(mode, level) {
   const match = {
     key: level.id, mode, id: level.id, level, tier: tierOf(level), title: levelTitle(level),
@@ -79,9 +91,6 @@ export function levelMatch(mode, level) {
     ? { ...match, key: `t-${level.id}`, limitMs: limitOf(level) }
     : match;
 }
-
-export const isDailyPlayable = (date, today = dateKey()) => (
-  date <= today && date >= addDays(today, -DAILY_HISTORY));
 
 export const dailyMatch = (date) => ({
   key: `d-${date}`,
@@ -97,27 +106,15 @@ export function nextMatch({ mode, level, tier }) {
   return next && isUnlocked(mode, next) ? levelMatch(mode, next) : undefined;
 }
 
-function matchFromKey(key) {
-  if (!key) return undefined;
-  if (key.startsWith('d-')) {
-    const date = key.slice(2);
-    return isDateKey(date) && isDailyPlayable(date) ? dailyMatch(date) : undefined;
-  }
-  const timed = key.startsWith('t-');
-  const level = byId(timed ? key.slice(2) : key);
-  return level && levelMatch(timed ? 'timed' : 'classic', level);
+/** Partita interrotta più di recente nella modalità, se esiste. */
+export function interruptedMatch(mode) {
+  const key = lastGame(mode);
+  const level = key && levels.find((l) => levelMatch(mode, l).key === key);
+  return level && levelMatch(mode, level);
 }
 
-/** Partita interrotta più di recente, se esiste. */
-export const interruptedMatch = () => matchFromKey(lastGame());
-
-/** Prossima partita, a partire dalla modalità usata per ultima. */
-export function suggestedMatch() {
-  const mode = lastMode();
-  const today = dateKey();
-  if (mode === 'daily' && !dailyRecord(today)) return dailyMatch(today);
-  const timed = mode === 'timed' && nextToPlay('timed');
-  if (timed) return levelMatch('timed', timed);
-  const classic = nextToPlay('classic');
-  return classic && levelMatch('classic', classic);
+/** Prossima partita da proporre nella modalità, se resta qualcosa da completare. */
+export function suggestedMatch(mode) {
+  const level = nextToPlay(mode);
+  return level && levelMatch(mode, level);
 }

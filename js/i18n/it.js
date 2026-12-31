@@ -15,9 +15,8 @@ export default {
   'menu.classic': 'Modalità classica',
   'menu.timed': 'Modalità a tempo',
   'menu.daily': 'Sfida giornaliera',
-  'menu.levels': 'Selezione livelli',
   'menu.stats': 'Statistiche',
-  'menu.levelsShort': 'Livelli',
+  'menu.chooseLevel': 'Scegli livello',
   'menu.settings': 'Impostazioni',
 
   'mode.classic': 'Classica',
@@ -32,6 +31,7 @@ export default {
   'tier.missingOne': 'Si apre con un altro livello {tier}',
   'tier.unlocked': '{tier}: livelli sbloccati!',
 
+  'levels.title': 'Livelli · {mode}',
   'levels.name': '{tier} {n}',
   'levels.summary': '{done}/{total} completati · {stars}/{max} stelle',
   'levels.locked': 'bloccato',
@@ -42,6 +42,9 @@ export default {
   'daily.play': 'Gioca la sfida di oggi',
   'daily.todo': 'Da giocare',
   'daily.doneToday': 'Completata',
+  'daily.paused': 'Da riprendere',
+  'daily.day': 'giorno',
+  'daily.days': 'giorni',
   'daily.streak': 'Giorni consecutivi: {n} · Record: {best}',
   'daily.past': 'Ultimi 30 giorni',
   'daily.note': 'Le sfide recuperate non contano per i giorni consecutivi.',

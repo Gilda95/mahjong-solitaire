@@ -9,19 +9,29 @@
 /* Menu */
 .scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .menu { display: flex; flex-direction: column; }
-.brand { margin: auto 0 0; padding: 14px 0 26px; text-align: center; }
-.brand h1 { font-size: 46px; line-height: 1; letter-spacing: .01em; }
-.brand p { margin-top: 6px; color: var(--accent); font: 400 21px var(--serif); letter-spacing: .22em; text-indent: .22em; }
-.showcase { --tile-w: 54px; display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.menu > * { flex: none; }
+.brand { margin: auto 0 0; padding: 10px 0 20px; text-align: center; }
+.brand h1 { font-size: 44px; line-height: 1; letter-spacing: .01em; }
+.brand p { margin-top: 6px; color: var(--accent); font: 400 20px var(--serif); letter-spacing: .22em; text-indent: .22em; }
+.showcase { --tile-w: 50px; display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
 .showcase .tile:nth-child(2) { transform: translateY(-8px); }
-.menu-list { display: grid; gap: 10px; width: min(360px, 100%); margin: 0 auto auto; }
-.btn-play { display: grid; min-height: 64px; margin-bottom: 8px; padding-block: 8px; font-size: 21px; line-height: 1.2; }
-.btn-play small { font-size: 14px; font-weight: 450; }
-.menu-item { display: flex; align-items: center; gap: 14px; min-height: 58px; text-align: left; }
-.menu-item small { margin-left: auto; color: var(--accent); font-size: 14px; font-variant-numeric: tabular-nums; }
-.menu-item .icon { color: var(--accent); }
+.menu .panel { width: min(400px, 100%); margin: 0 auto; }
+.menu .play-card { display: grid; gap: 10px; padding: 14px; text-align: center; }
+.play-card .tabs { margin: 0 0 6px; background: var(--bg); }
+.play-card h2 { font-size: 25px; line-height: 1.15; }
+.play-card p { margin-top: -6px; font-size: 15px; }
+.btn-play { min-height: 58px; font-size: 21px; }
+.btn-levels { min-height: 46px; padding-block: 6px; background: none; }
+.menu .daily-card { display: flex; align-items: center; gap: 14px; min-height: 66px; margin-top: 12px; padding: 8px 18px; text-align: left; }
+.daily-card > .icon { color: var(--accent); }
+.daily-card strong, .daily-card small { display: block; }
+.daily-card strong { font-weight: 600; }
+.daily-card small { color: var(--text-muted); font-size: 14px; }
+.daily-card .streak { margin-left: auto; text-align: center; line-height: 1.15; }
+.daily-card .streak strong { color: var(--accent); font-size: 20px; }
+.daily-card:active { filter: brightness(.93); }
 .row small { color: var(--accent); font-size: 14px; }
-.menu-tools { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--panel-border); }
+.menu-tools { display: grid; grid-template-columns: 1fr 1fr; width: min(400px, 100%); margin: 10px auto auto; }
 .menu-tool {
   display: grid;
   justify-items: center;
@@ -35,7 +45,17 @@
   font-size: 14px;
 }
 .menu-tool:active { background: var(--button); }
-.version { align-self: flex-start; padding-top: 8px; color: var(--text-muted); font-size: 12px; line-height: 1; }
+.version { align-self: flex-start; color: var(--text-muted); font-size: 12px; line-height: 1; }
+@media (max-height: 600px) { .menu .showcase { display: none; } }
+@media (max-height: 660px) {
+  .brand { padding: 6px 0 14px; }
+  .brand h1 { font-size: 36px; }
+  .brand p { margin-top: 3px; font-size: 17px; }
+  .showcase { --tile-w: 40px; margin-bottom: 14px; }
+  .menu-tools { margin-top: 4px; }
+  .menu .play-card { gap: 8px; padding: 10px 12px; }
+  .btn-play { min-height: 54px; }
+}
 
 /* Impostazioni */
 .panel {
@@ -106,9 +126,9 @@
 .levels .topbar { flex: none; height: 52px; width: min(720px, 100%); margin: 0 auto; }
 .levels .pairs { white-space: nowrap; }
 .levels .tabs { flex: none; }
-.levels .tabs + .tabs { margin-top: 8px; font-size: 14px; }
-.levels .tabs + .tabs button { gap: 2px; font-weight: 450; }
-@media (max-width: 350px) { .levels .tabs + .tabs { font-size: 13px; } }
+.levels .tabs { font-size: 15px; }
+.levels .tabs button { gap: 3px; font-weight: 450; }
+@media (max-width: 350px) { .levels .tabs { font-size: 13px; } }
 .tabs .icon svg { width: 15px; height: 15px; }
 .tier-note {
   flex: none;

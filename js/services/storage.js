@@ -23,8 +23,8 @@ const defaults = () => ({
   timed: {}, // id -> { bestTime }, penalità comprese
   daily: {}, // data -> { stars, bestTime, onTime }
   stats: Object.fromEntries(MODES.map((m) => [m, { played: 0, won: 0 }])),
-  lastGame: null, // key dell'ultima partita interrotta
-  lastMode: 'classic',
+  lastGames: {}, // modalità -> key dell'ultima partita interrotta
+  menuMode: 'classic', // modalità scelta nel menu
   lastTier: {}, // modalità -> blocco usato per ultimo
 });
 
@@ -44,6 +44,17 @@ function write(key, value) {
   }
 }
 
+const modeOfKey = (key) => ({ t: 'timed', d: 'daily' }[key.match(/^([td])-/)?.[1]] ?? 'classic');
+
+/** Fino alla 0.3.4 si ricordava una sola partita interrotta tra tutte le modalità. */
+function upgradeMenu({ lastGame, lastMode, ...saved }) {
+  return {
+    ...(lastGame ? { lastGames: { [modeOfKey(lastGame)]: lastGame } } : {}),
+    ...(lastMode === 'timed' ? { menuMode: 'timed' } : {}),
+    ...saved,
+  };
+}
+
 /** Nella versione 1 le statistiche riguardavano solo la modalità classica. */
 const upgradeStats = (stats) => (stats && 'played' in stats ? { classic: stats } : stats);
 
@@ -53,7 +64,7 @@ function load() {
   if (saved?.version !== 1 && saved?.version !== VERSION) return base;
   return {
     ...base,
-    ...saved,
+    ...upgradeMenu(saved),
     version: VERSION,
     settings: { ...base.settings, ...saved.settings },
     stats: { ...base.stats, ...upgradeStats(saved.stats) },
@@ -65,12 +76,17 @@ const save = () => write('save', data);
 
 export const settings = () => data.settings;
 export const stats = () => data.stats;
-export const lastMode = () => data.lastMode;
+export const selectedMode = () => data.menuMode;
 export const lastTier = (mode) => data.lastTier[mode];
 export const levelRecord = (id) => data.levels[id];
 export const timedRecord = (id) => data.timed[id];
 export const dailyRecord = (date) => data.daily[date];
 export const dailyRecords = () => data.daily;
+
+export function selectMode(mode) {
+  data.menuMode = mode;
+  save();
+}
 
 export function setSetting(name, value) {
   data.settings[name] = value;
@@ -89,7 +105,7 @@ const TABLES = { classic: 'levels', timed: 'timed', daily: 'daily' };
 
 export function recordStart(mode, tierId) {
   data.stats[mode].played++;
-  data.lastMode = mode;
+  if (mode !== 'daily') data.menuMode = mode;
   if (tierId) data.lastTier[mode] = tierId;
   save();
 }
@@ -106,13 +122,14 @@ export function recordWin(mode, id, record) {
 
 // Partite in corso
 
-export const lastGame = () => data.lastGame;
+export const lastGame = (mode) => data.lastGames[mode];
 export const loadGame = (key) => read(`game/${key}`);
 
 export function saveGame(key, snapshot) {
   write(`game/${key}`, snapshot);
-  if (data.lastGame === key) return;
-  data.lastGame = key;
+  const mode = modeOfKey(key);
+  if (data.lastGames[mode] === key) return;
+  data.lastGames[mode] = key;
   save();
 }
 
@@ -122,8 +139,9 @@ export function clearGame(key) {
   } catch {
     // Archivio non accessibile: non c'era nulla da cancellare.
   }
-  if (data.lastGame !== key) return;
-  data.lastGame = null;
+  const mode = modeOfKey(key);
+  if (data.lastGames[mode] !== key) return;
+  delete data.lastGames[mode];
   save();
 }
 

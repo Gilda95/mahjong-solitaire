@@ -1,10 +1,10 @@
 import { levels, tiers } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
 import {
-  currentLevel, isUnlocked, levelMatch, levelNumber, limitOf, missingFor, preferredTier, recordOf,
-  starsOf, tierOf,
+  currentLevel, isUnlocked, levelMatch, levelNumber, limitOf, missingFor, preferredTier,
+  progressText, recordOf, starsOf, tierOf, tierProgress,
 } from '../../services/matches.js';
-import { lastMode, loadGame } from '../../services/storage.js';
+import { loadGame } from '../../services/storage.js';
 import { formatTime, h, header, icon } from '../dom.js';
 import { openScreen } from '../router.js';
 import { starRow } from '../stars.js';
@@ -43,20 +43,10 @@ function card(mode, level) {
   paused ? h('span', { class: 'level-paused' }) : null);
 }
 
-function progress(key, mode, list) {
-  const stars = list.map((l) => starsOf(mode, l));
-  return t(key, {
-    done: stars.filter(Boolean).length,
-    total: list.length,
-    stars: stars.reduce((a, b) => a + b),
-    max: list.length * 3,
-  });
-}
-
 /** Avanzamento del blocco oppure, se è chiuso, quanto manca per aprirlo. */
 function tierNote(mode, tier) {
   const n = missingFor(mode, tier);
-  if (!n) return progress('tier.progress', mode, tier.levels);
+  if (!n) return tierProgress(mode, tier);
   const previous = tiers[tiers.indexOf(tier) - 1];
   return t(n === 1 ? 'tier.missingOne' : 'tier.missing', {
     n, tier: t(`tier.${previous.id}`),
@@ -64,10 +54,7 @@ function tierNote(mode, tier) {
 }
 
 /** Intestazione e schede restano ferme: scorre solo la griglia dei livelli. */
-export function levelsScreen({
-  mode = lastMode() === 'timed' ? 'timed' : 'classic', tier = preferredTier(mode),
-} = {}) {
-  const modes = ['classic', 'timed'].map((id) => ({ id, label: t(`mode.${id}`) }));
+export function levelsScreen({ mode, tier = preferredTier(mode) }) {
   const blocks = tiers.map((x) => ({
     id: x.id, label: t(`tier.${x.id}`), locked: missingFor(mode, x) > 0,
   }));
@@ -75,8 +62,7 @@ export function levelsScreen({
   const list = h('div', { class: 'level-list scroll' }, grid);
   return {
     el: h('main', { class: 'screen levels' },
-      header(t('menu.levels'), progress('levels.summary', mode, levels)),
-      tabs(modes, mode, (id) => openScreen('levels', { mode: id, tier })),
+      header(t('levels.title', { mode: t(`mode.${mode}`) }), progressText('levels.summary', mode, levels)),
       tabs(blocks, tier.id, (id) => openScreen('levels', { mode, tier: tiers.find((x) => x.id === id) })),
       h('p', { class: 'tier-note' }, tierNote(mode, tier)),
       list),
