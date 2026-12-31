@@ -4,8 +4,9 @@ import { levels, tiers } from '../../data/levels.js';
 import { t } from '../../i18n/index.js';
 import { completedIn, levelTitle, starsOf } from '../../services/matches.js';
 import {
-  dailyRecords, levelRecord, stats, timedRecord,
+  dailyRecords, levelRecord, profile, stats, timedRecord,
 } from '../../services/storage.js';
+import { avatarView } from '../avatarView.js';
 import { formatTime, h, header } from '../dom.js';
 
 const section = (title, rows) => [
@@ -53,6 +54,7 @@ export function statsScreen() {
   return {
     el: h('main', { class: 'screen scroll stats' },
       header(t('menu.stats')),
+      profile().name ? h('p', { class: 'profile-line' }, avatarView(), h('strong', {}, profile().name)) : null,
       section(t('stats.total'), played(total)),
       section(t('menu.classic'), [
         ...played(classic),

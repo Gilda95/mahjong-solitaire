@@ -5,6 +5,7 @@
 
 import { DAILY_HISTORY } from '../core/daily.js';
 import { addDays, dateKey, isDateKey } from '../core/dates.js';
+import { cleanProfile } from '../core/profile.js';
 
 const PREFIX = 'mahjong-solitaire/';
 const VERSION = 2;
@@ -22,6 +23,7 @@ const defaults = () => ({
     haptics: true,
     installAsked: false, // invito a installare già mostrato
   },
+  profile: { name: '', picture: null }, // picture: vedi core/profile.js
   levels: {}, // id -> { stars, bestTime }
   timed: {}, // id -> { bestTime }, penalità comprese
   daily: {}, // data -> { stars, bestTime, onTime }
@@ -70,6 +72,7 @@ function load() {
     ...upgradeMenu(saved),
     version: VERSION,
     settings: { ...base.settings, ...saved.settings },
+    profile: cleanProfile(saved.profile),
     stats: { ...base.stats, ...upgradeStats(saved.stats) },
   };
 }
@@ -78,6 +81,7 @@ const data = load();
 const save = () => write('save', data);
 
 export const settings = () => data.settings;
+export const profile = () => data.profile;
 export const stats = () => data.stats;
 export const selectedMode = () => data.menuMode;
 export const lastTier = (mode) => data.lastTier[mode];
@@ -93,6 +97,11 @@ export function selectMode(mode) {
 
 export function setSetting(name, value) {
   data.settings[name] = value;
+  save();
+}
+
+export function setProfile(changes) {
+  Object.assign(data.profile, changes);
   save();
 }
 
@@ -161,7 +170,7 @@ export function clearOldDailyGames() {
   }
 }
 
-/** Riporta il gioco all'inizio; restano solo le impostazioni. */
+/** Riporta il gioco all'inizio; restano solo impostazioni e profilo. */
 export function resetProgress() {
   try {
     Object.keys(localStorage)
@@ -170,7 +179,7 @@ export function resetProgress() {
   } catch {
     // Archivio non accessibile.
   }
-  Object.assign(data, defaults(), { settings: data.settings });
+  Object.assign(data, defaults(), { settings: data.settings, profile: data.profile });
   save();
 }
 
@@ -179,13 +188,17 @@ export function resetProgress() {
 const CODE_PREFIX = 'MJ1.';
 
 export function exportCode() {
-  const { levels, timed, daily } = data;
-  return CODE_PREFIX + btoa(JSON.stringify({ levels, timed, daily, stats: data.stats }));
+  const { levels, timed, daily, stats: played, profile: me } = data;
+  const json = JSON.stringify({ levels, timed, daily, stats: played, profile: me });
+  // btoa accetta solo caratteri semplici: accenti ed emoji diventano \uXXXX.
+  const ascii = json.replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  return CODE_PREFIX + btoa(ascii);
 }
 
 /**
  * Unisce i progressi del codice a quelli presenti, tenendo i risultati
- * migliori: non si perde mai nulla. Restituisce false se il codice non è valido.
+ * migliori: non si perde mai nulla. Il profilo del codice completa quello
+ * presente, senza sostituirlo. Restituisce false se il codice non è valido.
  */
 export function importCode(code) {
   const text = code.replace(/\s+/g, '');
@@ -212,6 +225,10 @@ export function importCode(code) {
   merge('levels', isLevelId, true);
   merge('timed', isLevelId, false);
   merge('daily', isDateKey, true);
+
+  const me = cleanProfile(incoming.profile);
+  data.profile.name ||= me.name;
+  data.profile.picture ??= me.picture;
 
   const incomingStats = upgradeStats(incoming.stats);
   for (const mode of MODES) {

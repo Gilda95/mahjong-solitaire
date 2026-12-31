@@ -1,9 +1,9 @@
 // Carica temi e collezioni da /themes. Il resto dell'app conosce solo le
 // variabili CSS e collection.face(): aggiungere un tema non richiede codice.
 
-const url = (path) => new URL(`../../themes/${path}`, import.meta.url).href;
+export const url = (path) => new URL(`../../themes/${path}`, import.meta.url).href;
 
-async function getJson(path) {
+export async function getJson(path) {
   const res = await fetch(url(path));
   if (!res.ok) throw new Error(`${path}: ${res.status}`);
   return res.json();
@@ -13,10 +13,10 @@ async function getJson(path) {
  * Scarica un'immagine e la tiene in memoria. Il gioco parte solo quando ci
  * sono tutte: nessuna tessera può apparire bianca per una rete lenta.
  */
-async function loadImage(path, retries = 2) {
+export async function loadImage(src, retries = 2) {
   try {
-    const res = await fetch(url(path));
-    if (!res.ok) throw new Error(`${path}: ${res.status}`);
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(`${src}: ${res.status}`);
     const objectUrl = URL.createObjectURL(await res.blob());
     const img = new Image();
     img.src = objectUrl;
@@ -24,7 +24,7 @@ async function loadImage(path, retries = 2) {
     return objectUrl;
   } catch (error) {
     if (!retries) throw error;
-    return loadImage(path, retries - 1);
+    return loadImage(src, retries - 1);
   }
 }
 
@@ -63,7 +63,7 @@ export async function loadCollection(savedId) {
     const data = await readCollection(id);
     const { symbols } = data;
     await Promise.all(symbols.map(async (s) => {
-      s.src = await loadImage(`tiles/${id}/${s.image}`);
+      s.src = await loadImage(url(`tiles/${id}/${s.image}`));
     }));
     loaded.set(id, {
       id,
@@ -84,8 +84,8 @@ export async function listThemes() {
     Promise.all(all.ui.map(readUiTheme)),
     Promise.all(all.tiles.map(async (id) => {
       const data = await readCollection(id);
-      const preview = previewOf(data).map((s) => ({ ...s, src: url(`tiles/${id}/${s.image}`) }));
-      return { id, name: data.name, preview };
+      for (const s of data.symbols) s.src = url(`tiles/${id}/${s.image}`);
+      return { id, name: data.name, symbols: data.symbols, preview: previewOf(data) };
     })),
   ]);
   return { ui, tiles };

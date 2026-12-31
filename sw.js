@@ -1,7 +1,7 @@
 // Copia del gioco per l'uso senza connessione. VERSION e FILES sono scritti da
 // `npm run offline`: non vanno modificati a mano.
 
-const VERSION = '4347d49c8000';
+const VERSION = '7811c0dbd16c';
 const FILES = [
   'css/base.css',
   'css/screens.css',
@@ -17,6 +17,7 @@ const FILES = [
   'js/core/game.js',
   'js/core/generator.js',
   'js/core/layoutGenerator.js',
+  'js/core/profile.js',
   'js/core/rng.js',
   'js/core/scoring.js',
   'js/core/session.js',
@@ -31,9 +32,11 @@ const FILES = [
   'js/services/haptics.js',
   'js/services/install.js',
   'js/services/matches.js',
+  'js/services/pictures.js',
   'js/services/sound.js',
   'js/services/storage.js',
   'js/services/themes.js',
+  'js/ui/avatarView.js',
   'js/ui/boardView.js',
   'js/ui/dialog.js',
   'js/ui/dom.js',
@@ -44,6 +47,7 @@ const FILES = [
   'js/ui/screens/game.js',
   'js/ui/screens/levels.js',
   'js/ui/screens/menu.js',
+  'js/ui/screens/profile.js',
   'js/ui/screens/settings.js',
   'js/ui/screens/stats.js',
   'js/ui/screens/themes.js',
@@ -53,6 +57,19 @@ const FILES = [
   'js/ui/toggle.js',
   'js/version.js',
   'manifest.webmanifest',
+  'themes/avatars/avatars.json',
+  'themes/avatars/bear.svg',
+  'themes/avatars/cat.svg',
+  'themes/avatars/dog.svg',
+  'themes/avatars/fox.svg',
+  'themes/avatars/frog.svg',
+  'themes/avatars/koala.svg',
+  'themes/avatars/lion.svg',
+  'themes/avatars/owl.svg',
+  'themes/avatars/panda.svg',
+  'themes/avatars/penguin.svg',
+  'themes/avatars/rabbit.svg',
+  'themes/avatars/tiger.svg',
   'themes/index.json',
   'themes/tiles/figures/anchor.svg',
   'themes/tiles/figures/apple.svg',

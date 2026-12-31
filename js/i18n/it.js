@@ -18,6 +18,8 @@ export default {
   'menu.stats': 'Statistiche',
   'menu.chooseLevel': 'Scegli livello',
   'menu.settings': 'Impostazioni',
+  'menu.profile': 'Profilo',
+  'menu.createProfile': 'Crea il tuo profilo',
 
   'mode.classic': 'Classica',
   'mode.timed': 'A tempo',
@@ -132,10 +134,18 @@ export default {
   'settings.reset': 'Azzera progressi',
 
   'reset.title': 'Azzerare i progressi?',
-  'reset.text': 'Verranno cancellati livelli completati, stelle, tempi, sfide giornaliere, statistiche e partite interrotte. Le impostazioni restano. Non si può annullare.',
+  'reset.text': 'Verranno cancellati livelli completati, stelle, tempi, sfide giornaliere, statistiche e partite interrotte. Impostazioni e profilo restano. Non si può annullare.',
   'reset.confirm': 'Cancella tutto',
   'reset.doneTitle': 'Progressi azzerati',
   'reset.done': 'Il gioco riparte dal livello Principiante 1.',
+
+  'profile.name': 'Nome',
+  'profile.placeholder': 'Il tuo nome',
+  'profile.edit': 'Nome e immagine',
+  'profile.avatars': 'Avatar',
+  'profile.tiles': 'Tessere',
+  'profile.private': 'Il profilo resta su questo telefono. Si salva da solo e fa parte del codice di Esporta progressi.',
+  'profile.error': 'Immagini non disponibili. Controlla la connessione e riprova.',
 
   'themes.ui': 'Colori',
   'themes.tiles': 'Tessere',
@@ -162,7 +172,7 @@ export default {
   'export.manual': 'Tieni premuto sul testo per copiarlo',
 
   'import.title': 'Importa progressi',
-  'import.text': 'Incolla il codice esportato. Per ogni livello resta il risultato migliore.',
+  'import.text': 'Incolla il codice esportato. Per ogni livello resta il risultato migliore; nome e immagine si importano solo se qui mancano.',
   'import.confirm': 'Importa',
   'import.doneTitle': 'Progressi importati',
   'import.done': 'I livelli completati sono stati aggiornati.',

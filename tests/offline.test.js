@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { isPictureId } from '../js/core/profile.js';
 import { VERSION } from '../js/version.js';
 import { buildServiceWorker } from '../tools/build-sw.js';
 
@@ -12,6 +13,13 @@ test('la copia offline comprende i file attuali (altrimenti: npm run offline)', 
 
 test('versione uguale nel gioco e in package.json', async () => {
   assert.equal(VERSION, JSON.parse(await read('package.json')).version);
+});
+
+test('gli avatar sono completi', async () => {
+  const avatars = JSON.parse(await read('themes/avatars/avatars.json'));
+  assert.equal(new Set(avatars.map((a) => a.id)).size, avatars.length);
+  assert.ok(avatars.every((a) => isPictureId(`avatar/${a.id}`) && a.label));
+  await Promise.all(avatars.map((a) => read(`themes/avatars/${a.image}`)));
 });
 
 test('temi e collezioni sono completi', async () => {

@@ -1,9 +1,11 @@
 import { t } from '../../i18n/index.js';
 import { hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { installMethod } from '../../services/install.js';
+import { loadPicture } from '../../services/pictures.js';
 import { play } from '../../services/sound.js';
-import { exportCode, importCode, resetProgress } from '../../services/storage.js';
+import { exportCode, importCode, profile, resetProgress } from '../../services/storage.js';
 import { VERSION } from '../../version.js';
+import { avatarView } from '../avatarView.js';
 import { openDialog } from '../dialog.js';
 import { h, header, icon } from '../dom.js';
 import { showInstall } from '../installDialog.js';
@@ -59,6 +61,10 @@ async function showImport() {
   });
   if (choice !== 'import') return;
   const ok = importCode(area.value);
+  if (ok) {
+    await loadPicture();
+    openScreen('settings'); // mostra il profilo appena importato
+  }
   message(t(ok ? 'import.doneTitle' : 'import.errorTitle'), t(ok ? 'import.done' : 'import.error'));
 }
 
@@ -89,6 +95,11 @@ export function settingsScreen(app) {
   return {
     el: h('main', { class: 'screen scroll settings' },
       header(t('menu.settings')),
+      h('button', {
+        class: 'panel profile-card', type: 'button', onclick: () => openScreen('profile', { from: 'settings' }),
+      }, avatarView(), h('span', {},
+        h('strong', {}, profile().name || t('menu.createProfile')),
+        h('small', {}, t('profile.edit'))), icon('next')),
       section('settings.game', toggle('dimBlocked'), toggle('showIndex'), toggle('showTimer')),
       section('settings.app',
         action('settings.themes', () => openScreen('themes'), app.theme.name),

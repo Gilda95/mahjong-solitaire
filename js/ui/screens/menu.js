@@ -6,9 +6,10 @@ import {
   interruptedMatch, preferredTier, suggestedMatch, tierProgress,
 } from '../../services/matches.js';
 import {
-  dailyRecord, dailyRecords, loadGame, selectMode, selectedMode,
+  dailyRecord, dailyRecords, loadGame, profile, selectMode, selectedMode,
 } from '../../services/storage.js';
 import { VERSION } from '../../version.js';
+import { avatarView } from '../avatarView.js';
 import { h, icon } from '../dom.js';
 import { inviteToInstall } from '../installDialog.js';
 import { openScreen } from '../router.js';
@@ -59,6 +60,8 @@ export function menuScreen(app) {
   const showcase = app.collection.preview.slice(0, 3).map((face) => createTile(face));
   return {
     el: h('main', { class: 'screen scroll menu' },
+      h('button', { class: 'profile-chip', type: 'button', onclick: () => openScreen('profile') },
+        avatarView(), h('span', {}, profile().name || t('menu.createProfile'))),
       h('header', { class: 'brand' },
         h('div', { class: 'showcase', 'aria-hidden': 'true' }, showcase),
         h('h1', {}, t('app.title')),

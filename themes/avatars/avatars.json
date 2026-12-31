@@ -1,0 +1,62 @@
+[
+ {
+  "id": "cat",
+  "image": "cat.svg",
+  "label": "Gatto"
+ },
+ {
+  "id": "dog",
+  "image": "dog.svg",
+  "label": "Cane"
+ },
+ {
+  "id": "fox",
+  "image": "fox.svg",
+  "label": "Volpe"
+ },
+ {
+  "id": "panda",
+  "image": "panda.svg",
+  "label": "Panda"
+ },
+ {
+  "id": "rabbit",
+  "image": "rabbit.svg",
+  "label": "Coniglio"
+ },
+ {
+  "id": "owl",
+  "image": "owl.svg",
+  "label": "Gufo"
+ },
+ {
+  "id": "frog",
+  "image": "frog.svg",
+  "label": "Rana"
+ },
+ {
+  "id": "bear",
+  "image": "bear.svg",
+  "label": "Orso"
+ },
+ {
+  "id": "penguin",
+  "image": "penguin.svg",
+  "label": "Pinguino"
+ },
+ {
+  "id": "koala",
+  "image": "koala.svg",
+  "label": "Koala"
+ },
+ {
+  "id": "lion",
+  "image": "lion.svg",
+  "label": "Leone"
+ },
+ {
+  "id": "tiger",
+  "image": "tiger.svg",
+  "label": "Tigre"
+ }
+]

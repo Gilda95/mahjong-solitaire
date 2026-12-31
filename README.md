@@ -136,6 +136,10 @@ scelgono i simboli dell'anteprima (i primi tre compaiono nel menu); dopo ogni
 aggiunta eseguire `npm run offline`. Servono almeno 4 simboli; con
 42 o più non ci sono ripetizioni.
 
+**Avatar del profilo:** aggiungere l'immagine quadrata in `themes/avatars/` e una
+voce in `avatars.json`. Gli `id` di avatar e simboli non vanno cambiati:
+identificano l'immagine scelta nei profili salvati.
+
 ## Crediti
 
 I caratteri cinesi sono tracciati ricavati da Noto Serif TC (SIL Open Font

@@ -1,12 +1,14 @@
 import { t } from './i18n/index.js';
 import { clearOldDailyGames, settings } from './services/storage.js';
 import { startOffline } from './services/install.js';
+import { loadPicture } from './services/pictures.js';
 import { applyUiTheme, loadCollection } from './services/themes.js';
 import { refreshHome, registerScreens, startRouter } from './ui/router.js';
 import { dailyScreen } from './ui/screens/daily.js';
 import { gameScreen } from './ui/screens/game.js';
 import { levelsScreen } from './ui/screens/levels.js';
 import { menuScreen } from './ui/screens/menu.js';
+import { profileScreen } from './ui/screens/profile.js';
 import { settingsScreen } from './ui/screens/settings.js';
 import { statsScreen } from './ui/screens/stats.js';
 import { themesScreen } from './ui/screens/themes.js';
@@ -23,6 +25,7 @@ try {
   const [theme, collection] = await Promise.all([
     applyUiTheme(uiTheme),
     loadCollection(tileCollection),
+    loadPicture(),
   ]);
   const app = { theme, collection };
   registerScreens({
@@ -30,6 +33,7 @@ try {
     game: (params) => gameScreen(app, params),
     levels: levelsScreen,
     daily: dailyScreen,
+    profile: profileScreen,
     stats: statsScreen,
     settings: () => settingsScreen(app),
     themes: () => themesScreen(app),
