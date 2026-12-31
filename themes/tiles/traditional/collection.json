@@ -1,0 +1,403 @@
+{
+ "id": "traditional",
+ "name": "Mahjong tradizionale",
+ "symbols": [
+  {
+   "id": "dots-1",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-1.svg",
+     "label": "1 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-2",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-2.svg",
+     "label": "2 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-3",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-3.svg",
+     "label": "3 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-4",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-4.svg",
+     "label": "4 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-5",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-5.svg",
+     "label": "5 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-6",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-6.svg",
+     "label": "6 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-7",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-7.svg",
+     "label": "7 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-8",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-8.svg",
+     "label": "8 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "dots-9",
+   "family": "dots",
+   "variants": [
+    {
+     "image": "dots-9.svg",
+     "label": "9 di Cerchi"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-1",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-1.svg",
+     "label": "1 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-2",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-2.svg",
+     "label": "2 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-3",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-3.svg",
+     "label": "3 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-4",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-4.svg",
+     "label": "4 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-5",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-5.svg",
+     "label": "5 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-6",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-6.svg",
+     "label": "6 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-7",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-7.svg",
+     "label": "7 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-8",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-8.svg",
+     "label": "8 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "bamboo-9",
+   "family": "bamboo",
+   "variants": [
+    {
+     "image": "bamboo-9.svg",
+     "label": "9 di Bambù"
+    }
+   ]
+  },
+  {
+   "id": "characters-1",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-1.svg",
+     "label": "1 di Caratteri",
+     "index": "1"
+    }
+   ]
+  },
+  {
+   "id": "characters-2",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-2.svg",
+     "label": "2 di Caratteri",
+     "index": "2"
+    }
+   ]
+  },
+  {
+   "id": "characters-3",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-3.svg",
+     "label": "3 di Caratteri",
+     "index": "3"
+    }
+   ]
+  },
+  {
+   "id": "characters-4",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-4.svg",
+     "label": "4 di Caratteri",
+     "index": "4"
+    }
+   ]
+  },
+  {
+   "id": "characters-5",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-5.svg",
+     "label": "5 di Caratteri",
+     "index": "5"
+    }
+   ]
+  },
+  {
+   "id": "characters-6",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-6.svg",
+     "label": "6 di Caratteri",
+     "index": "6"
+    }
+   ]
+  },
+  {
+   "id": "characters-7",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-7.svg",
+     "label": "7 di Caratteri",
+     "index": "7"
+    }
+   ]
+  },
+  {
+   "id": "characters-8",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-8.svg",
+     "label": "8 di Caratteri",
+     "index": "8"
+    }
+   ]
+  },
+  {
+   "id": "characters-9",
+   "family": "characters",
+   "variants": [
+    {
+     "image": "characters-9.svg",
+     "label": "9 di Caratteri",
+     "index": "9"
+    }
+   ]
+  },
+  {
+   "id": "wind-east",
+   "family": "winds",
+   "variants": [
+    {
+     "image": "wind-east.svg",
+     "label": "Vento dell'Est",
+     "index": "E"
+    }
+   ]
+  },
+  {
+   "id": "wind-south",
+   "family": "winds",
+   "variants": [
+    {
+     "image": "wind-south.svg",
+     "label": "Vento del Sud",
+     "index": "S"
+    }
+   ]
+  },
+  {
+   "id": "wind-west",
+   "family": "winds",
+   "variants": [
+    {
+     "image": "wind-west.svg",
+     "label": "Vento dell'Ovest",
+     "index": "O"
+    }
+   ]
+  },
+  {
+   "id": "wind-north",
+   "family": "winds",
+   "variants": [
+    {
+     "image": "wind-north.svg",
+     "label": "Vento del Nord",
+     "index": "N"
+    }
+   ]
+  },
+  {
+   "id": "dragon-red",
+   "family": "dragons",
+   "variants": [
+    {
+     "image": "dragon-red.svg",
+     "label": "Drago Rosso"
+    }
+   ]
+  },
+  {
+   "id": "dragon-green",
+   "family": "dragons",
+   "variants": [
+    {
+     "image": "dragon-green.svg",
+     "label": "Drago Verde"
+    }
+   ]
+  },
+  {
+   "id": "dragon-white",
+   "family": "dragons",
+   "variants": [
+    {
+     "image": "dragon-white.svg",
+     "label": "Drago Bianco"
+    }
+   ]
+  },
+  {
+   "id": "flowers",
+   "family": "flowers",
+   "variants": [
+    {
+     "image": "flower-1.svg",
+     "label": "Fiore: prugno"
+    },
+    {
+     "image": "flower-2.svg",
+     "label": "Fiore: orchidea"
+    },
+    {
+     "image": "flower-3.svg",
+     "label": "Fiore: crisantemo"
+    },
+    {
+     "image": "flower-4.svg",
+     "label": "Fiore: bambù"
+    }
+   ]
+  },
+  {
+   "id": "seasons",
+   "family": "seasons",
+   "variants": [
+    {
+     "image": "season-1.svg",
+     "label": "Stagione: primavera"
+    },
+    {
+     "image": "season-2.svg",
+     "label": "Stagione: estate"
+    },
+    {
+     "image": "season-3.svg",
+     "label": "Stagione: autunno"
+    },
+    {
+     "image": "season-4.svg",
+     "label": "Stagione: inverno"
+    }
+   ]
+  }
+ ]
+}

@@ -1,1 +1,92 @@
-# mahjong-solitaire
+# Mahjong Solitaire
+
+Mahjong Solitaire gratuito per smartphone, tablet e computer, in HTML, CSS e
+JavaScript senza dipendenze né compilazione.
+
+## Regole
+
+- Una tessera è libera se non è coperta e ha il lato sinistro o destro libero.
+- Toccandola passa in uno dei quattro slot. Due tessere uguali spariscono.
+- I fiori si abbinano tra loro, così come le stagioni.
+- Si vince svuotando tabellone e slot; si perde riempiendo i quattro slot.
+- Stelle: 3 senza rimescolare e con al massimo 3 aiuti (annullamenti +
+  suggerimenti); 2 con al massimo 1 rimescolamento e 8 aiuti; altrimenti 1.
+
+## Provarlo sul computer
+
+Serve un piccolo server locale (aprire `index.html` con doppio clic non basta):
+
+```bash
+npm start
+```
+
+Poi aprire http://localhost:8080. I test richiedono Node.js 20 o successivo:
+
+```bash
+npm test
+```
+
+## Pubblicazione su GitHub Pages
+
+1. Su GitHub creare un repository **pubblico** chiamato `mahjong-solitaire`.
+2. Caricare tutti i file mantenendo le cartelle: *Add file > Upload files*,
+   trascinando il contenuto del progetto, poi *Commit changes*. Il file
+   nascosto `.nojekyll` è consigliato ma non indispensabile.
+3. Aprire *Settings > Pages*. In *Source* scegliere *Deploy from a branch*,
+   ramo `main`, cartella `/ (root)`, poi *Save*.
+4. Dopo uno o due minuti il gioco è su
+   `https://NOME-UTENTE.github.io/mahjong-solitaire/`.
+
+## Installazione sul telefono
+
+- **iPhone:** aprire l'indirizzo in Safari, *Condividi > Aggiungi alla
+  schermata Home*. Conviene farlo prima di iniziare: i progressi dell'app
+  installata sono separati da quelli di Safari.
+- **Android:** aprire l'indirizzo in Chrome, menu *⋮ > Aggiungi a schermata
+  Home* (o *Installa app*).
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| `js/core/` | Regole, generatore, risolutore, stelle: nessuna grafica |
+| `js/data/levels.js` | Disposizioni e livelli |
+| `js/ui/` | Schermate, tabellone, animazioni |
+| `js/services/` | Salvataggio e caricamento dei temi |
+| `js/i18n/` | Testi |
+| `themes/ui/` | Temi dell'interfaccia (colori) |
+| `themes/tiles/` | Collezioni di tessere, una cartella ciascuna |
+| `tests/` | Test automatici del motore |
+
+## Aggiungere contenuti
+
+**Livello:** una disposizione e una voce in `js/data/levels.js`, poi `npm test`.
+
+**Tema dell'interfaccia:** copiare `themes/ui/petrolio.json`, cambiare `id`,
+nome e colori, aggiungere l'id a `ui` in `themes/index.json`.
+
+**Collezione di tessere:** creare `themes/tiles/<id>/` con le immagini (SVG,
+PNG o WebP, proporzioni 4:5, circa 240x300 px) e un `collection.json`:
+
+```json
+{
+  "id": "cani",
+  "name": "Cani",
+  "symbols": [
+    { "id": "labrador-1", "family": "labrador",
+      "variants": [{ "image": "labrador-1.webp", "label": "Labrador che corre" }] },
+    { "id": "labrador-2", "family": "labrador",
+      "variants": [{ "image": "labrador-2.webp", "label": "Labrador seduto" }] }
+  ]
+}
+```
+
+Poi aggiungere l'id a `tiles` in `themes/index.json`. Si abbinano le tessere
+dello stesso simbolo, non della stessa famiglia. Servono almeno 4 simboli; con
+36 o più non ci sono ripetizioni. Più `variants` in un simbolo sono immagini
+diverse che si abbinano tra loro, come i fiori.
+
+## Crediti
+
+I caratteri cinesi sono tracciati ricavati da Noto Serif TC (SIL Open Font
+License 1.1). Le altre illustrazioni sono originali.

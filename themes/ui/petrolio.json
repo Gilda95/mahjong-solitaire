@@ -1,0 +1,24 @@
+{
+  "id": "petrolio",
+  "name": "Petrolio blu",
+  "themeColor": "#123D50",
+  "vars": {
+    "bg": "#123D50",
+    "panel": "#1A4A5F",
+    "panel-border": "rgba(216, 185, 120, 0.28)",
+    "button": "#1F5369",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#123D50",
+    "text": "#FFF9EF",
+    "text-muted": "#B9CCD3",
+    "accent": "#D8B978",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#D9C3A0",
+    "tile-side-dark": "#B99B6B",
+    "tile-shade": "rgba(18, 61, 80, 0.36)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(4, 22, 31, 0.42)"
+  }
+}

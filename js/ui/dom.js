@@ -1,0 +1,31 @@
+/** Crea un elemento: h('button', { class: 'x', onclick: fn }, ...figli). */
+export function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) {
+    if (value === undefined || value === false) continue;
+    if (name.startsWith('on')) el.addEventListener(name.slice(2), value);
+    else el.setAttribute(name, value === true ? '' : value);
+  }
+  el.append(...children.flat().filter((c) => c !== null && c !== undefined));
+  return el;
+}
+
+const paths = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  undo: '<path d="M4 9h10a5.5 5.5 0 010 11H9M4 9l5-5M4 9l5 5"/>',
+  hint: '<path d="M9 18h6M10 21h4M12 3a6.5 6.5 0 00-4 11.6c.7.6 1 1.4 1 2.4h6c0-1 .3-1.8 1-2.4A6.5 6.5 0 0012 3z"/>',
+  shuffle: '<path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.8 0 3-1.200 4-2.900M13.500 9.900c1-1.700 2.200-2.900 4-2.900H21M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+  star: '<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>',
+};
+
+export function icon(name) {
+  const box = h('span', { class: `icon icon-${name}`, 'aria-hidden': 'true' });
+  box.innerHTML = `<svg viewBox="0 0 24 24">${paths[name]}</svg>`;
+  return box;
+}
+
+export function formatTime(ms) {
+  const s = Math.floor(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
