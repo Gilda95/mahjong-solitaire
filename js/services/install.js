@@ -10,20 +10,18 @@ window.addEventListener('appinstalled', () => { promptEvent = null; });
 const isInstalled = () => navigator.standalone === true
   || matchMedia('(display-mode: standalone)').matches;
 
-function platform() {
+export function isIos() {
   const { userAgent, maxTouchPoints } = navigator;
   // iPadOS si presenta come un Mac, ma con lo schermo touch.
-  if (/iPhone|iPad|iPod/.test(userAgent)) return 'ios';
-  if (/Macintosh/.test(userAgent) && maxTouchPoints > 1) return 'ios';
-  return /Android/.test(userAgent) ? 'android' : 'desktop';
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
 }
 
 /** Come si può installare: 'prompt', 'ios', 'android', oppure null. */
 export function installMethod() {
   if (isInstalled()) return null;
   if (promptEvent) return 'prompt';
-  const device = platform();
-  return device === 'desktop' ? null : device;
+  if (isIos()) return 'ios';
+  return /Android/.test(navigator.userAgent) ? 'android' : null;
 }
 
 export function promptInstall() {

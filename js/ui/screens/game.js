@@ -8,6 +8,7 @@ import { missingFor, nextMatch } from '../../services/matches.js';
 import {
   clearGame, dailyRecord, levelRecord, loadGame, recordStart, recordWin, saveGame, settings, timedRecord,
 } from '../../services/storage.js';
+import { hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { play } from '../../services/sound.js';
 import { BoardView } from '../boardView.js';
 import { closeDialog, openDialog } from '../dialog.js';
@@ -40,6 +41,13 @@ class Stopwatch {
 }
 
 const LOW_TIME = 15000;
+
+/** Risposta a un'azione: suono e vibrazione, secondo le impostazioni. */
+function feedback(name) {
+  play(name);
+  vibrate(name);
+}
+
 const bestOf = { classic: levelRecord, timed: timedRecord, daily: dailyRecord };
 
 export function gameScreen(app, { match }) {
@@ -181,12 +189,12 @@ export function gameScreen(app, { match }) {
     if (busy || tick()) return;
     const result = game.pick(id);
     if (result.type === 'blocked') {
-      play('blocked');
+      feedback('blocked');
       view.shake(id);
       return;
     }
     if (game.counters.moves === 1) recordStart(mode, match.tier?.id);
-    play(result.type === 'held' ? 'pick' : 'match');
+    feedback(result.type === 'held' ? 'pick' : 'match');
     say('');
     update();
     const over = game.status !== 'playing';
@@ -221,7 +229,7 @@ export function gameScreen(app, { match }) {
   function undo() {
     if (busy || tick() || !game.undo()) return;
     sayPenalty('undos');
-    play('pick');
+    feedback('pick');
     view.sync();
     update();
     persist();
@@ -239,7 +247,7 @@ export function gameScreen(app, { match }) {
   function shuffle() {
     game.shuffle();
     sayPenalty('shuffles');
-    play('shuffle');
+    feedback('shuffle');
     view.build();
     view.deal();
     update();
@@ -283,7 +291,7 @@ export function gameScreen(app, { match }) {
 
   function openSettings() {
     if (busy) return;
-    const names = ['dimBlocked', 'showIndex', ...(timed ? [] : ['showTimer']), 'sounds'];
+    const names = ['dimBlocked', 'showIndex', ...(timed ? [] : ['showTimer']), 'sounds', ...(hapticsAvailable ? ['haptics'] : [])];
     ask({
       blur: true,
       title: t('game.settings'),
@@ -309,7 +317,7 @@ export function gameScreen(app, { match }) {
   }
 
   function showTimeout() {
-    play('lose');
+    feedback('lose');
     ask({
       title: t('timeout.title'),
       body: [h('p', {}, t('timeout.text', { n: game.pairsLeft }))],
@@ -322,7 +330,7 @@ export function gameScreen(app, { match }) {
   }
 
   function showLoss() {
-    play('lose');
+    feedback('lose');
     ask({
       title: t('lost.title'),
       body: [h('p', {}, t('lost.text'))],
@@ -344,7 +352,7 @@ export function gameScreen(app, { match }) {
   function showWin({ stars, time, improved, opened }) {
     const { moves, undos, hints, shuffles } = game.counters;
     const next = nextMatch(match);
-    play('win');
+    feedback('win');
     const rows = [
       ['time', formatTime(time)],
       ...(timed

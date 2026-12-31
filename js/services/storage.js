@@ -19,6 +19,7 @@ const defaults = () => ({
     showIndex: true,
     showTimer: false,
     sounds: true,
+    haptics: true,
     installAsked: false, // invito a installare già mostrato
   },
   levels: {}, // id -> { stars, bestTime }

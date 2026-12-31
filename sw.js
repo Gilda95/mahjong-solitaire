@@ -1,7 +1,7 @@
 // Copia del gioco per l'uso senza connessione. VERSION e FILES sono scritti da
 // `npm run offline`: non vanno modificati a mano.
 
-const VERSION = '8806ee8412ed';
+const VERSION = '4347d49c8000';
 const FILES = [
   'css/base.css',
   'css/screens.css',
@@ -28,6 +28,7 @@ const FILES = [
   'js/i18n/index.js',
   'js/i18n/it.js',
   'js/main.js',
+  'js/services/haptics.js',
   'js/services/install.js',
   'js/services/matches.js',
   'js/services/sound.js',

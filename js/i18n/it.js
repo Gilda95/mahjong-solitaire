@@ -123,6 +123,8 @@ export default {
   'settings.showTimer': 'Mostra il cronometro',
   'settings.themes': 'Temi',
   'settings.sounds': 'Suoni',
+  'settings.haptics': 'Vibrazione',
+  'settings.version': 'Versione {n}',
   'settings.install': 'Aggiungi alla schermata Home',
   'settings.progress': 'Progressi',
   'settings.export': 'Esporta progressi',

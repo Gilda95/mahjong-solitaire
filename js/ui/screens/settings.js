@@ -1,7 +1,9 @@
 import { t } from '../../i18n/index.js';
+import { hapticsAvailable, vibrate } from '../../services/haptics.js';
 import { installMethod } from '../../services/install.js';
 import { play } from '../../services/sound.js';
 import { exportCode, importCode, resetProgress } from '../../services/storage.js';
+import { VERSION } from '../../version.js';
 import { openDialog } from '../dialog.js';
 import { h, header, icon } from '../dom.js';
 import { showInstall } from '../installDialog.js';
@@ -91,10 +93,14 @@ export function settingsScreen(app) {
       section('settings.app',
         action('settings.themes', () => openScreen('themes'), app.theme.name),
         toggle('sounds', () => play('match')),
-        installMethod() ? action('settings.install', showInstall) : null),
+        hapticsAvailable ? toggle('haptics', () => vibrate('match')) : null),
       section('settings.progress',
         action('settings.export', showExport),
         action('settings.import', showImport),
-        action('settings.reset', showReset))),
+        action('settings.reset', showReset)),
+      installMethod() ? h('button', {
+        class: 'btn settings-install', type: 'button', onclick: showInstall,
+      }, t('settings.install')) : null,
+      h('p', { class: 'settings-version' }, t('settings.version', { n: VERSION }))),
   };
 }
