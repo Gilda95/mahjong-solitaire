@@ -36,8 +36,10 @@ async function resolve(kind, id) {
   return all[kind].includes(id) ? id : all.default[kind];
 }
 
+const readUiTheme = (id) => getJson(`ui/${id}.json`);
+
 export async function applyUiTheme(id) {
-  const theme = await getJson(`ui/${await resolve('ui', id)}.json`);
+  const theme = await readUiTheme(await resolve('ui', id));
   for (const [name, value] of Object.entries(theme.vars)) {
     document.documentElement.style.setProperty(`--${name}`, value);
   }
@@ -45,16 +47,46 @@ export async function applyUiTheme(id) {
   return theme;
 }
 
-export async function loadCollection(id) {
-  const folder = `tiles/${await resolve('tiles', id)}`;
-  const { symbols, ...info } = await getJson(`${folder}/collection.json`);
-  await Promise.all(symbols.map(async (s) => {
-    s.src = await loadImage(`${folder}/${s.image}`);
-  }));
-  return {
-    ...info,
-    size: symbols.length,
-    /** Faccia logica -> { src, label, index? } */
-    face: ({ symbol }) => symbols[symbol],
-  };
+const readCollection = (id) => getJson(`tiles/${id}/collection.json`);
+
+/** Simboli mostrati nelle anteprime: quelli scelti dalla collezione o i primi. */
+function previewOf({ preview = [], symbols }) {
+  const chosen = preview.map((id) => symbols.find((s) => s.id === id)).filter(Boolean);
+  return chosen.length ? chosen : symbols.slice(0, 5);
+}
+
+const loaded = new Map(); // id -> collezione già pronta
+
+export async function loadCollection(savedId) {
+  const id = await resolve('tiles', savedId);
+  if (!loaded.has(id)) {
+    const data = await readCollection(id);
+    const { symbols } = data;
+    await Promise.all(symbols.map(async (s) => {
+      s.src = await loadImage(`tiles/${id}/${s.image}`);
+    }));
+    loaded.set(id, {
+      id,
+      name: data.name,
+      size: symbols.length,
+      preview: previewOf(data),
+      /** Faccia logica -> { src, label, index? } */
+      face: ({ symbol }) => symbols[symbol],
+    });
+  }
+  return loaded.get(id);
+}
+
+/** Tutto ciò che si può scegliere, con il necessario per le anteprime. */
+export async function listThemes() {
+  const all = await index;
+  const [ui, tiles] = await Promise.all([
+    Promise.all(all.ui.map(readUiTheme)),
+    Promise.all(all.tiles.map(async (id) => {
+      const data = await readCollection(id);
+      const preview = previewOf(data).map((s) => ({ ...s, src: url(`tiles/${id}/${s.image}`) }));
+      return { id, name: data.name, preview };
+    })),
+  ]);
+  return { ui, tiles };
 }

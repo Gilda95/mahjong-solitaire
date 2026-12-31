@@ -53,6 +53,10 @@ npm test
 4. Dopo uno o due minuti il gioco è su
    `https://NOME-UTENTE.github.io/mahjong-solitaire/`.
 
+Prima di ogni pubblicazione eseguire `npm run offline`, che aggiorna in `sw.js`
+l'elenco dei file per l'uso senza connessione: senza questo passaggio i telefoni
+continuerebbero a mostrare la versione precedente. `npm test` segnala se manca.
+
 A ogni pubblicazione aumentare la versione in `js/version.js` e `package.json`:
 compare in basso a sinistra nel menu. Il formato è `0.FASE.MODIFICA`: 0.3.1 è la
 prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
@@ -69,6 +73,15 @@ prima modifica minore dopo la fase 3, 0.4.0 il completamento della fase 4.
 *Impostazioni > Azzera progressi* riporta il gioco all'inizio, conservando le
 impostazioni.
 
+## Uso senza connessione e aggiornamenti
+
+Dopo la prima apertura il gioco è salvato sul telefono e funziona anche senza
+rete. Una nuova versione si scarica in sottofondo: nel menu compare *Nuova
+versione: aggiorna*, altrimenti si applica da sola all'apertura successiva. I
+progressi non vengono toccati. Su `localhost` la copia è disattivata, così
+durante lo sviluppo si vedono sempre i file attuali; per provarla usare
+`127.0.0.1`.
+
 ## Struttura
 
 | Percorso | Contenuto |
@@ -76,8 +89,9 @@ impostazioni.
 | `js/core/` | Regole, generatore, risolutore, stelle: nessuna grafica |
 | `js/data/` | Forme (`layouts.js`), livelli (`levels.js`), sfida giornaliera (`daily.js`) |
 | `js/ui/` | Schermate, tabellone, animazioni |
-| `js/services/` | Salvataggio, progressione e caricamento dei temi |
+| `js/services/` | Salvataggio, progressione, temi, suoni, installazione |
 | `js/i18n/` | Testi |
+| `sw.js` | Copia per l'uso senza connessione, aggiornata da `npm run offline` |
 | `themes/ui/` | Temi dell'interfaccia (colori) |
 | `themes/tiles/` | Collezioni di tessere, una cartella ciascuna |
 | `tests/` | Test automatici del motore |
@@ -97,7 +111,8 @@ livelli e le forme esistenti non vanno modificati: cambierebbero anche i
 risultati salvati e le sfide giornaliere già giocate.
 
 **Tema dell'interfaccia:** copiare `themes/ui/petrolio.json`, cambiare `id`,
-nome e colori, aggiungere l'id a `ui` in `themes/index.json`.
+nome e colori, aggiungere l'id a `ui` in `themes/index.json`. Conviene uno
+sfondo scuro: sull'iPhone ora e batteria sono bianche.
 
 **Collezione di tessere:** creare `themes/tiles/<id>/` con le immagini (SVG,
 PNG o WebP, proporzioni 4:5, circa 240x300 px) e un `collection.json`:
@@ -116,10 +131,14 @@ PNG o WebP, proporzioni 4:5, circa 240x300 px) e un `collection.json`:
 ```
 
 Poi aggiungere l'id a `tiles` in `themes/index.json`. Si abbinano le tessere
-dello stesso simbolo, non della stessa famiglia. Servono almeno 4 simboli; con
+dello stesso simbolo, non della stessa famiglia. Con `"preview": ["id", …]` si
+scelgono i simboli dell'anteprima (i primi tre compaiono nel menu); dopo ogni
+aggiunta eseguire `npm run offline`. Servono almeno 4 simboli; con
 42 o più non ci sono ripetizioni.
 
 ## Crediti
 
 I caratteri cinesi sono tracciati ricavati da Noto Serif TC (SIL Open Font
-License 1.1). Le altre illustrazioni sono originali.
+License 1.1). I numeri della collezione "Numeri e figure" sono
+tracciati ricavati da Inter (SIL Open Font License 1.1). Le altre illustrazioni e
+i suoni sono originali.

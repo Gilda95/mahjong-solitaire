@@ -105,6 +105,15 @@ button:disabled { cursor: default; }
 .summary dt { color: var(--text-muted); }
 .summary dd { font-variant-numeric: tabular-nums; font-weight: 600; }
 
+@keyframes enter { from { opacity: 0; } }
+.screen.enter { animation: enter .18s ease-out; }
+.dialog .stars > * { animation: star .35s backwards cubic-bezier(.3, 1.6, .5, 1); }
+.dialog .stars > :nth-child(1) { animation-delay: .12s; }
+.dialog .stars > :nth-child(2) { animation-delay: .25s; }
+.dialog .stars > :nth-child(3) { animation-delay: .38s; }
+@keyframes star { from { opacity: 0; transform: scale(.3); } }
+.steps { margin: 14px 0 0; padding-left: 24px; text-align: left; }
+.steps li + li { margin-top: 6px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

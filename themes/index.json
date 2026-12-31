@@ -1,5 +1,5 @@
 {
   "default": { "ui": "petrolio", "tiles": "traditional" },
-  "ui": ["petrolio"],
-  "tiles": ["traditional"]
+  "ui": ["petrolio", "prugna", "bosco"],
+  "tiles": ["traditional", "figures"]
 }

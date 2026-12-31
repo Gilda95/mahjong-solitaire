@@ -1,13 +1,15 @@
 import { t } from './i18n/index.js';
 import { clearOldDailyGames, settings } from './services/storage.js';
+import { startOffline } from './services/install.js';
 import { applyUiTheme, loadCollection } from './services/themes.js';
-import { registerScreens, startRouter } from './ui/router.js';
+import { refreshHome, registerScreens, startRouter } from './ui/router.js';
 import { dailyScreen } from './ui/screens/daily.js';
 import { gameScreen } from './ui/screens/game.js';
 import { levelsScreen } from './ui/screens/levels.js';
 import { menuScreen } from './ui/screens/menu.js';
 import { settingsScreen } from './ui/screens/settings.js';
 import { statsScreen } from './ui/screens/stats.js';
+import { themesScreen } from './ui/screens/themes.js';
 
 const root = document.getElementById('app');
 
@@ -18,21 +20,23 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 try {
   const { uiTheme, tileCollection } = settings();
-  const [, collection] = await Promise.all([
+  const [theme, collection] = await Promise.all([
     applyUiTheme(uiTheme),
     loadCollection(tileCollection),
   ]);
-  const app = { collection };
+  const app = { theme, collection };
   registerScreens({
     menu: () => menuScreen(app),
     game: (params) => gameScreen(app, params),
     levels: levelsScreen,
     daily: dailyScreen,
     stats: statsScreen,
-    settings: () => settingsScreen(),
+    settings: () => settingsScreen(app),
+    themes: () => themesScreen(app),
   });
   clearOldDailyGames();
   startRouter(root);
+  startOffline(refreshHome);
 } catch (error) {
   console.error(error);
   root.textContent = t('app.error');

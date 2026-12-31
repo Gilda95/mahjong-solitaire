@@ -50,6 +50,18 @@ export class BoardView {
     this.sync();
   }
 
+  /** Le tessere si posano uno strato alla volta. Si può già giocare. */
+  deal() {
+    if (reduced.matches) return;
+    this.game.tiles.forEach(({ x, y, z }, id) => {
+      if (!this.game.present[id]) return;
+      this.tiles[id].animate([
+        { opacity: 0, transform: 'translateY(-10px)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 200, delay: z * 70 + (x + y) * 5, easing: 'ease-out', fill: 'backwards' });
+    });
+  }
+
   layout() {
     const { clientWidth, clientHeight } = this.board;
     if (!clientWidth || !clientHeight) return;

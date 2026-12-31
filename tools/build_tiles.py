@@ -204,7 +204,8 @@ def main():
     for i, x in enumerate(("primavera", "estate", "autunno", "inverno")):
         add("seasons", f"season-{i + 1}", f"Stagione: {x}", None, seasons(i))
     (OUT / "collection.json").write_text(json.dumps(
-        {"id": "traditional", "name": "Mahjong tradizionale", "symbols": symbols}, ensure_ascii=False, indent=1) + "\n")
+        {"id": "traditional", "name": "Mahjong tradizionale",
+         "preview": ["dragon-green", "flower-3", "dragon-red", "dots-5", "bamboo-1"], "symbols": symbols}, ensure_ascii=False, indent=1) + "\n")
 
 
 main()

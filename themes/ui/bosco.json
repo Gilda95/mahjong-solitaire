@@ -1,0 +1,26 @@
+{
+  "id": "bosco",
+  "name": "Verde bosco",
+  "themeColor": "#23452F",
+  "vars": {
+    "bg": "#23452F",
+    "panel": "#2E533B",
+    "panel-border": "rgba(221, 190, 116, 0.28)",
+    "button": "#386146",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#23452F",
+    "text": "#FFF9EF",
+    "text-muted": "#BFD2C2",
+    "accent": "#DDBE74",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
+    "tile-shade": "rgba(35, 69, 47, 0.38)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(10, 20, 14, 0.45)"
+  }
+}

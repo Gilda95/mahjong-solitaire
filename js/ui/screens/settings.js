@@ -1,7 +1,11 @@
 import { t } from '../../i18n/index.js';
+import { installMethod } from '../../services/install.js';
+import { play } from '../../services/sound.js';
 import { exportCode, importCode, resetProgress } from '../../services/storage.js';
 import { openDialog } from '../dialog.js';
-import { h, header } from '../dom.js';
+import { h, header, icon } from '../dom.js';
+import { showInstall } from '../installDialog.js';
+import { openScreen } from '../router.js';
 import { toggle } from '../toggle.js';
 
 const message = (title, text) => openDialog({
@@ -71,22 +75,23 @@ async function showReset() {
   message(t('reset.doneTitle'), t('reset.done'));
 }
 
-const action = (key, onclick) => h('button', { class: 'row row-btn', type: 'button', onclick }, t(key));
-
-const soon = (key) => h('div', { class: 'row muted' },
-  h('span', {}, t(key)), h('small', {}, t('soon')));
+const action = (key, onclick, detail) => h('button', { class: 'row row-btn', type: 'button', onclick },
+  h('span', {}, t(key)), detail ? h('small', {}, detail, icon('next')) : null);
 
 const section = (key, ...rows) => [
   h('h2', { class: 'section-title' }, t(key)),
   h('section', { class: 'panel' }, rows),
 ];
 
-export function settingsScreen() {
+export function settingsScreen(app) {
   return {
     el: h('main', { class: 'screen scroll settings' },
       header(t('menu.settings')),
       section('settings.game', toggle('dimBlocked'), toggle('showIndex'), toggle('showTimer')),
-      section('settings.app', soon('settings.themes'), soon('settings.sounds')),
+      section('settings.app',
+        action('settings.themes', () => openScreen('themes'), app.theme.name),
+        toggle('sounds', () => play('match')),
+        installMethod() ? action('settings.install', showInstall) : null),
       section('settings.progress',
         action('settings.export', showExport),
         action('settings.import', showImport),

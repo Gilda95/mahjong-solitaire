@@ -1,6 +1,7 @@
 {
  "id": "traditional",
  "name": "Mahjong tradizionale",
+ "preview": ["dragon-green", "flower-3", "dragon-red", "dots-5", "bamboo-1"],
  "symbols": [
   {
    "id": "dots-1",

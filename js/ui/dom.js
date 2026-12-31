@@ -26,6 +26,7 @@ const paths = {
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   chart: '<path d="M5 20v-7M12 20V4M19 20v-10"/>',
   settings: '<path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>',
+  next: '<path d="M9 5l7 7-7 7"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
   star: '<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.5l6.300-.8z"/>',
 };
@@ -36,10 +37,10 @@ export function icon(name) {
   return box;
 }
 
-/** Intestazione con pulsante Indietro, comune alle schermate secondarie. */
-export function header(title, subtitle) {
+/** Intestazione con pulsante Indietro, che di norma torna al menu. */
+export function header(title, subtitle, onback = goHome) {
   return h('header', { class: 'topbar' },
-    h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('back'), onclick: goHome }, icon('back')),
+    h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('back'), onclick: onback }, icon('back')),
     h('div', {}, h('h1', {}, title), subtitle ? h('p', { class: 'pairs' }, subtitle) : null));
 }
 

@@ -1,6 +1,7 @@
 import { streaks } from '../../core/daily.js';
 import { dateKey, formatDate } from '../../core/dates.js';
 import { t } from '../../i18n/index.js';
+import { applyUpdate, updateReady } from '../../services/install.js';
 import {
   interruptedMatch, preferredTier, suggestedMatch, tierProgress,
 } from '../../services/matches.js';
@@ -9,12 +10,10 @@ import {
 } from '../../services/storage.js';
 import { VERSION } from '../../version.js';
 import { h, icon } from '../dom.js';
+import { inviteToInstall } from '../installDialog.js';
 import { openScreen } from '../router.js';
 import { tabs } from '../tabs.js';
 import { createTile } from '../tileView.js';
-
-// Drago verde, crisantemo, drago rosso: solo decorazione.
-const SHOWCASE = [32, 36, 31];
 
 /** Modalità scelta, prossima partita e accesso ai suoi livelli. */
 function playCard() {
@@ -57,9 +56,7 @@ const toolItem = (name, iconName) => h('button', {
 }, icon(iconName), h('span', {}, t(`menu.${name}`)));
 
 export function menuScreen(app) {
-  const showcase = SHOWCASE.map((symbol) => createTile(
-    app.collection.face({ symbol: symbol % app.collection.size }),
-  ));
+  const showcase = app.collection.preview.slice(0, 3).map((face) => createTile(face));
   return {
     el: h('main', { class: 'screen scroll menu' },
       h('header', { class: 'brand' },
@@ -69,7 +66,10 @@ export function menuScreen(app) {
       playCard(),
       dailyCard(),
       h('nav', { class: 'menu-tools' }, toolItem('stats', 'chart'), toolItem('settings', 'settings')),
-      h('footer', { class: 'version' }, t('menu.version', { n: VERSION }))),
+      h('footer', { class: 'version' },
+        h('span', {}, t('menu.version', { n: VERSION })),
+        updateReady() ? h('button', { type: 'button', onclick: applyUpdate }, t('menu.update')) : null)),
+    onShow: inviteToInstall,
     refreshOnReturn: true,
   };
 }

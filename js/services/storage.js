@@ -18,6 +18,8 @@ const defaults = () => ({
     dimBlocked: true,
     showIndex: true,
     showTimer: false,
+    sounds: true,
+    installAsked: false, // invito a installare già mostrato
   },
   levels: {}, // id -> { stars, bestTime }
   timed: {}, // id -> { bestTime }, penalità comprese

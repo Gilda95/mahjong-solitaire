@@ -1,0 +1,26 @@
+{
+  "id": "prugna",
+  "name": "Prugna",
+  "themeColor": "#4A2440",
+  "vars": {
+    "bg": "#4A2440",
+    "panel": "#5A3050",
+    "panel-border": "rgba(224, 185, 138, 0.28)",
+    "button": "#683A5D",
+    "button-text": "#FFF9EF",
+    "primary": "#F6E8D5",
+    "primary-text": "#4A2440",
+    "text": "#FFF9EF",
+    "text-muted": "#D8C0D0",
+    "accent": "#E0B98A",
+    "tile-face": "#F6E8D5",
+    "tile-face-light": "#FDF5E8",
+    "tile-side": "#A5875A",
+    "tile-side-dark": "#6E5432",
+    "tile-outline": "#5E472A",
+    "warning": "#FF9B85",
+    "tile-shade": "rgba(74, 36, 64, 0.38)",
+    "tile-index": "#22333B",
+    "shadow": "rgba(22, 10, 19, 0.45)"
+  }
+}

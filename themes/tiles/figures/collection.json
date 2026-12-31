@@ -1,0 +1,265 @@
+{
+ "id": "figures",
+ "name": "Numeri e figure",
+ "preview": [
+  "circle-1",
+  "square-5",
+  "diamond-8",
+  "star",
+  "leaf"
+ ],
+ "symbols": [
+  {
+   "id": "circle-1",
+   "family": "circle",
+   "image": "circle-1.svg",
+   "label": "1 nel cerchio"
+  },
+  {
+   "id": "circle-2",
+   "family": "circle",
+   "image": "circle-2.svg",
+   "label": "2 nel cerchio"
+  },
+  {
+   "id": "circle-3",
+   "family": "circle",
+   "image": "circle-3.svg",
+   "label": "3 nel cerchio"
+  },
+  {
+   "id": "circle-4",
+   "family": "circle",
+   "image": "circle-4.svg",
+   "label": "4 nel cerchio"
+  },
+  {
+   "id": "circle-5",
+   "family": "circle",
+   "image": "circle-5.svg",
+   "label": "5 nel cerchio"
+  },
+  {
+   "id": "circle-6",
+   "family": "circle",
+   "image": "circle-6.svg",
+   "label": "6 nel cerchio"
+  },
+  {
+   "id": "circle-7",
+   "family": "circle",
+   "image": "circle-7.svg",
+   "label": "7 nel cerchio"
+  },
+  {
+   "id": "circle-8",
+   "family": "circle",
+   "image": "circle-8.svg",
+   "label": "8 nel cerchio"
+  },
+  {
+   "id": "circle-9",
+   "family": "circle",
+   "image": "circle-9.svg",
+   "label": "9 nel cerchio"
+  },
+  {
+   "id": "square-1",
+   "family": "square",
+   "image": "square-1.svg",
+   "label": "1 nel quadrato"
+  },
+  {
+   "id": "square-2",
+   "family": "square",
+   "image": "square-2.svg",
+   "label": "2 nel quadrato"
+  },
+  {
+   "id": "square-3",
+   "family": "square",
+   "image": "square-3.svg",
+   "label": "3 nel quadrato"
+  },
+  {
+   "id": "square-4",
+   "family": "square",
+   "image": "square-4.svg",
+   "label": "4 nel quadrato"
+  },
+  {
+   "id": "square-5",
+   "family": "square",
+   "image": "square-5.svg",
+   "label": "5 nel quadrato"
+  },
+  {
+   "id": "square-6",
+   "family": "square",
+   "image": "square-6.svg",
+   "label": "6 nel quadrato"
+  },
+  {
+   "id": "square-7",
+   "family": "square",
+   "image": "square-7.svg",
+   "label": "7 nel quadrato"
+  },
+  {
+   "id": "square-8",
+   "family": "square",
+   "image": "square-8.svg",
+   "label": "8 nel quadrato"
+  },
+  {
+   "id": "square-9",
+   "family": "square",
+   "image": "square-9.svg",
+   "label": "9 nel quadrato"
+  },
+  {
+   "id": "diamond-1",
+   "family": "diamond",
+   "image": "diamond-1.svg",
+   "label": "1 nel rombo"
+  },
+  {
+   "id": "diamond-2",
+   "family": "diamond",
+   "image": "diamond-2.svg",
+   "label": "2 nel rombo"
+  },
+  {
+   "id": "diamond-3",
+   "family": "diamond",
+   "image": "diamond-3.svg",
+   "label": "3 nel rombo"
+  },
+  {
+   "id": "diamond-4",
+   "family": "diamond",
+   "image": "diamond-4.svg",
+   "label": "4 nel rombo"
+  },
+  {
+   "id": "diamond-5",
+   "family": "diamond",
+   "image": "diamond-5.svg",
+   "label": "5 nel rombo"
+  },
+  {
+   "id": "diamond-6",
+   "family": "diamond",
+   "image": "diamond-6.svg",
+   "label": "6 nel rombo"
+  },
+  {
+   "id": "diamond-7",
+   "family": "diamond",
+   "image": "diamond-7.svg",
+   "label": "7 nel rombo"
+  },
+  {
+   "id": "diamond-8",
+   "family": "diamond",
+   "image": "diamond-8.svg",
+   "label": "8 nel rombo"
+  },
+  {
+   "id": "diamond-9",
+   "family": "diamond",
+   "image": "diamond-9.svg",
+   "label": "9 nel rombo"
+  },
+  {
+   "id": "star",
+   "family": "figures",
+   "image": "star.svg",
+   "label": "Stella"
+  },
+  {
+   "id": "heart",
+   "family": "figures",
+   "image": "heart.svg",
+   "label": "Cuore"
+  },
+  {
+   "id": "moon",
+   "family": "figures",
+   "image": "moon.svg",
+   "label": "Luna"
+  },
+  {
+   "id": "sun",
+   "family": "figures",
+   "image": "sun.svg",
+   "label": "Sole"
+  },
+  {
+   "id": "drop",
+   "family": "figures",
+   "image": "drop.svg",
+   "label": "Goccia"
+  },
+  {
+   "id": "leaf",
+   "family": "figures",
+   "image": "leaf.svg",
+   "label": "Foglia"
+  },
+  {
+   "id": "flower",
+   "family": "figures",
+   "image": "flower.svg",
+   "label": "Fiore"
+  },
+  {
+   "id": "bell",
+   "family": "figures",
+   "image": "bell.svg",
+   "label": "Campana"
+  },
+  {
+   "id": "key",
+   "family": "figures",
+   "image": "key.svg",
+   "label": "Chiave"
+  },
+  {
+   "id": "crown",
+   "family": "figures",
+   "image": "crown.svg",
+   "label": "Corona"
+  },
+  {
+   "id": "umbrella",
+   "family": "figures",
+   "image": "umbrella.svg",
+   "label": "Ombrello"
+  },
+  {
+   "id": "anchor",
+   "family": "figures",
+   "image": "anchor.svg",
+   "label": "Ancora"
+  },
+  {
+   "id": "fish",
+   "family": "figures",
+   "image": "fish.svg",
+   "label": "Pesce"
+  },
+  {
+   "id": "house",
+   "family": "figures",
+   "image": "house.svg",
+   "label": "Casa"
+  },
+  {
+   "id": "apple",
+   "family": "figures",
+   "image": "apple.svg",
+   "label": "Mela"
+  }
+ ]
+}

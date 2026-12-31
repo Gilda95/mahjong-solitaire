@@ -17,9 +17,12 @@ export function registerScreens(map) {
 
 function render(name, params) {
   current?.destroy?.();
+  // Cambiando scheda nella stessa schermata non serve la dissolvenza.
+  const entering = shown?.[0] !== name;
   shown = [name, params];
   atHome = name === HOME;
   current = screens[name](params);
+  current.el.classList.toggle('enter', entering);
   root.replaceChildren(current.el);
   current.onShow?.();
 }
@@ -39,6 +42,11 @@ export function startRouter(element) {
     if (!document.hidden && current.refreshOnReturn) render(...shown);
   });
   render(HOME);
+}
+
+/** Ridisegna il menu, se è la schermata aperta. */
+export function refreshHome() {
+  if (atHome) render(HOME);
 }
 
 export function openScreen(name, params) {
