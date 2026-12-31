@@ -373,10 +373,7 @@ export function gameScreen(app, { match }) {
       body: [
         starRow(stars),
         opened ? h('p', { class: 'record' }, t('tier.unlocked', { tier: t(`tier.${opened.id}`) })) : null,
-        earned.length ? h('p', { class: 'record' }, t(earned.length > 1 ? 'goals.earnedMany' : 'goals.earned', {
-          n: earned.length,
-          reward: earned.map(({ id }) => t(`goal.${id}.reward`)).join(', '),
-        })) : null,
+        earned.length ? h('p', { class: 'record' }, t(earned.length > 1 ? 'goals.earnedMany' : 'goals.earned', { n: earned.length })) : null,
         improved ? h('p', { class: 'record' }, t('won.record')) : null,
         h('dl', { class: 'summary' }, rows.map(([name, value]) => h('div', {},
           h('dt', {}, t(`won.${name}`)), h('dd', {}, String(value))))),

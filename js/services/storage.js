@@ -31,7 +31,7 @@ const defaults = () => ({
   stats: Object.fromEntries(MODES.map((m) => [m, { played: 0, won: 0 }])),
   feats: { noAids: 0 }, // vittorie senza aiuti
   achievements: [], // id degli obiettivi raggiunti (data/achievements.js)
-  achievementsSeen: 0, // quanti di questi sono già stati mostrati
+  claimed: [], // id di quelli con il premio già riscattato
   lastGames: {}, // modalità -> key dell'ultima partita interrotta
   menuMode: 'classic', // modalità scelta nel menu
   lastTier: {}, // modalità -> blocco usato per ultimo
@@ -78,6 +78,8 @@ function load() {
     settings: { ...base.settings, ...saved.settings },
     profile: cleanProfile(saved.profile),
     feats: { ...base.feats, ...saved.feats },
+    // Fino alla 0.7.1 i premi arrivavano da soli: quelli già ottenuti restano.
+    claimed: saved.claimed ?? saved.achievements ?? base.claimed,
     stats: { ...base.stats, ...upgradeStats(saved.stats) },
   };
 }
@@ -141,7 +143,9 @@ export function recordWin(mode, id, record) {
 
 export const feats = () => data.feats;
 export const earnedAchievements = () => data.achievements;
-export const newAchievements = () => data.achievements.slice(data.achievementsSeen);
+export const claimedAchievements = () => data.claimed;
+/** Obiettivi raggiunti con il premio ancora da riscattare. */
+export const unclaimedAchievements = () => data.achievements.filter((id) => !data.claimed.includes(id));
 
 export function recordFeat(name) {
   data.feats[name]++;
@@ -153,8 +157,9 @@ export function addAchievements(ids) {
   save();
 }
 
-export function markAchievementsSeen() {
-  data.achievementsSeen = data.achievements.length;
+export function claimAchievement(id) {
+  if (!unclaimedAchievements().includes(id)) return;
+  data.claimed.push(id);
   save();
 }
 
@@ -215,10 +220,10 @@ const CODE_PREFIX = 'MJ1.';
 
 export function exportCode() {
   const {
-    levels, timed, daily, stats: played, profile: me, feats: done, achievements,
+    levels, timed, daily, stats: played, profile: me, feats: done, achievements, claimed,
   } = data;
   const json = JSON.stringify({
-    levels, timed, daily, stats: played, profile: me, feats: done, achievements,
+    levels, timed, daily, stats: played, profile: me, feats: done, achievements, claimed,
   });
   // btoa accetta solo caratteri semplici: accenti ed emoji diventano \uXXXX.
   const ascii = json.replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
@@ -258,11 +263,13 @@ export function importCode(code) {
 
   const noAids = Number(incoming.feats?.noAids);
   if (Number.isInteger(noAids)) data.feats.noAids = Math.max(data.feats.noAids, noAids);
-  if (Array.isArray(incoming.achievements)) {
-    const added = incoming.achievements.filter((id) => typeof id === 'string'
-      && isLevelId(id) && !data.achievements.includes(id));
-    data.achievements.push(...new Set(added));
-  }
+  const mergeIds = (list, ids) => {
+    if (!Array.isArray(ids)) return;
+    const added = ids.filter((id) => typeof id === 'string' && isLevelId(id) && !list.includes(id));
+    list.push(...new Set(added));
+  };
+  mergeIds(data.achievements, incoming.achievements);
+  mergeIds(data.claimed, incoming.claimed ?? incoming.achievements);
 
   const me = cleanProfile(incoming.profile);
   data.profile.name ||= me.name;

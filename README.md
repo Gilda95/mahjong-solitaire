@@ -145,7 +145,7 @@ quasi trasparente, così va bene con tutti i colori) e il suo `<id>.json`, poi l
 
 **Obiettivi e premi:** una voce in `js/data/achievements.js` e i testi in
 `js/i18n/it.js`. Il premio è un avatar, un colore, uno sfondo o una collezione già
-presenti in `themes/`: restano chiusi fino al raggiungimento dell'obiettivo. I
+presenti in `themes/`: restano chiusi finché non si riscatta il premio nella pagina Obiettivi. I
 contenuti elencati in `upcoming` hanno il lucchetto dorato: aspettano un obiettivo
 di una versione futura.
 

@@ -37,7 +37,7 @@ try {
   registerScreens({
     menu: () => menuScreen(app),
     game: (params) => gameScreen(app, params),
-    achievements: achievementsScreen,
+    achievements: () => achievementsScreen(app),
     levels: levelsScreen,
     daily: dailyScreen,
     profile: profileScreen,

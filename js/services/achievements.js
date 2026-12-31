@@ -7,8 +7,8 @@ import { achievements, upcoming } from '../data/achievements.js';
 import { levels, tiers } from '../data/levels.js';
 import { limitOf, recordOf, starsOf } from './matches.js';
 import {
-  addAchievements, dailyRecords, earnedAchievements, feats, profile, setProfile, setSetting, settings,
-  stats,
+  addAchievements, claimedAchievements, dailyRecords, earnedAchievements, feats, profile, setProfile,
+  setSetting, settings, stats,
 } from './storage.js';
 
 const HALF = 0.5; // quota del tempo concesso per l'obiettivo di velocità
@@ -40,12 +40,16 @@ function facts() {
   };
 }
 
-/** Elenco con lo stato attuale: { ...obiettivo, value, earned }. */
+/** Elenco con lo stato attuale: { ...obiettivo, value, earned, claimed }. */
 export function listAchievements() {
   const now = facts();
   const earned = earnedAchievements();
+  const claimed = claimedAchievements();
   return achievements.map((a) => ({
-    ...a, value: Math.min(a.goal, a.progress(now)), earned: earned.includes(a.id),
+    ...a,
+    value: Math.min(a.goal, a.progress(now)),
+    earned: earned.includes(a.id),
+    claimed: claimed.includes(a.id),
   }));
 }
 
@@ -57,13 +61,14 @@ export function checkAchievements() {
 }
 
 /**
- * Obiettivo che tiene chiuso un contenuto, oppure undefined se è disponibile.
+ * Obiettivo che tiene chiuso un contenuto, oppure undefined se è disponibile:
+ * il contenuto si apre quando si riscatta il premio.
  * `{ upcoming: true }` se l'obiettivo arriverà con una versione futura.
  */
 export const lockOf = (content) => (
   upcoming.includes(content)
     ? { upcoming: true }
-    : achievements.find((a) => a.reward === content && !earnedAchievements().includes(a.id)));
+    : achievements.find((a) => a.reward === content && !claimedAchievements().includes(a.id)));
 
 /** Rinuncia alle scelte non più disponibili dopo un azzeramento. */
 export function dropLockedChoices() {

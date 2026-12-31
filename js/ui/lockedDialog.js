@@ -2,6 +2,7 @@ import { t } from '../i18n/index.js';
 import { listAchievements } from '../services/achievements.js';
 import { openDialog } from './dialog.js';
 import { h } from './dom.js';
+import { openScreen } from './router.js';
 
 /** Barra di avanzamento con il conteggio, per gli obiettivi in più passi. */
 export function progressBar({ value, goal }) {
@@ -12,7 +13,7 @@ export function progressBar({ value, goal }) {
 }
 
 /** Spiega come ottenere un contenuto ancora chiuso (`lock`: vedi lockOf). */
-export function showLocked({ id, upcoming }, name) {
+export async function showLocked({ id, upcoming }, name) {
   if (upcoming) {
     openDialog({
       title: name,
@@ -23,6 +24,16 @@ export function showLocked({ id, upcoming }, name) {
     return;
   }
   const achievement = listAchievements().find((a) => a.id === id);
+  if (achievement.earned) {
+    const choice = await openDialog({
+      title: t(`goal.${id}.reward`),
+      body: [h('p', {}, t('goals.ready'))],
+      actions: [{ id: 'goals', label: t('goals.open') }, { id: 'close', label: t('close') }],
+      cancel: 'close',
+    });
+    if (choice === 'goals') openScreen('achievements');
+    return;
+  }
   openDialog({
     title: t(`goal.${id}.reward`),
     body: [h('p', {}, t('goals.howTo')), h('p', { class: 'record' }, t(`goal.${id}`)), progressBar(achievement)].filter(Boolean),

@@ -61,7 +61,10 @@ test('all\'inizio sono disponibili solo gli avatar Gatto e Cane', async () => {
   assert.ok(service.lockOf(upcoming[0]).upcoming);
 });
 
-test('i premi restano chiusi finché l\'obiettivo non è raggiunto', () => {
+test('il premio si apre solo quando viene riscattato', () => {
+  assert.equal(service.lockOf('ui/notte').id, 'beginner10');
+  storage.claimAchievement('beginner10');
+  storage.claimAchievement('allLevels'); // non raggiunto: non si può riscattare
   assert.equal(service.lockOf('ui/notte'), undefined);
   assert.equal(service.lockOf('ui/petrolio'), undefined);
   assert.equal(service.lockOf('ui/ebano').id, 'allLevels');
@@ -77,8 +80,17 @@ test('azzerando si perdono gli obiettivi, importando si recuperano', () => {
   const code = storage.exportCode();
   storage.resetProgress();
   assert.deepEqual(storage.earnedAchievements(), []);
+  assert.deepEqual(storage.claimedAchievements(), []);
   assert.equal(storage.feats().noAids, 0);
   assert.ok(storage.importCode(code));
   assert.deepEqual([...storage.earnedAchievements()].sort(), ['allModes', 'beginner10', 'daily1', 'daily5', 'first', 'levels5', 'noAids', 'timed1', 'timed5']);
   assert.equal(storage.feats().noAids, 1);
+  assert.deepEqual(storage.claimedAchievements(), ['beginner10']);
+});
+
+test('i premi ottenuti prima del riscatto manuale restano aperti', async () => {
+  store.set('mahjong-solitaire/save', JSON.stringify({ version: 2, achievements: ['first', 'levels5'] }));
+  const { claimedAchievements, unclaimedAchievements } = await import('../js/services/storage.js?precedente');
+  assert.deepEqual(claimedAchievements(), ['first', 'levels5']);
+  assert.deepEqual(unclaimedAchievements(), []);
 });

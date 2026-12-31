@@ -6,7 +6,7 @@ import {
   interruptedMatch, preferredTier, suggestedMatch, tierProgress,
 } from '../../services/matches.js';
 import {
-  dailyRecord, dailyRecords, loadGame, newAchievements, profile, selectMode, selectedMode,
+  dailyRecord, dailyRecords, loadGame, profile, selectMode, selectedMode, unclaimedAchievements,
 } from '../../services/storage.js';
 import { VERSION } from '../../version.js';
 import { avatarView } from '../avatarView.js';
@@ -74,7 +74,7 @@ export function menuScreen(app) {
       dailyCard(),
       h('nav', { class: 'menu-tools' }, 
         toolItem('stats', 'chart'),
-        toolItem('achievements', 'trophy', newAchievements().length),
+        toolItem('achievements', 'trophy', unclaimedAchievements().length),
         toolItem('settings', 'settings'))),
     onShow: inviteToInstall,
     refreshOnReturn: true,
